@@ -20,7 +20,8 @@ export const projects = [
     color: "#92b2fe",
     field: "Computer vision",
     stack: "C++20 · Python · ONNX Runtime · FastAPI · SQLite",
-    summary: "Turning dashcam footage into a repair queue.",
+    summary:
+      "A dashcam sees the same pothole across frames. A repair crew needs one work order.",
     intro:
       "A driver passes one pothole. A camera sees it in frame after frame. How do you turn all those detections into one useful maintenance record?",
     flow: [
@@ -65,7 +66,8 @@ export const projects = [
     color: "#ff805c",
     field: "Event processing",
     stack: "Python · Redpanda · ClickHouse · FastAPI · Docker",
-    summary: "Comparing two fraud detectors on the same event.",
+    summary:
+      "When do fraud rules and an anomaly detector disagree on the same payment?",
     intro:
       "A sudden burst of payments is easy to describe as a rule. A change in one customer’s routine is harder. I wanted to see where those signals disagree.",
     flow: ["Generator", "FastAPI", "Rules + ML", "Evaluator", "Streamlit"],
@@ -96,7 +98,8 @@ export const projects = [
     color: "#d3cbab",
     field: "Industrial safety",
     stack: "Python · FAISS · FastAPI · React",
-    summary: "Finding precedents in industrial incident reports.",
+    summary:
+      "How can a safety reviewer find similar incidents and check the source reports?",
     intro:
       "Has this happened before? Our Smart India Hackathon team built a way to trace a new incident narrative back to similar OSHA reports.",
     flow: ["OSHA text", "Risk score", "FAISS search", "Citations", "Review"],
@@ -282,7 +285,7 @@ export const studies = {
       "A fair comparison starts with the same event and the same clock. The evaluator measures from event generation to decision. A production deployment would need its own traffic and latency study.",
   },
   kavach: {
-    role: "Team project with The Last Commit for Smart India Hackathon 2026. The linked repository is my fork.",
+    role: "I worked with The Last Commit at Smart India Hackathon 2026. The linked repository is my fork.",
     result:
       "The team implemented a citation check that flags answers without a supporting report ID.",
     lesson:
@@ -401,7 +404,7 @@ export const highlights = [
 
 export const bio = {
   intro:
-    "AI/ML Engineer building intelligent systems that turn predictions into real-world decisions.",
+    "AI/ML engineer building computer vision tools and software for fraud detection.",
   about:
     "I study computer science at UPES in Dehradun. I’m interested in what happens after a model makes a prediction.",
   question:
@@ -415,9 +418,17 @@ export const bio = {
 export const portraitSet =
   "/portrait-640.avif 640w, /portrait-880.avif 880w, /portrait-1302.avif 1302w";
 export const portraitSizes =
-  "(max-width:700px) 62vw, (max-width:900px) 48vw, min(43vw, 768px)";
+  "(max-width:700px) 54vw, (max-width:1050px) 45vw, min(41vw, 736px)";
 
 export const toolkitHints = {
   select: "Choose a tool to see where I used it.",
   throw: "Flick a ball to throw it. Tap one to see related work.",
+};
+
+export const galleryCopy = {
+  empty: "No projects match your search.",
+  hint: "Try a project name, a tool like Python, or a topic like computer vision.",
+  role: "My role",
+  team: "Team project",
+  result: "Outcome",
 };

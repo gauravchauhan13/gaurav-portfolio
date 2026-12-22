@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import Archive from "./Archive";
 import { Avatar, Badge } from "./Avatar";
 import { Heading } from "./Chrome";
@@ -13,6 +14,7 @@ import {
 } from "./data";
 
 import {
+  galleryCopy,
   highlights,
   bio,
   projects,
@@ -26,15 +28,15 @@ import { Poster } from "./Poster";
 import Motion from "./Motion";
 export const metadata = { alternates: { canonical: "/" } };
 const letters = [
-  ["P", 0, 11, 21, -7],
-  ["O", 12, 23, 15, -9],
+  ["P", 0, 10, 20, -7],
+  ["O", 12, 24, 15, -9],
   ["R", 21, 7, 16, 25],
-  ["T", 35, 0, 20, -3],
-  ["F", 54, 6, 17, 15],
-  ["O", 62, 19, 14, 6],
-  ["L", 73, 14, 15, -9],
-  ["I", 84, 6, 16, 12],
-  ["O", 87, 21, 13, 9],
+  ["T", 35, 0, 18, -3],
+  ["F", 55, 4, 16, 13],
+  ["O", 64.2, 20.5, 12.5, 6],
+  ["L", 74.8, 12, 14, -9],
+  ["I", 85.5, 6, 15, 12],
+  ["O", 88, 21, 13, 9],
 ] as const;
 export default function Home() {
   return (
@@ -95,13 +97,19 @@ export default function Home() {
             <p>{bio.intro}</p>
           </div>
           <div className="actions">
-            <a href="#work">View My Work ↗</a>
+            <a href="#work">
+              View My Work <Icon name="down" />
+            </a>
             <a href="/gaurav-chauhan.pdf" download>
-              Download Résumé ↓
+              Download Résumé <Icon name="download" />
             </a>
             <div>
-              <a href={profiles.GitHub}>GitHub ↗</a>
-              <a href={profiles.LinkedIn}>LinkedIn ↗</a>
+              <a href={profiles.GitHub}>
+                GitHub <Icon name="external" />
+              </a>
+              <a href={profiles.LinkedIn}>
+                LinkedIn <Icon name="external" />
+              </a>
             </div>
           </div>
         </div>
@@ -116,16 +124,23 @@ export default function Home() {
           <p className="lead">{bio.about}</p>
           <p>{bio.question}</p>
           <details>
-            <summary>How I work</summary>
+            <summary>
+              <Icon name="plus" />
+              How I work
+            </summary>
             <p>{bio.method}</p>
           </details>
-          <a href={"mailto:" + email}>{email} ↗</a>
+          <a href={"mailto:" + email}>
+            {email} <Icon name="external" />
+          </a>
         </div>
       </section>
       <section id="work" className="wrap">
         <div className="index-head">
           <small>03 / Project index</small>
-          <a href="#projects">Find a project ↓</a>
+          <a href="#projects">
+            Find a project <Icon name="down" />
+          </a>
         </div>
         <h2 className="outline">Selected work</h2>
         <div className="ribbon" aria-hidden>
@@ -149,19 +164,41 @@ export default function Home() {
                 </a>
                 <div className="copy">
                   <small>{p.field}</small>
-                  <h3>{p.name}</h3>
+                  <h3>
+                    <a href={"/work/" + p.slug}>{p.name}</a>
+                  </h3>
                   <p>{p.summary}</p>
                   {i < 3 && (
                     <>
-                      <p>{study.role}</p>
-                      <p>{study.result}</p>
+                      <p>
+                        <strong>
+                          {p.slug === "kavach"
+                            ? galleryCopy.team
+                            : galleryCopy.role}
+                        </strong>{" "}
+                        {study.role}
+                      </p>
+                      <p>
+                        <strong>{galleryCopy.result}</strong> {study.result}
+                      </p>
                     </>
                   )}
                   <small>{p.stack}</small>
                   <div className="projectLinks">
-                    <a href={"/work/" + p.slug}>Case study →</a>
-                    <a href={github + "/" + p.repo}>GitHub ↗</a>
-                    {!i && <a href={demo}>Demo ↗</a>}
+                    <a
+                      aria-label={"Read " + p.name + " case study"}
+                      href={"/work/" + p.slug}
+                    >
+                      Case study <Icon name="right" />
+                    </a>
+                    <a href={github + "/" + p.repo}>
+                      GitHub <Icon name="external" />
+                    </a>
+                    {!i && (
+                      <a href={demo}>
+                        Demo <Icon name="external" />
+                      </a>
+                    )}
                   </div>
                 </div>
                 <Simulation index={i} />
@@ -207,7 +244,14 @@ export default function Home() {
           <h3>Credentials &amp; achievements</h3>
           {credentials.map((c, i) => (
             <div className="row" key={c}>
-              {i === 3 ? <a href={profiles.LeetCode}>{c} ↗</a> : c}
+              <Icon name="star" />
+              {i === 3 ? (
+                <a href={profiles.LeetCode}>
+                  {c} <Icon name="external" />
+                </a>
+              ) : (
+                c
+              )}
             </div>
           ))}
         </div>

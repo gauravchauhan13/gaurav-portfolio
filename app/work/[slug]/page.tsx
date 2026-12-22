@@ -1,6 +1,7 @@
+import { Icon } from "../../Icon";
 import { studies, type Slug } from "../../data";
 import { Simulation } from "../../Simulation";
-import Link from "next/link";
+
 import Image from "next/image";
 import { projects, github } from "../../data";
 import { Poster } from "../../Poster";
@@ -33,7 +34,11 @@ export default async function Case({ params }: Props) {
     repo = github + "/" + p.repo;
   return (
     <section className="wrap study">
-      <Link href="/#work">← Selected work</Link>
+      {/* A document navigation reattaches gallery observers and enables native view transitions. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/#projects">
+        <Icon name="left" /> Selected work
+      </a>
       <div className="split">
         <div>
           <small>
@@ -55,8 +60,11 @@ export default async function Case({ params }: Props) {
       <Simulation index={i} />
       <h2 className="subhead">System flow</h2>
       <ol style={{ background: p.color }}>
-        {p.flow.map((s) => (
-          <li key={s}>{s}</li>
+        {p.flow.map((s, index) => (
+          <li key={s}>
+            {index > 0 && <Icon name="right" />}
+            {s}
+          </li>
         ))}
       </ol>
       {!i && (
@@ -102,16 +110,20 @@ export default async function Case({ params }: Props) {
       <div className="sources">
         {!i && (
           <a href="https://roadguard-dashboard.onrender.com">
-            Live dashboard ↗
+            Live dashboard <Icon name="external" />
           </a>
         )}
-        <a href={repo}>GitHub ↗</a>
+        <a href={repo}>
+          GitHub <Icon name="external" />
+        </a>
         {p.evidence && (
-          <a href={repo + "/blob/HEAD/" + p.evidence}>Implementation notes ↗</a>
+          <a href={repo + "/blob/HEAD/" + p.evidence}>
+            Implementation notes <Icon name="external" />
+          </a>
         )}
       </div>
       <a className="next" href={"/work/" + next.slug}>
-        Next / {next.name} →
+        Next / {next.name} <Icon name="right" />
       </a>
     </section>
   );

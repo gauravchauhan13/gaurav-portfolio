@@ -142,7 +142,7 @@ nav a[aria-current]::after {
 }
 .cover h1 span[aria-hidden] {
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   animation-name: none, drift;
 }
@@ -184,11 +184,11 @@ nav a[aria-current]::after {
   }
 }
 .portrait {
-  width: 48%;
+  width: 46%;
   aspect-ratio: 1302/1208;
   position: absolute;
   bottom: -1px;
-  left: 26%;
+  left: 27%;
   transform-origin: 50% bottom;
   clip-path: polygon(
     24% 0,
@@ -282,7 +282,7 @@ nav a[aria-current]::after {
 }
 .intro b {
   font:
-    900 3.35cqw/0.98 Archivo,
+    900 3.35cqw/0.98 var(--font-display),
     sans-serif;
   letter-spacing: -0.06em;
 }
@@ -343,10 +343,10 @@ nav a[aria-current]::after {
   transition: transform 0.56s cubic-bezier(0.22, 0.75, 0.22, 1);
   text-align: left;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
 }
-.id[data-dragged] {
+.id[data-down] {
   cursor: grabbing;
 }
 .id[aria-pressed="true"] {
@@ -410,13 +410,6 @@ summary {
   font-weight: 800;
   gap: 10px;
 }
-summary:before {
-  content: "+";
-  color: #ae3511;
-}
-details[open] summary:before {
-  content: "−";
-}
 .about em,
 .reveal span:last-child {
   position: relative;
@@ -439,9 +432,11 @@ details[open] summary:before {
     transform: scaleX(0);
   }
 }
-.reveal.seen span {
+.reveal span {
   display: inline-block;
   white-space: pre;
+}
+.reveal.seen span {
   animation: word 0.6s both cubic-bezier(0.15, 0.78, 0.3, 1);
 }
 @keyframes word {
@@ -484,7 +479,7 @@ details[open] summary:before {
 }
 .feature .copy h3 {
   font:
-    850 clamp(32px, 3.5vw, 66px)/1 Archivo,
+    850 clamp(32px, 3.5vw, 66px)/1 var(--font-display),
     sans-serif;
   letter-spacing: -0.065em;
 }
@@ -559,11 +554,11 @@ details[open] summary:before {
   padding: 1vw;
   background: #efeee9;
 }
-.sim svg {
+.sim > svg {
   display: block;
   width: 100%;
   font:
-    700 16px DM,
+    700 16px var(--font-body),
     sans-serif;
 }
 .sim text {
@@ -788,10 +783,10 @@ details[open] summary:before {
   justify-items: center;
   gap: 4px;
   min-width: 11%;
-  font: 600 13px DM;
+  font: 600 13px var(--font-body);
 }
 .slot button {
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   position: static;
   justify-content: center;
@@ -827,8 +822,7 @@ details[open] summary:before {
   padding: 18px 0;
   align-items: center;
 }
-.education .row:before {
-  content: "✳";
+.education .icon-star {
   color: #ba3710;
   margin-right: 8px;
 }
@@ -856,7 +850,7 @@ footer .reveal span:last-child:after {
 .address button {
   color: var(--paper);
 }
-.sent svg {
+.sent .plane {
   animation: fly 1.3s ease-in-out;
 }
 @keyframes fly {
@@ -868,46 +862,6 @@ footer .reveal span:last-child:after {
     transform: translate(-54px, 40px);
     opacity: 0;
   }
-}
-[data-dev] {
-  --paper: #172222;
-  --ink: #fffbec;
-  --line: #556765;
-}
-[data-dev] body {
-  font-family: monospace;
-}
-[data-dev] .cover h1 span[aria-hidden],
-[data-dev] .copy small,
-[data-dev] #projects input::placeholder {
-  color: var(--ink);
-}
-[data-dev] .outline {
-  -webkit-text-stroke-color: var(--ink);
-}
-[data-dev] .id,
-[data-dev] .sim {
-  color: #111;
-}
-[data-dev] .hint,
-[data-dev] em {
-  color: #ff865a;
-}
-[data-dev] .brand img {
-  filter: drop-shadow(0 0 2px white);
-}
-[data-dev] .actions > a:hover,
-[data-dev] .slot button:hover,
-[data-dev] .slot button[aria-pressed="true"] {
-  color: #111;
-}
-[data-dev] .progress {
-  height: 4px;
-}
-[data-dev] header:after {
-  content: "</>";
-  color: #ff875b;
-  font: bold 16px monospace;
 }
 @media (max-width: 1050px) {
   .feature .entry {
@@ -942,8 +896,8 @@ footer .reveal span:last-child:after {
     width: 30%;
   }
   .portrait {
-    width: 51%;
-    left: 24.5%;
+    width: 48%;
+    left: 26%;
   }
   .actions {
     width: 25%;
@@ -996,21 +950,19 @@ footer .reveal span:last-child:after {
   nav a {
     padding: 8px 2px;
   }
-  [data-dev] header:after {
-    display: none;
-  }
+
   .cover {
     width: 92%;
     height: auto;
     aspect-ratio: auto;
-    padding-top: min(76vw, 50svh);
-    margin: 4vh auto 22px;
+    padding-top: 72.68vw;
+    margin: 3svh auto 18px;
   }
   .portrait {
-    width: min(62%, 39svh);
-    left: calc(50% - min(31%, 19.5svh));
+    width: 58%;
+    left: 21%;
     bottom: auto;
-    top: min(21cqw, 13svh);
+    top: 25.5cqw;
   }
   .intro,
   .actions {
@@ -1028,7 +980,8 @@ footer .reveal span:last-child:after {
   }
   .intro {
     text-align: center;
-    padding-top: 16px;
+    padding-top: 19px;
+    border-top: 1px solid var(--line);
     background: var(--paper);
   }
   .actions {
@@ -1094,9 +1047,7 @@ footer .reveal span:last-child:after {
   .sim {
     padding: 12px;
   }
-  .sim figcaption {
-    font-size: 10px;
-  }
+
   .contribution {
     grid-template-columns: 1fr;
   }
@@ -1178,14 +1129,11 @@ footer .reveal span:last-child:after {
   .feature .sim {
     padding: 10px;
   }
-  .sim svg {
+  .sim > svg {
     font-size: 18px;
   }
   .study .split {
     gap: 20px;
-  }
-  .sim figcaption {
-    font-size: 11px;
   }
 }
 @media (max-width: 900px) and (min-width: 701px) {
@@ -1240,7 +1188,7 @@ footer .reveal span:last-child:after {
 .compact .sim {
   padding: 14px;
 }
-.compact .sim svg {
+.compact .sim > svg {
   max-width: 440px;
   margin: auto;
   font-size: 19px;
@@ -1468,4 +1416,277 @@ html:not([data-still]) .playground[data-free="true"] .group b {
 .playground[data-free="true"] button[data-down] {
   background: var(--accent);
   box-shadow: 0 8px 15px #18110e25;
+}
+
+/* Shared controls and project navigation */
+.icon {
+  display: inline-block;
+  vertical-align: -0.14em;
+  flex: none;
+  pointer-events: none;
+}
+a:has(.icon),
+.hint {
+  gap: 0.35em;
+}
+summary .icon {
+  color: #ae3511;
+  transition: transform 0.2s;
+}
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+.study li {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 36px);
+}
+.study .next {
+  letter-spacing: -0.055em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.study .next .icon {
+  width: 0.75em;
+  height: 0.75em;
+}
+.education .row {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+.education a {
+  min-width: 0;
+}
+.education .icon-star {
+  margin: 0;
+  align-self: center;
+}
+.education .row a {
+  align-items: center;
+}
+.email,
+.about a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.social a:focus-visible,
+.address :focus-visible {
+  outline-color: #ff9466;
+}
+:focus-visible {
+  scroll-margin-block: 12px;
+}
+.intro p {
+  text-wrap: pretty;
+}
+.cover h1 span[aria-hidden] {
+  animation-play-state: running;
+}
+.cover:not(.playing) h1 span[aria-hidden],
+.cover h1 span.held[aria-hidden] {
+  animation-play-state: paused;
+}
+.cover h1 span.held[aria-hidden] {
+  cursor: grabbing;
+}
+.actions > a {
+  gap: 0.34em;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.actions > a:active,
+.art:active .poster {
+  transform: scale(0.98);
+}
+.actions > a:first-child:focus-visible {
+  background: var(--accent);
+  color: var(--ink);
+}
+.hint {
+  display: block;
+}
+.id:focus-visible {
+  outline-offset: 5px;
+}
+.id[data-down] {
+  transition-duration: 0.12s;
+}
+.playground[data-free="false"] button:not([data-down]) {
+  transition: translate 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+}
+.playground[data-free="true"] button {
+  touch-action: none;
+}
+.slot button:focus-visible {
+  z-index: 4;
+}
+.tool-label {
+  position: absolute;
+  top: 12px;
+  inset-inline: 0;
+  text-align: center;
+  font-weight: 800;
+  pointer-events: none;
+}
+.tool-label:empty,
+[data-still] .tool-label,
+[data-still] .drag-hint {
+  display: none;
+}
+#projects .empty {
+  padding: 22px 0 32px;
+  border-top: 1px solid var(--line);
+}
+.empty p {
+  margin-bottom: 0.25em;
+}
+#projects .empty button {
+  font-weight: 750;
+}
+.entry .copy h3 {
+  margin: 5px 0 0;
+}
+.copy h3 a {
+  font-weight: inherit;
+}
+.entry .copy > small:first-child {
+  color: #9e340d;
+  letter-spacing: 0.06em;
+}
+.entry .copy strong {
+  display: block;
+  font-size: 0.8em;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.1em;
+}
+.entry .projectLinks a {
+  gap: 0.32em;
+}
+.projectLinks a:hover,
+.entry h3 a:hover {
+  text-decoration-color: var(--accent);
+}
+.sim figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  margin: 4px 0 0;
+}
+.sim .scene-control {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 18px;
+  border: 1px solid currentColor;
+}
+.sim:has([data-paused="true"]) > svg * {
+  animation-play-state: paused !important;
+}
+[data-still] .scene-control,
+.preview .scene-control {
+  display: none !important;
+}
+.sim .scene-control:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sim .scene-control:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .entry .art:focus-visible {
+    outline-offset: 6px;
+  }
+  .projectLinks .icon,
+  .actions .icon {
+    transition: translate 0.2s;
+  }
+  .projectLinks a:hover .icon-right {
+    translate: 3px 0;
+  }
+  .actions a:first-child:hover .icon-down {
+    translate: 0 2px;
+  }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .cover h1 span[aria-hidden] {
+    cursor: default;
+  }
+  .slot button:not([data-down]) {
+    cursor: pointer;
+  }
+  .gallery .art:hover .poster svg {
+    scale: 1;
+    rotate: -9deg;
+  }
+}
+@media (max-width: 700px) {
+  .cover {
+    margin-top: clamp(20px, 3.2svh, 36px);
+  }
+  .intro {
+    isolation: isolate;
+  }
+  .intro p {
+    text-wrap: balance;
+  }
+  .actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+  }
+  .actions > a {
+    min-height: 48px;
+  }
+  .study li .icon {
+    rotate: 90deg;
+  }
+  .study .next {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(21px, 6.7vw, 34px);
+  }
+  .study h1 {
+    font-size: clamp(36px, 12vw, 70px);
+  }
+  .about .hint {
+    font-size: 11px;
+  }
+  .education .row {
+    align-items: center;
+  }
+  .job h3 {
+    margin-top: 0;
+  }
+  .group b {
+    font-size: 16px;
+  }
+  .entry .copy > small:first-child {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .scene-control,
+  .drag-hint {
+    display: none !important;
+  }
+  .cover h1 span[aria-hidden],
+  .slot button,
+  .id {
+    touch-action: pan-y pinch-zoom;
+  }
+  .sim .box {
+    transform: var(--start);
+  }
+  .sim .particle:nth-of-type(3) {
+    offset-distance: 53%;
+  }
+  .sim .particle:nth-of-type(4) {
+    offset-distance: 87%;
+  }
 }

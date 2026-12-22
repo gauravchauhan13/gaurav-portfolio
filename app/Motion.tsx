@@ -75,7 +75,7 @@ export default function Motion() {
           },
           { transform: "none", clipPath: "inset(0)" },
         ],
-        850,
+        480,
         delay,
       );
     }
@@ -86,6 +86,9 @@ export default function Motion() {
         document.documentElement.hasAttribute("data-still")
       ) {
         animations.forEach((a) => a.cancel());
+        preview.replaceChildren();
+        preview.classList.remove("open");
+        gallery.forEach((el) => (el.style.transform = ""));
         portrait.style.translate = "";
         card.style.rotate = "";
         return;
@@ -95,7 +98,9 @@ export default function Motion() {
         0,
         Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)),
       );
-      portrait.style.translate = "0 " + Math.min(24, scrollY * 0.05) + "px";
+      if (portrait.hasAttribute("data-visible"))
+        portrait.style.translate =
+          innerWidth <= 700 ? "" : "0 " + Math.min(14, scrollY * 0.035) + "px";
       if (bounds.bottom < 0 || bounds.top > innerHeight) return;
       const mobile = innerWidth <= 700;
       tiles.forEach((el, i) => {
@@ -126,8 +131,9 @@ export default function Motion() {
       const link = poster.closest("a")!;
       link.addEventListener(
         "pointerenter",
-        () => {
+        (e) => {
           if (
+            e.pointerType !== "mouse" ||
             !fine.matches ||
             document.documentElement.hasAttribute("data-still")
           )
@@ -135,14 +141,23 @@ export default function Motion() {
           const entry = link.closest(".entry")!;
           const image = entry.querySelector(".sim") ?? poster;
           preview.replaceChildren(image.cloneNode(true));
-          preview.classList.add("open");
+          preview.querySelector("button")?.remove();
+          preview.querySelector(".sim")?.classList.add("playing");
+          preview.inert = true;
         },
         { signal },
       );
       link.addEventListener(
         "pointermove",
         (e) => {
-          if (!preview.classList.contains("open")) return;
+          if (
+            e.pointerType !== "mouse" ||
+            !fine.matches ||
+            !preview.firstChild ||
+            reduce.matches
+          )
+            return;
+          preview.classList.add("open");
           const r = link.getBoundingClientRect();
           const x =
             e.clientX > innerWidth - 330 ? e.clientX - 300 : e.clientX + 24;
@@ -165,6 +180,7 @@ export default function Motion() {
         () => {
           poster.style.transform = "";
           preview.classList.remove("open");
+          preview.replaceChildren();
         },
         { signal },
       );
@@ -172,21 +188,28 @@ export default function Motion() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting || reduce.matches) return;
+          const nodes = target === band ? tiles : [target as HTMLElement];
+          if (!isIntersecting || reduce.matches) {
+            for (const n of nodes) {
+              const a = animations.get(n);
+              if (a?.playState === "running") a.pause();
+            }
+            return;
+          }
+          if (nodes.every((n) => animations.has(n))) {
+            nodes.forEach((n) => {
+              const a = animations.get(n);
+              if (a?.playState === "paused") a.play();
+            });
+            return;
+          }
           if (target === band) {
             paint();
             sweep();
-          } else
-            fan(
-              target as HTMLElement,
-              innerWidth > 900
-                ? gallery.indexOf(target as HTMLElement) * 105
-                : 0,
-            );
-          observer.unobserve(target);
+          } else fan(target as HTMLElement, 0);
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0 },
     );
     // Keep the drawings moving only while their posters are on screen.
     const drawings = new IntersectionObserver((entries) => {

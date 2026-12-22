@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import { Heading } from "./Chrome";
 import { projects, groups, toolkitHints, type Skill } from "./data";
@@ -10,9 +11,19 @@ export default function Skills() {
   const [version, refresh] = useState(0);
   const board = useRef<HTMLDivElement>(null);
   const [picked, pick] = useState<Skill | null>(null);
+  const [label, show] = useState("");
   const [gravity, toggle] = useState(false);
   useEffect(() => {
-    return bindBalls(board.current!, gravity);
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => {
+      if (media.matches) toggle(false);
+    };
+    media.addEventListener("change", stop);
+    const dispose = bindBalls(board.current!, gravity);
+    return () => {
+      dispose();
+      media.removeEventListener("change", stop);
+    };
   }, [gravity, version]);
 
   return (
@@ -24,21 +35,30 @@ export default function Skills() {
         <button
           className="gravity"
           aria-pressed={gravity}
-          onClick={() => toggle(!gravity)}
+          onClick={() => {
+            show("");
+            toggle(!gravity);
+          }}
         >
-          Gravity {gravity ? "on" : "off"} ↓
+          Gravity {gravity ? "on" : "off"} <Icon name="down" />
         </button>
         <button
           onClick={() => {
             pick(null);
+            show("");
             toggle(false);
             refresh((v) => v + 1);
           }}
         >
-          Reset ↺
+          Reset <Icon name="reset" />
         </button>
       </div>
       <div className="playground" ref={board} data-free={gravity} key={version}>
+        {gravity && (
+          <span className="tool-label" aria-hidden>
+            {label || picked?.[1]}
+          </span>
+        )}
         {groups.map(([group, list]) => (
           <div className="group" key={group}>
             <b>{group}</b>
@@ -48,6 +68,10 @@ export default function Skills() {
                   aria-pressed={picked === skill}
                   onClick={() => pick(skill)}
                   aria-label={skill[1]}
+                  onFocus={() => show(skill[1])}
+                  onBlur={() => show("")}
+                  onPointerEnter={() => show(skill[1])}
+                  onPointerLeave={() => show("")}
                   title={skill[1]}
                 >
                   <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden>
@@ -66,7 +90,7 @@ export default function Skills() {
             <strong>{picked[1]}</strong>
             {picked[2].map((i) => (
               <a href={"/work/" + projects[i].slug} key={i}>
-                {projects[i].name} ↗
+                {projects[i].name} <Icon name="right" />
               </a>
             ))}
           </>

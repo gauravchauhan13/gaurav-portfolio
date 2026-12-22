@@ -1,15 +1,3 @@
-@font-face {
-  font-family: DM;
-  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-@font-face {
-  font-family: Archivo;
-  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 * {
   box-sizing: border-box;
 }
@@ -20,6 +8,7 @@
   --line: #c9c8c1;
 }
 html {
+  color-scheme: only light;
   scroll-behavior: smooth;
   scroll-padding-top: 24px;
 }
@@ -33,7 +22,7 @@ figure {
 }
 body {
   font:
-    500 clamp(16px, 1.2vw, 21px)/1.5 DM,
+    500 clamp(16px, 1.2vw, 21px)/1.5 var(--font-body),
     Arial,
     sans-serif;
   background: var(--paper);
@@ -116,7 +105,7 @@ header a {
 .cover h1 span[aria-hidden] {
   position: absolute;
   font:
-    900 1em/0.8 Archivo,
+    900 1em/0.8 var(--font-display),
     Arial,
     sans-serif;
   letter-spacing: -0.09em;
@@ -135,13 +124,13 @@ header a {
     transform: translate(0, 0) rotate(0deg);
   }
   25% {
-    transform: translate(0.32cqw, -0.85cqw) rotate(2.5deg);
+    transform: translate(0.32cqw, -0.46cqw) rotate(1.4deg);
   }
   50% {
     transform: translate(-0.26cqw, -0.18cqw) rotate(-0.8deg);
   }
   75% {
-    transform: translate(-0.34cqw, 0.86cqw) rotate(-2.4deg);
+    transform: translate(-0.34cqw, 0.46cqw) rotate(-1.4deg);
   }
 }
 @keyframes rise {
@@ -203,7 +192,7 @@ h2,
 .study h1,
 .next {
   font:
-    850 clamp(44px, 6vw, 110px)/0.96 Archivo,
+    850 clamp(44px, 6vw, 110px)/0.96 var(--font-display),
     sans-serif;
   letter-spacing: -0.075em;
   margin: 28px 0 38px;
@@ -262,7 +251,7 @@ article a,
   right: 3%;
   bottom: -1%;
   font:
-    900 73cqw/0.8 Archivo,
+    900 73cqw/0.8 var(--font-display),
     sans-serif;
   letter-spacing: -0.105em;
   color: #171612;
@@ -404,10 +393,7 @@ ol {
   margin: 4vw 0;
   font-weight: 800;
 }
-ol li + li:before {
-  content: "→";
-  margin-right: 3vw;
-}
+
 .study .row {
   padding: 4vw 0;
 }
@@ -543,9 +529,7 @@ ol li + li:before {
   ol {
     padding: 22px;
   }
-  ol li + li:before {
-    content: "↓";
-  }
+
   .sources {
     gap: 18px;
   }
@@ -601,7 +585,7 @@ ol li + li:before {
 #projects input::placeholder {
   color: #53524e;
 }
-#projects button {
+#projects .empty button {
   font: inherit;
   cursor: pointer;
   background: none;
@@ -612,10 +596,10 @@ ol li + li:before {
   text-underline-offset: 4px;
 }
 .ribbon:not([data-ready]) {
-  display: none;
+  visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .study .lane {
+  .study .poster.playing .lane {
     animation: drive 1s linear 4;
   }
   .gallery .poster[data-playing] {

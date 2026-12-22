@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "./Icon";
 import { bio, portraitSet, portraitSizes } from "./data";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -16,6 +17,7 @@ export function Avatar() {
     observer.observe(face);
     function follow(event: PointerEvent) {
       if (
+        event.pointerType !== "mouse" ||
         !visible ||
         frame ||
         document.documentElement.hasAttribute("data-still")
@@ -37,9 +39,12 @@ export function Avatar() {
         );
       });
     }
+    const center = () => face.style.removeProperty("--look");
+    document.addEventListener("pointerleave", center);
     document.addEventListener("pointermove", follow, { passive: true });
     return () => {
       observer.disconnect();
+      document.removeEventListener("pointerleave", center);
       cancelAnimationFrame(frame);
       document.removeEventListener("pointermove", follow);
     };
@@ -57,7 +62,7 @@ export function Avatar() {
         <Image
           unoptimized
           loading="eager"
-          decoding="sync"
+          decoding="async"
           fetchPriority="high"
           src="/portrait.webp"
           onLoad={() => ref.current?.setAttribute("data-loaded", "")}
@@ -112,11 +117,13 @@ export function Badge() {
     <div className="strap">
       <button
         className="id"
+        aria-label={flipped ? "Show student ID" : "Flip student ID"}
         aria-describedby="flip-hint"
         aria-pressed={flipped}
         onClick={(e) => {
           const b = e.currentTarget;
-          if (!b.hasAttribute("data-dragged") || e.detail === 0) flip(!flipped);
+          if (!b.hasAttribute("data-dragged") || e.detail === 0)
+            flip((v) => !v);
         }}
       >
         <span className="front" aria-hidden={flipped}>
@@ -141,7 +148,8 @@ export function Badge() {
         </span>
       </button>
       <small className="hint" id="flip-hint">
-        Drag or flip me ↻
+        <span className="drag-hint">Drag sideways or </span>tap to flip{" "}
+        <Icon name="reset" />
       </small>
     </div>
   );

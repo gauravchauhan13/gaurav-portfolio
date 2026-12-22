@@ -1,9 +1,23 @@
-﻿import { Controls, Contact } from "./Chrome";
+import localFont from "next/font/local";
+import { Icon } from "./Icon";
+import { Controls, Contact } from "./Chrome";
 import Image from "next/image";
 
 import "./style.css";
 import "./interactions.css";
 import { origin } from "./data";
+const display = localFont({
+  src: "../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-display",
+  display: "swap",
+});
+const body = localFont({
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-body",
+  display: "swap",
+});
 export const metadata = {
   icons: { icon: "/gaurav-chauhan.svg" },
   metadataBase: new URL(origin),
@@ -17,7 +31,11 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      className={[display.variable, body.variable].join(" ")}
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -69,7 +87,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
           <Controls />
           <a className="resume" href="/gaurav-chauhan.pdf" download>
-            Résumé ↓
+            Résumé <Icon name="download" />
           </a>
         </header>
         <main id="main">{children}</main>

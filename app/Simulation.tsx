@@ -1,3 +1,4 @@
+import { SceneControl } from "./Chrome";
 import { captions, diagramLabels, sceneNames } from "./data";
 export function Simulation({ index: i }: { index: number }) {
   const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending][i - 3];
@@ -124,7 +125,10 @@ export function Simulation({ index: i }: { index: number }) {
           </>
         )}
       </svg>
-      <figcaption>Illustrative simulation · {sceneNames[i]}</figcaption>
+      <figcaption>
+        <span>Illustrative simulation · {sceneNames[i]}</span>
+        <SceneControl name={sceneNames[i]} />
+      </figcaption>
     </figure>
   );
 }

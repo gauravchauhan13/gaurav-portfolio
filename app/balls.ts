@@ -15,7 +15,8 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
     held: false,
   }));
   type Ball = (typeof balls)[number];
-  let width = 0,
+  let visible = false,
+    width = 0,
     height = 0,
     size = 0,
     frame = 0,
@@ -108,7 +109,8 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
   }
   function wake() {
     quiet = 0;
-    if (gravity && !frame && !still()) frame = requestAnimationFrame(step);
+    if (gravity && visible && !frame && !still())
+      frame = requestAnimationFrame(step);
   }
   function reset() {
     cancelAnimationFrame(frame);
@@ -125,6 +127,15 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
     }
     wake();
   }
+  const view = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) wake();
+    else {
+      cancelAnimationFrame(frame);
+      frame = last = elapsed = 0;
+    }
+  });
+  view.observe(zone);
   const resize = new ResizeObserver(reset);
   resize.observe(zone);
   const motion = new MutationObserver(reset);
@@ -144,7 +155,9 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
     el.addEventListener(
       "pointerdown",
       (e) => {
-        if (e.button !== 0 || b.held || still()) return;
+        if (e.button !== 0 || b.held) return;
+        moved = false;
+        if (still() || (!gravity && e.pointerType !== "mouse")) return;
         ox = e.clientX - b.x;
         oy = e.clientY - b.y;
         time = e.timeStamp;
@@ -194,6 +207,11 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
         const release = Math.exp(-Math.max(0, e.timeStamp - time - 22) / 40);
         b.vx = vx * release;
         b.vy = vy * release;
+        if (!gravity) {
+          b.x = b.left;
+          b.y = b.top;
+          draw(b);
+        }
         wake();
       },
       abort,
@@ -209,6 +227,7 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
   }
   return () => {
     abort.abort();
+    view.disconnect();
     resize.disconnect();
     motion.disconnect();
     cancelAnimationFrame(frame);

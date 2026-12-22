@@ -239,7 +239,7 @@ test("intro, letter physics, avatar and keyboard modes", async ({ page }) => {
   await page.locator(".brand").click({ clickCount: 3 });
   await expect(root).toHaveAttribute("data-secret", "");
   await page.keyboard.press("Shift+D");
-  await expect(root).toHaveAttribute("data-dev", "");
+  await expect(root).not.toHaveAttribute("data-dev", "");
   await expect(page.locator(".motion-switch")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(root).toHaveAttribute("data-still", "");
@@ -424,3 +424,105 @@ for (const width of [320, 1440]) {
     },
   );
 }
+
+test("return to searchable projects, pause a scene and recover from no results", async ({
+  page,
+}) => {
+  await page.goto("/work/roadguard");
+  await page.getByRole("link", { name: "Selected work" }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
+  const filter = page.getByRole("searchbox");
+  await filter.fill("kavach python");
+  await expect(page.locator(".entry:visible")).toHaveCount(1);
+  await expect(page.locator(".entry:visible")).toContainText("K.A.V.A.C.H");
+  const scene = page.locator(".scene2");
+  await scene.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  const control = scene.getByRole("button");
+  await control.focus();
+  await page.keyboard.press("Space");
+  await expect(control).toHaveAccessibleName(/Resume/);
+  await expect(scene.locator(".lens")).toHaveCSS(
+    "animation-play-state",
+    "paused",
+  );
+  await page.keyboard.press("Enter");
+  await expect(scene.locator(".lens")).toHaveCSS(
+    "animation-play-state",
+    "running",
+  );
+  await expect(page.locator(".cover h1 span[aria-hidden]").first()).toHaveCSS(
+    "animation-play-state",
+    "paused",
+  );
+  await filter.fill("not a project");
+  await expect(page.locator(".empty")).toContainText("No projects match");
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(filter).toBeFocused();
+  await expect(page.locator(".entry:visible")).toHaveCount(projects.length);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(control).toBeHidden();
+});
+test("mobile swipes scroll across the ID and taps flip it", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  await page.goto("/");
+  const card = page.locator(".id");
+  await card.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await page.waitForTimeout(700);
+  const cdp = await page.context().newCDPSession(page);
+  const swipe = async (dx: number, dy: number) => {
+    const r = (await card.boundingBox())!;
+    const x = r.x + r.width / 2,
+      y = r.y + r.height / 2;
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x, y }],
+    });
+    for (let k = 1; k <= 8; k++) {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: x + (dx * k) / 8, y: y + (dy * k) / 8 }],
+      });
+      await page.waitForTimeout(20);
+    }
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  };
+  await swipe(70, 0);
+  await expect(card).toHaveAttribute("aria-pressed", "false");
+  const before = await page.evaluate(() => scrollY);
+  await swipe(0, -130);
+  await expect
+    .poll(() => page.evaluate(() => scrollY))
+    .toBeGreaterThan(before + 35);
+  await expect(card).toHaveAttribute("aria-pressed", "false");
+  await page.waitForTimeout(900);
+  const box = (await card.boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(card).toHaveAttribute("aria-pressed", "true");
+  await page.close();
+});
+test("blocked clipboard selects just the email address", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Copy email" }).click();
+  await expect(page.locator(".address button")).toHaveText("Email selected");
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+    "gauravchauhan2318@gmail.com",
+  );
+});

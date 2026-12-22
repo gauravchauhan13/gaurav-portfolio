@@ -39,7 +39,7 @@ export function coverPhysics(
           d = Math.max(1, Math.hypot(rx, ry));
         const force = still()
           ? 0
-          : Math.max(0, 1 - d / (b.r * 2.8)) * b.r * 0.27;
+          : Math.max(0, 1 - d / (b.r * 2.8)) * b.r * 0.12;
         let tx = (force * rx) / d,
           ty = (force * ry) / d;
         if (held) {
@@ -71,7 +71,14 @@ export function coverPhysics(
     b.el.addEventListener(
       "pointerdown",
       (e) => {
-        if (held || e.button !== 0 || still()) return;
+        if (
+          e.pointerType !== "mouse" ||
+          innerWidth <= 700 ||
+          held ||
+          e.button !== 0 ||
+          still()
+        )
+          return;
         measure();
         held = b;
         dx = e.clientX - b.x;
@@ -96,7 +103,7 @@ export function coverPhysics(
   cover.addEventListener(
     "pointermove",
     (e) => {
-      if (still()) return;
+      if (still() || e.pointerType !== "mouse" || innerWidth <= 700) return;
       const r = cover.getBoundingClientRect();
       if (held) {
         held.x = Math.max(
@@ -128,6 +135,10 @@ export function coverPhysics(
   let angle = 0,
     speed = 0,
     start = 0,
+    startY = 0,
+    lastMove = 0,
+    maxSwing = 0.2,
+    entered = false,
     offset = 0,
     drag = false,
     pendulum = 0,
@@ -136,8 +147,8 @@ export function coverPhysics(
     const step = Math.min(0.033, (t - previous) / 1000);
     previous = t;
     if (!drag) {
-      speed += (-26 * Math.sin(angle) - 3.1 * speed) * step;
-      angle += speed * step;
+      speed += (-30 * Math.sin(angle) - 4.6 * speed) * step;
+      angle = clamp(angle + speed * step, maxSwing);
     }
     if (still()) {
       angle = 0;
@@ -155,20 +166,45 @@ export function coverPhysics(
       pendulum = requestAnimationFrame(swing);
     }
   }
+  function measureSwing() {
+    const { left, right } = strap.getBoundingClientRect();
+    const text = strap.nextElementSibling!.getBoundingClientRect();
+    const room = Math.min(
+      left,
+      innerWidth - right,
+      innerWidth <= 700 ? Infinity : text.left - right,
+    );
+    maxSwing = Math.max(
+      0.075,
+      Math.min(0.4, (room - 5) / (strap.offsetHeight - 30)),
+    );
+  }
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !still()) {
-      angle = 0.24;
+    if (!entry.isIntersecting) {
+      cancelAnimationFrame(pendulum);
+      angle = speed = pendulum = 0;
+      strap.style.rotate = "";
+      return;
+    }
+    if (!entered && !still()) {
+      entered = true;
+      measureSwing();
+      angle = Math.min(0.16, maxSwing);
       release();
-      observer.disconnect();
     }
   });
   observer.observe(id);
   id.addEventListener(
     "pointerdown",
     (e) => {
+      if (!e.isPrimary || drag) return;
       id.removeAttribute("data-dragged");
       if (still() || e.button !== 0) return;
+      if (Math.abs(angle) < 0.01) measureSwing();
       start = e.clientX;
+      startY = e.clientY;
+      lastMove = e.timeStamp;
+      id.setAttribute("data-down", "");
       drag = true;
       offset = angle;
       speed = 0;
@@ -179,18 +215,26 @@ export function coverPhysics(
   id.addEventListener(
     "pointermove",
     (e) => {
-      if (still()) return;
+      if (still() || !e.isPrimary || (!drag && e.pointerType !== "mouse"))
+        return;
       const r = id.getBoundingClientRect(),
         x = clamp((e.clientX - r.left) / r.width - 0.5, 0.5);
       id.style.setProperty("--tilt", x * 22 + "deg");
       id.style.setProperty("--shine", 50 + x * 100 + "%");
       if (!drag) return;
-      if (Math.abs(e.clientX - start) > 5) id.setAttribute("data-dragged", "");
+      if (!id.hasAttribute("data-dragged")) {
+        if (Math.hypot(e.clientX - start, e.clientY - startY) < 7) return;
+        id.setAttribute("data-dragged", "");
+      }
       const a = clamp(
         offset - (e.clientX - start) / (strap.offsetHeight * 0.66),
-        innerWidth < 700 ? 0.26 : 0.46,
+        maxSwing,
       );
-      speed = clamp((a - angle) * 36, 1.7);
+      speed = clamp(
+        ((a - angle) * 1000) / Math.max(12, e.timeStamp - lastMove),
+        1.35,
+      );
+      lastMove = e.timeStamp;
       angle = a;
       release();
     },
@@ -202,10 +246,21 @@ export function coverPhysics(
   }
   id.addEventListener(
     "lostpointercapture",
-    () => {
+    (e) => {
+      if (!drag || !e.isPrimary) return;
+      id.removeAttribute("data-down");
+      if (e.timeStamp - lastMove > 80) speed = 0;
       drag = false;
       reset();
       release();
+    },
+    { signal },
+  );
+  id.addEventListener(
+    "pointercancel",
+    () => {
+      id.setAttribute("data-dragged", "");
+      speed = 0;
     },
     { signal },
   );
