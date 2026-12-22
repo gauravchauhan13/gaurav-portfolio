@@ -1,0 +1,423 @@
+﻿export const github = "https://github.com/gauravchauhan13";
+export const email = "gauravchauhan2318@gmail.com";
+export const profiles = {
+  GitHub: github,
+  LinkedIn: "https://www.linkedin.com/in/grv-chauhan/",
+  LeetCode: "https://leetcode.com/u/gauravchauhan13/",
+};
+const host =
+  process.env.VERCEL_ENV === "production"
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+    : process.env.VERCEL_URL;
+export const origin = new URL(
+  process.env.SITE_URL || (host ? `https://${host}` : "http://localhost:3000"),
+).origin;
+export const projects = [
+  {
+    slug: "roadguard",
+    name: "RoadGuard AI",
+    repo: "RoadGuard-Project23",
+    color: "#92b2fe",
+    field: "Computer vision",
+    stack: "C++20 · Python · ONNX Runtime · FastAPI · SQLite",
+    summary: "Turning dashcam footage into a repair queue.",
+    intro:
+      "A driver passes one pothole. A camera sees it in frame after frame. How do you turn all those detections into one useful maintenance record?",
+    flow: [
+      "Video + GPS",
+      "E08 routing",
+      "Crop analysis",
+      "Tracking",
+      "Work orders",
+    ],
+    notes: [
+      [
+        "Two views of the road",
+        "The E08 router compares confidence in the pothole class from two detectors. YOLOv8n works at 640 pixels and YOLO11n examines a 960-pixel view. The margin between scores determines which set of detections continues through the pipeline.",
+      ],
+      [
+        "What counts as damage?",
+        "A shadow can look like a crack. GoogLeNet reviews cropped regions, then a U-Net with a ResNet-18 encoder estimates how much of a crack region is affected. The C++ engine runs exported models through ONNX Runtime.",
+      ],
+      [
+        "Keeping related images together",
+        "The RDD2022 India audit found 7,706 annotated images and 8,203 raw boxes across ten label strings. The four-class conversion kept 7,145 images and excluded 561 containing only other labels. For classifier training, crops sharing a source image stay in one partition to prevent leakage.",
+      ],
+      [
+        "One defect, one location",
+        "Overlap and containment checks consolidate boxes within a frame. Tracking associates detections over time. The project README reports up to 70% fewer redundant secondary inferences with tracking. This is an upper bound for repeated work, not a measured speedup for the whole system.",
+      ],
+      [
+        "From coordinates to repairs",
+        "GPS readings are interpolated at frame timestamps. Without coordinates, inspection can continue visually. The local dashboard pairs FastAPI with SQLite so a reviewer can move between map locations, severity rankings and work orders.",
+      ],
+      [
+        "Where the evidence stops",
+        "The release check recorded no false alarms on seven clean-road samples. Seven scenes leave plenty of room for surprises in rain, glare or unfamiliar pavement. I’d expand that set and report results separately by lighting and road surface.",
+      ],
+    ],
+    evidence: "docs/PHASE8A_DATA_QUALITY_REPORT.md",
+  },
+  {
+    slug: "fraudpulse",
+    name: "FraudPulse",
+    repo: "FraudPulse",
+    color: "#ff805c",
+    field: "Event processing",
+    stack: "Python · Redpanda · ClickHouse · FastAPI · Docker",
+    summary: "Comparing two fraud detectors on the same event.",
+    intro:
+      "A sudden burst of payments is easy to describe as a rule. A change in one customer’s routine is harder. I wanted to see where those signals disagree.",
+    flow: ["Generator", "FastAPI", "Rules + ML", "Evaluator", "Streamlit"],
+    notes: [
+      [
+        "A fair comparison",
+        "Synthetic customer profiles produce labeled transactions with injected scenarios such as account takeovers and rapid transfers. Both detectors receive the same object, so event ordering and labels are comparable.",
+      ],
+      [
+        "Two paths through the system",
+        "An Isolation Forest scores behavioral outliers. A deterministic evaluator maintains recent activity windows and mirrors the analytical SQL rules. ClickHouse stores events and rule alerts.",
+      ],
+      [
+        "What happens if the broker stalls?",
+        "The API publishes events to Redpanda through a Kafka-compatible interface and dispatches directly to both evaluators. The demo can keep running in process during broker outages. That fallback limits what the benchmark says about distributed delivery.",
+      ],
+      [
+        "Reading the benchmark",
+        "F1 summarizes the balance of precision and recall. The 95th and 99th latency percentiles expose slow decisions that a mean can hide. All comparisons use generated events, so real banking traffic would need a separate evaluation.",
+      ],
+    ],
+    evidence: "benchmark/metrics.py",
+  },
+  {
+    slug: "kavach",
+    name: "K.A.V.A.C.H AI",
+    repo: "SIH",
+    color: "#d3cbab",
+    field: "Industrial safety",
+    stack: "Python · FAISS · FastAPI · React",
+    summary: "Finding precedents in industrial incident reports.",
+    intro:
+      "Has this happened before? Our Smart India Hackathon team built a way to trace a new incident narrative back to similar OSHA reports.",
+    flow: ["OSHA text", "Risk score", "FAISS search", "Citations", "Review"],
+    notes: [
+      [
+        "Team context",
+        "The Last Commit developed this safety intelligence prototype for Smart India Hackathon 2026. The linked repository is my fork. This walkthrough describes the team’s system.",
+      ],
+      [
+        "Estimating risk",
+        "The offline build combines logistic regression on text features with XGBoost on structured fields. It calibrates the combined score for serious injury or fatality risk and shows contributing factors for review.",
+      ],
+      [
+        "Retrieving the evidence",
+        "TF-IDF and truncated SVD encode the narratives into 384 dimensions. FAISS searches normalized vectors for similar reports. The FastAPI service exposes the results to a React dashboard.",
+      ],
+      [
+        "When the Copilot has no source",
+        "The Safety Copilot checks for a supporting report ID and marks unsupported answers as ungrounded. Similar wording alone cannot establish causation. Organization fields and the demonstration timeline are synthetic.",
+      ],
+    ],
+    evidence: "docs/DEVIATIONS.md",
+  },
+  {
+    slug: "motor",
+    name: "PD Motor",
+    repo: "PD-detector",
+    color: "#b4ce89",
+    field: "Applied research",
+    stack: "MediaPipe · OpenCV · Python · SciPy",
+    summary: "Measuring rhythm and motion from fingertip traces.",
+    intro:
+      "A hand moving toward the camera can make the same tap look larger. This research prototype explores how to measure movement consistently from video and drawings.",
+    flow: ["Frames", "Landmarks", "Signal", "Peaks", "Features"],
+    notes: [
+      [
+        "Removing scale",
+        "MediaPipe landmarks give the thumb and index finger positions. The pipeline divides their separation by a wrist-to-palm reference distance so changes in camera distance have less influence.",
+      ],
+      [
+        "Finding the beat",
+        "The tapping module resamples the signal at 50 Hz and smooths it with a Savitzky–Golay filter. Peak timing and amplitude describe pauses, variation in rhythm and changes in movement size.",
+      ],
+      [
+        "A second task",
+        "The drawing path examines spiral and wave traces with image processing and machine learning. It provides a separate view of motor patterns. Input quality checks matter because missed landmarks can resemble pauses.",
+      ],
+      [
+        "Research limits",
+        "This is an educational prototype. Its outputs describe patterns in the study data and cannot diagnose Parkinson’s disease or estimate an individual’s disease probability.",
+      ],
+    ],
+    evidence: "features/tapping.py",
+  },
+  {
+    slug: "image-detector",
+    name: "AI Image Detector",
+    repo: "AI-image-detector",
+    color: "#ffbdcd",
+    field: "Image classification",
+    stack: "PyTorch · EfficientNet-B0 · Gradio",
+    summary: "Taking an image classifier from notebook to browser.",
+    intro:
+      "What happens between uploading a photo and seeing two scores? This experiment follows a binary image classifier all the way to a small web interface.",
+    flow: ["Upload", "RGB", "EfficientNet", "Sigmoid", "Gradio"],
+    notes: [
+      [
+        "Training and serving",
+        "The repository separates a training notebook from a Gradio application. The application reconstructs the EfficientNet-B0 classifier and loads the saved model weights before accepting an upload.",
+      ],
+      [
+        "One output, two labels",
+        "The inference path converts inputs to RGB, applies the evaluation transform and runs the model with gradients disabled. A sigmoid maps the output to a score. The second label gets its complement.",
+      ],
+      [
+        "Testing the boundary",
+        "A confident prediction cannot establish provenance. A useful next experiment would compare the same images before and after compression and hold out entire generator families to measure generalization.",
+      ],
+    ],
+    evidence: "ai_image_detector_deploy/app.py",
+  },
+  {
+    slug: "calix",
+    name: "Calix",
+    repo: "calix",
+    color: "#bcb0ed",
+    field: "Android engineering",
+    stack: "Kotlin · Jetpack Compose · Android",
+    summary: "Designing a privacy-focused Android app for offline use.",
+    intro:
+      "What should still work when a phone loses its connection? During my research internship, I worked on Calix, an Android project that put offline use and privacy at the center of that question.",
+    flow: [
+      "Offline use",
+      "Interface design",
+      "Emulator checks",
+      "Device testing",
+    ],
+    notes: [
+      [
+        "Start with the device",
+        "I treated a phone without a connection as an ordinary use case. That meant thinking through which actions someone could finish locally and where the interface needed to make the limits of offline use clear.",
+      ],
+      [
+        "Keep the screen understandable",
+        "I used Kotlin and Jetpack Compose for the Android interface. A useful design question was whether someone could tell what had happened after an action, even if the phone stayed offline.",
+      ],
+      [
+        "Check the installed app",
+        "I built an installable APK and ran functional and regression checks on emulators and physical devices. The emulator made it easier to repeat a sequence. On a phone, I could try the same sequence with the actual keyboard, screen and touch controls.",
+      ],
+      [
+        "What I took away",
+        "The most useful test case starts with a change in circumstances. I’d ask what someone expects to see if they complete an action offline, leave the app and return later. That question connects interface design, privacy and reliability.",
+      ],
+    ],
+    evidence: null,
+  },
+  {
+    slug: "spendly",
+    name: "Spendly",
+    repo: "Spendly-Finance-tracking-app",
+    color: "#f6c45b",
+    field: "Personal finance",
+    stack: "React · JavaScript · Chart.js · date-fns",
+    summary: "Tracing everyday expenses through budgets and monthly reports.",
+    intro:
+      "A spending total tells you how much left your account. To understand where it went, you need a category, a time window and a way to compare the two. I built Spendly around those questions.",
+    flow: ["Record", "Categorize", "Filter by date", "Compare", "Visualize"],
+    notes: [
+      [
+        "Capturing an expense",
+        "The expense form requires an amount, category and description. It converts the amount to a number before passing the entry to the shared React context. The category is what makes a later comparison possible.",
+      ],
+      [
+        "Defining a month",
+        "The reporting component offers the current month and three- or six-month windows. It uses date-fns to start at the first day of the earliest month and end at the close of the current month. A three-month view in March begins on January 1, even in a leap year.",
+      ],
+      [
+        "Following the money",
+        "After filtering by date, the report groups expense entries by category and sums their amounts. Chart.js turns those totals into a breakdown. The budget overview answers a different question by comparing the sum for one category with its assigned limit.",
+      ],
+      [
+        "A boundary worth testing",
+        "The budget overview sums the transactions it receives, while the report applies its own date range. If the two views receive different time windows, both can calculate correctly and still disagree. My next step would be to share one date filter and test it with entries on either side of midnight at month-end.",
+      ],
+    ],
+    evidence: "src/components/Reports.js",
+  },
+];
+export const jobs = [
+  [
+    "Sep – Nov 2026",
+    "Research Intern",
+    "IRDE, DRDO · Dehradun",
+    "I worked on privacy-focused Android software, with an emphasis on offline reliability and testing on physical devices.",
+  ],
+  [
+    "Jun – Jul 2026",
+    "Software Development Intern",
+    "Industrial Training Institute · Chamba",
+    "I built a spam filtering pipeline, from cleaning messages and extracting features to training and evaluating a supervised classifier.",
+  ],
+];
+export const credentials = [
+  "Oracle Cloud Infrastructure 2025 Generative AI Professional",
+  "Oracle Cloud Infrastructure AI Foundations Associate",
+  "AI & Machine Learning · E&ICT Academy, IIT Roorkee",
+  "LeetCode 100 Days Badge · 2026",
+];
+export const studies = {
+  roadguard: {
+    role: "I built the vision pipeline, tracking logic and inspection dashboard.",
+    result:
+      "I audited 7,706 annotated images and 8,203 raw boxes. Seven clean test scenes produced zero false alarms.",
+    lesson:
+      "Count unique repairs alongside detections. A detector can be right in every frame and still produce a misleading queue.",
+  },
+  fraudpulse: {
+    role: "I built the synthetic event generator, detector comparison and benchmark dashboard.",
+    result:
+      "The evaluator reports precision, recall, F1 and p50, p95 and p99 decision latency for each detector on synthetic events.",
+    lesson:
+      "A fair comparison starts with the same event and the same clock. The evaluator measures from event generation to decision. A production deployment would need its own traffic and latency study.",
+  },
+  kavach: {
+    role: "Team project with The Last Commit for Smart India Hackathon 2026. The linked repository is my fork.",
+    result:
+      "The team implemented a citation check that flags answers without a supporting report ID.",
+    lesson:
+      "A similarity score is useful only if the reviewer can open the precedent and check what made it relevant.",
+  },
+  motor: {
+    role: "I developed a research prototype to extract motion features from tapping videos and drawings.",
+    result:
+      "The tapping path produces timing, amplitude and pause features from a resampled signal.",
+    lesson:
+      "Check landmark quality before interpreting a pause. Tracking loss can look like a change in movement.",
+  },
+  "image-detector": {
+    role: "I connected a training notebook to a Gradio interface for image classification.",
+    result:
+      "The interface returns two complementary scores for a single image.",
+    lesson:
+      "Scores alone cannot establish where an image came from. Evaluation needs images outside the training distribution.",
+  },
+  calix: {
+    role: "As a research intern, I worked on offline Android behavior and device testing.",
+    result: "I tested an installable APK on emulators and physical devices.",
+    lesson:
+      "An emulator makes repeated checks easy. Device-specific touch and keyboard behavior still needs hands-on testing.",
+  },
+  spendly: {
+    role: "I built the React expense form and budget and reporting views.",
+    result:
+      "Reports support the current month and three- and six-month windows.",
+    lesson:
+      "When totals disagree, check the filter boundaries before looking at how the chart is drawn.",
+  },
+};
+export type Slug = keyof typeof studies;
+export const demo = "https://roadguard-dashboard.onrender.com";
+
+import type icons from "./icons.json";
+export type Skill = [keyof typeof icons, string, number[]];
+export const groups: [string, Skill[]][] = [
+  [
+    "Machine learning & vision",
+    [
+      ["pytorch", "PyTorch", [4]],
+      ["opencv", "OpenCV", [3]],
+      ["onnx", "ONNX", [0]],
+    ],
+  ],
+  [
+    "Programming languages",
+    [
+      ["python", "Python", [0, 1, 2, 3, 4]],
+      ["cplusplus", "C++", [0]],
+      ["kotlin", "Kotlin", [5]],
+      ["javascript", "JavaScript", [6]],
+    ],
+  ],
+  [
+    "Backend & APIs",
+    [
+      ["fastapi", "FastAPI", [0, 1, 2]],
+      ["gradio", "Gradio", [4]],
+    ],
+  ],
+  [
+    "Databases & data engineering",
+    [
+      ["sqlite", "SQLite", [0, 2]],
+      ["clickhouse", "ClickHouse", [1]],
+    ],
+  ],
+  [
+    "Deployment & tools",
+    [
+      ["docker", "Docker", [1]],
+      ["render", "Render", [0]],
+    ],
+  ],
+];
+
+export const captions = [
+  "Three observations of the same pothole converge on one maintenance marker.",
+  "Each synthetic payment reaches both detectors. Orange marks a suspicious example.",
+  "A report query finds nearby incident narratives in a vector index and brings the closest matches forward.",
+  "Two fingertip landmarks move together and apart. The graph traces the changing distance during repeated taps.",
+  "A landscape passes through the classifier. Two bars show complementary example scores for AI-generated and real images.",
+  "A phone loses its connection. A tap still receives local feedback in this illustrative offline interaction.",
+  "Three example expenses become color-coded slices of a monthly spending chart.",
+];
+
+export const sceneNames = [
+  "Tracking",
+  "Synthetic events",
+  "Report search",
+  "Tap rhythm",
+  "Image classification",
+  "Offline interaction",
+  "Monthly spending",
+];
+export const diagramLabels = {
+  motor: ["Fingertips", "Separation"],
+  detector: ["Image", "AI-generated", "Real"],
+  calix: ["Offline", "Tap"],
+  spendly: ["Expenses", "By category", "Food", "Travel", "Books"],
+};
+
+export const highlights = [
+  [
+    "Developed privacy-focused Android software for offline use.",
+    "Tested the app on emulators and physical devices.",
+  ],
+  [
+    "Prepared messages and extracted features for spam filtering.",
+    "Trained and evaluated a supervised email classifier.",
+  ],
+];
+
+export const bio = {
+  intro:
+    "AI/ML Engineer building intelligent systems that turn predictions into real-world decisions.",
+  about:
+    "I study computer science at UPES in Dehradun. I’m interested in what happens after a model makes a prediction.",
+  question:
+    "When a dashcam sees the same pothole in ten frames, how many repairs should appear on the map? Questions like that pull me between computer vision, backend engineering and applied research.",
+  method:
+    "I start by deciding what to count. In RoadGuard, crops from the same photo stay in one data split. In FraudPulse, I send both detectors the same transaction. I keep those decisions alongside the models so someone else can repeat the comparison.",
+  interest: "I love computer vision and building tools that work offline.",
+  message: "Show me a problem you’re curious about.",
+};
+
+export const portraitSet =
+  "/portrait-640.avif 640w, /portrait-880.avif 880w, /portrait-1302.avif 1302w";
+export const portraitSizes =
+  "(max-width:700px) 62vw, (max-width:900px) 48vw, min(43vw, 768px)";
+
+export const toolkitHints = {
+  select: "Choose a tool to see where I used it.",
+  throw: "Flick a ball to throw it. Tap one to see related work.",
+};

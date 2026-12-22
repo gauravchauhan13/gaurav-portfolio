@@ -1,0 +1,80 @@
+﻿import { Controls, Contact } from "./Chrome";
+import Image from "next/image";
+
+import "./style.css";
+import "./interactions.css";
+import { origin } from "./data";
+export const metadata = {
+  icons: { icon: "/gaurav-chauhan.svg" },
+  metadataBase: new URL(origin),
+  title: {
+    default: "Gaurav Chauhan — AI/ML Engineer & Software Developer",
+    template: "%s — Gaurav Chauhan",
+  },
+  description:
+    "Computer vision, machine learning and software engineering by Gaurav Chauhan, a computer science undergraduate at UPES in Dehradun.",
+  openGraph: { images: ["/cover.png"] },
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.hardwareConcurrency<=2||navigator.connection?.saveData)d.setAttribute('data-still','');else if(location.pathname==='/'&&!location.hash&&!localStorage.getItem('gc-visited')){d.setAttribute('data-arrive','');localStorage.setItem('gc-visited','1')}}catch{}`,
+          }}
+        />
+      </head>
+      <body id="top">
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <header>
+          {/* Native document navigation keeps cross-page transitions intact. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="brand" href="/#top">
+            <Image
+              unoptimized
+              src="/gaurav-chauhan.svg"
+              alt=""
+              width={44}
+              height={44}
+            />{" "}
+            Gaurav Chauhan
+            <svg
+              className="trace"
+              aria-hidden
+              viewBox="0 0 111 111"
+              fill="none"
+              strokeWidth="16"
+            >
+              <path
+                pathLength="1"
+                stroke="currentColor"
+                d="M56 22A24 24 0 1 0 59 39H35"
+              />
+              <path
+                pathLength="1"
+                stroke="#f55524"
+                d="M102 59A25 25 0 1 0 102 90"
+              />
+            </svg>
+          </a>
+          <nav>
+            {["About", "Work", "Experience", "Contact"].map((x) => (
+              <a key={x} href={"/#" + x.toLowerCase()}>
+                {x}
+              </a>
+            ))}
+          </nav>
+          <Controls />
+          <a className="resume" href="/gaurav-chauhan.pdf" download>
+            Résumé ↓
+          </a>
+        </header>
+        <main id="main">{children}</main>
+        <Contact />
+      </body>
+    </html>
+  );
+}

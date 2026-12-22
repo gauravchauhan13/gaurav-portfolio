@@ -1,0 +1,336 @@
+import { captions, diagramLabels, sceneNames } from "./data";
+export function Simulation({ index: i }: { index: number }) {
+  const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending][i - 3];
+  return (
+    <figure className={"sim scene" + i}>
+      <svg
+        viewBox="0 0 420 212"
+        role="img"
+        aria-label={captions[i]}
+        strokeWidth="2"
+        stroke="currentColor"
+        fill="none"
+      >
+        {ExtraScene ? (
+          <ExtraScene />
+        ) : i === 0 ? (
+          <>
+            <path fill="#31353c" d="M36 196 150 25H270L384 196Z" />
+            <path
+              stroke="#fff9e9"
+              strokeDasharray="12 9"
+              d="M208 32V189"
+              className="divider"
+            />
+            {[0, 1, 2].map((k) => (
+              <g key={k} className={"box b" + k}>
+                <path fill="#141412" d="M-18 0-5-7 12-4 19 4 2 9-14 6Z" />
+                <rect stroke="#ff9466" x="-27" y="-17" width="54" height="34" />
+              </g>
+            ))}
+            <g className="pin">
+              <path
+                d="M254 139Q215 100 234 80A27 27 0 1 1 274 116Z"
+                fill="#ff692e"
+              />
+              <circle cx="254" cy="99" r="9" fill="#fff" />
+            </g>
+            <text x="10" y="22">
+              Frames
+            </text>
+            <text x="310" y="22">
+              1 repair
+            </text>
+          </>
+        ) : i === 1 ? (
+          <>
+            {["Risk rules", "Isolation Forest"].map((label, j) => (
+              <g key={label}>
+                <path
+                  d={
+                    j
+                      ? "M22 105H70L134 164H274L340 105H396"
+                      : "M22 105H70L134 46H274L340 105H396"
+                  }
+                />
+                <text x="204" textAnchor="middle" y={j ? 195 : 30}>
+                  {label}
+                </text>
+                {[0, 1, 2, 3].map((n) => (
+                  <circle
+                    key={n}
+                    className={j ? "particle lower" : "particle"}
+                    r={n === 2 ? 8 : 5}
+                    fill={n === 2 ? "#ff591e" : "#1a1a19"}
+                    style={{ animationDelay: -n * 0.92 + "s" }}
+                  />
+                ))}
+              </g>
+            ))}
+            <text x="15" y="86">
+              Event
+            </text>
+            <text x="335" y="86">
+              Score
+            </text>
+            <circle cx="70" cy="105" r="8" fill="white" />
+            <circle cx="340" cy="105" r="8" fill="white" />
+          </>
+        ) : (
+          <>
+            <text x="20" y="32">
+              Incident
+            </text>
+            <text x="158" y="32">
+              FAISS
+            </text>
+            <text x="290" y="32">
+              Matches
+            </text>
+            <path
+              d="M50 113 150 68 222 106 144 159 50 113 222 106 190 170 150 68M222 106 334 77M222 106 334 155"
+              strokeDasharray="6 5"
+              className="connections"
+            />
+            {[
+              [50, 113],
+              [150, 68],
+              [222, 106],
+              [144, 159],
+              [190, 170],
+            ].map(([x, y]) => (
+              <circle key={x} cx={x} cy={y} r="9" fill="#242521" />
+            ))}
+            <g className="lens">
+              <circle
+                cx="50"
+                cy="113"
+                r="22"
+                strokeWidth="5"
+                stroke="#b33711"
+              />
+              <path d="M66 129l15 15" strokeWidth="6" stroke="#b33711" />
+            </g>
+            {[46, 126].map((v, k) => (
+              <g
+                key={v}
+                className="report"
+                style={{ animationDelay: k * 0.22 + "s" }}
+              >
+                <rect x="305" y={v} width="76" height="62" fill="#fffaf0" />
+                <path d={`M316 ${v + 16}h50m-50 12h35m-35 12h45`} />
+              </g>
+            ))}
+          </>
+        )}
+      </svg>
+      <figcaption>Illustrative simulation · {sceneNames[i]}</figcaption>
+    </figure>
+  );
+}
+
+function TapTrace() {
+  const [tips, signal] = diagramLabels.motor;
+  return (
+    <>
+      <text x="80" y="29" textAnchor="middle">
+        {tips}
+      </text>
+      <text x="282" y="29" textAnchor="middle">
+        {signal}
+      </text>
+      <path
+        d="M23 70V53H42M119 53H138V70M23 163V180H42M119 180H138V163"
+        strokeWidth="3"
+      />
+      <path d="M80 76V157" strokeDasharray="4 5" />
+      {[76, 157].map((y, j) => (
+        <g key={y} className={j ? "tip bottomTip" : "tip"}>
+          <path
+            d={j ? "M32 174L80 157" : "M32 89L80 76"}
+            strokeWidth="18"
+            strokeLinecap="round"
+            stroke="#253624"
+          />
+          <circle cx="80" cy={y} r="10" fill="#ff793e" />
+          <circle cx="80" cy={y} r="16" stroke="#486337" />
+        </g>
+      ))}
+      <path d="M162 60V177H404" strokeWidth="2.5" />
+      <path
+        d="M162 79H403M162 122H403M162 165H403"
+        strokeDasharray="3 5"
+        opacity=".35"
+      />
+      {[0, 1, 2, 3].map((n) => (
+        <g key={n} transform={`translate(${162 + n * 60},0)`}>
+          <path
+            d="M0 79C15 79 15 165 30 165S45 79 60 79"
+            stroke="#315329"
+            strokeWidth="4"
+          />
+          <circle cx="30" cy="165" r="5" fill="#ff793e" />
+        </g>
+      ))}
+      <g className="traceHead">
+        <path d="M162 61V176" stroke="#ba4519" />
+        <circle className="tracePoint" cx="162" cy="79" r="7" fill="#ff793e" />
+      </g>
+    </>
+  );
+}
+
+function ImageScan() {
+  const [image, generated, real] = diagramLabels.detector;
+  return (
+    <>
+      <text x="92" y="29" textAnchor="middle">
+        {image}
+      </text>
+      <rect x="15" y="48" width="156" height="133" rx="5" fill="#fff9f0" />
+      <circle cx="120" cy="87" r="21" fill="#ff713c" />
+      <path d="M16 153L61 91L98 142L124 115L170 160V180H16Z" fill="#2c2530" />
+      <path d="M16 156L57 124L104 166L141 145L170 162V180H16Z" fill="#e591af" />
+      <g className="scanBeam">
+        <path d="M11 51H175" stroke="#b42354" strokeWidth="4" />
+        <path d="M11 55H175" stroke="#fff" />
+      </g>
+      <path d="M187 113H217M206 102L217 113L206 124" strokeWidth="3" />
+      {[generated, real].map((label, j) => (
+        <g key={label} transform={`translate(238,${j ? 141 : 66})`}>
+          <text>{label}</text>
+          <rect y="12" width="165" height="18" fill="#fff9f0" />
+          <rect
+            className="scoreFill"
+            y="12"
+            width={j ? 114 : 51}
+            height="18"
+            fill={j ? "#302333" : "#ff703b"}
+          />
+        </g>
+      ))}
+    </>
+  );
+}
+
+function OfflineTap() {
+  const [offline, tap] = diagramLabels.calix;
+  return (
+    <>
+      <g strokeWidth="5" strokeLinecap="round">
+        <path d="M34 84Q76 45 118 84M48 99Q76 73 104 99M62 113Q76 100 90 113" />
+        <circle cx="76" cy="126" r="4" fill="currentColor" />
+        <path
+          className="disconnect"
+          pathLength="1"
+          d="M41 55L114 128"
+          stroke="#b33315"
+          strokeWidth="7"
+        />
+      </g>
+      <text x="76" y="161" textAnchor="middle">
+        {offline}
+      </text>
+      <rect x="158" y="12" width="104" height="188" rx="18" fill="#292435" />
+      <rect x="165" y="19" width="90" height="174" rx="13" fill="#fffbf2" />
+      <path d="M197 29H223M198 184H222" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="210" cy="90" r="29" fill="#d4caef" />
+      <path
+        className="confirmed"
+        pathLength="1"
+        d="M194 90L205 101L227 78"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="6"
+      />
+      <rect x="180" y="139" width="60" height="24" rx="12" fill="#b7a3f0" />
+      <circle
+        className="tapWave"
+        cx="210"
+        cy="151"
+        r="22"
+        stroke="#b43c18"
+        strokeWidth="3"
+      />
+      <path d="M231 151H345V125" strokeDasharray="4 5" />
+      <g className="tapCursor">
+        <path
+          d="M210 151L251 163L236 170L249 187L238 194L226 177L218 190Z"
+          fill="#ff763c"
+        />
+      </g>
+      <text x="345" y="112" textAnchor="middle">
+        {tap}
+      </text>
+    </>
+  );
+}
+
+function Spending() {
+  const [title, chart, ...items] = diagramLabels.spendly;
+  const colors = ["#f9713c", "#a897ea", "#b3d080"];
+  const shares = [50, 30, 20];
+  return (
+    <>
+      <text x="92" y="28" textAnchor="middle">
+        {title}
+      </text>
+      <text x="313" y="28" textAnchor="middle">
+        {chart}
+      </text>
+      {items.map((name, j) => (
+        <g key={name} transform={`translate(16,${49 + j * 50})`}>
+          <path
+            d={`M148 19H179L217 ${69 - j * 50}H230`}
+            strokeDasharray="4 4"
+          />
+          <rect width="148" height="38" rx="5" fill="#fffcf4" />
+          <circle cx="17" cy="19" r="7" fill={colors[j]} />
+          <text x="33" y="25">
+            {name}
+          </text>
+          <text x="137" y="25" textAnchor="end">
+            {shares[j]}
+          </text>
+          <g transform={`translate(164,19)`}>
+            <circle
+              className="transfer"
+              cx="0"
+              cy="0"
+              r="6"
+              fill={colors[j]}
+              style={
+                {
+                  animationDelay: j * 0.65 + "s",
+                  "--rise": 50 - j * 50 + "px",
+                } as React.CSSProperties
+              }
+            />
+          </g>
+        </g>
+      ))}
+      <g transform="rotate(-90 313 118)" strokeWidth="33">
+        <circle cx="313" cy="118" r="55" stroke="#fffcf4" />
+        {shares.map((value, j) => (
+          <circle
+            key={value}
+            className="slice"
+            cx="313"
+            cy="118"
+            r="55"
+            pathLength="100"
+            stroke={colors[j]}
+            strokeDasharray={`${value - 1} ${101 - value}`}
+            strokeDashoffset={
+              -shares.slice(0, j).reduce((sum, v) => sum + v, 0)
+            }
+            style={{ animationDelay: j * 0.65 + "s" }}
+          />
+        ))}
+      </g>
+      <text x="313" y="125" textAnchor="middle" fontSize="23">
+        100
+      </text>
+    </>
+  );
+}

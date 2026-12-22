@@ -1,0 +1,426 @@
+﻿import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { projects } from "../app/data";
+for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
+  test("layout " + width, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const path of ["/", ...projects.map((p) => "/work/" + p.slug)]) {
+      const response = await page.goto(path);
+      expect(response?.ok()).toBeTruthy();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("h1")).toHaveCount(1);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      if (width === 390 || width === 1440) {
+        await page.screenshot({
+          fullPage: true,
+          path:
+            "output/playwright/" + width + path.replaceAll("/", "-") + ".png",
+        });
+        if (width === 390) {
+          const result = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+            .analyze();
+          expect
+            .soft(
+              result.violations.map((v) => [
+                v.id,
+                v.nodes.map((n) => n.target),
+              ]),
+            )
+            .toEqual([]);
+        }
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test("navigation and motion", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/#work/);
+  await page.locator(".gallery a").first().click();
+  await expect(page.locator("h1")).toHaveText("RoadGuard AI");
+  await page.locator(".next").click();
+  await expect(page.locator("h1")).toHaveText("FraudPulse");
+  await page.getByText("Back to top").click();
+  await expect(page).toHaveURL(/#top/);
+});
+
+for (const width of [390, 1440]) {
+  test("project archive and animated ribbon " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await expect(page.locator(".gallery .lane")).toHaveCount(1);
+    await expect(page.locator(".gallery img")).toHaveCount(0);
+    const band = page.locator(".ribbon");
+    await expect(band.locator(".poster")).toHaveCount(7);
+    await expect(page.getByRole("button", { name: /Replay/ })).toHaveCount(0);
+    const letters = page.locator(".cover h1 span[aria-hidden]");
+    await expect
+      .poll(() =>
+        letters.evaluateAll(
+          (nodes) =>
+            nodes.filter((el) =>
+              el
+                .getAnimations()
+                .some(
+                  (a) =>
+                    a.effect?.getTiming().iterations === Infinity &&
+                    a.playState === "running",
+                ),
+            ).length,
+        ),
+      )
+      .toBe(9);
+    const positions = () =>
+      letters.evaluateAll((nodes) =>
+        nodes.map((el) => getComputedStyle(el).transform),
+      );
+    await page.waitForTimeout(1600);
+    const initial = await positions();
+    await expect.poll(positions).not.toEqual(initial);
+    await page.screenshot({
+      path: "output/playwright/floating-" + width + ".png",
+    });
+
+    await expect(page.locator(".outline")).toHaveCSS(
+      "-webkit-text-stroke-color",
+      "rgb(76, 75, 70)",
+    );
+    await expect(band).toBeVisible();
+    await band.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" }),
+    );
+    await expect
+      .poll(() =>
+        band.evaluate(
+          (el) =>
+            el
+              .getAnimations({ subtree: true })
+              .filter((a) => a.playState === "running").length,
+        ),
+      )
+      .toBeGreaterThan(0);
+    await page.waitForTimeout(3500);
+    await page.screenshot({
+      path: "output/playwright/ribbon-" + width + ".png",
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(band).toBeHidden();
+    await expect(letters.first()).toHaveCSS("animation-name", "none");
+    const entries = page.locator(".entry:visible");
+    await expect(entries).toHaveCount(7);
+    const search = page.getByRole("searchbox");
+    await search.fill("fork");
+    await expect(entries).toHaveCount(1);
+    await expect(entries).toContainText("K.A.V.A.C.H");
+    await search.fill("Kotlin");
+    await expect(entries).toHaveCount(1);
+    await expect(entries).toContainText("Calix");
+    await search.fill("zzzz");
+    await page.getByRole("button", { name: "Clear search" }).click();
+    await expect(entries).toHaveCount(7);
+  });
+}
+
+test("new projects link from the grid and shortlist", async ({ page }) => {
+  await page.goto("/");
+  for (const slug of ["calix", "spendly"]) {
+    const path = "/work/" + slug;
+    await expect(page.locator('.entry .art[href="' + path + '"]')).toHaveCount(
+      1,
+    );
+    await page.locator('.gallery .art[href="' + path + '"]').click();
+    await expect(page).toHaveURL(new RegExp(path + "$"));
+    await expect(page.locator(".study .row")).toHaveCount(4);
+    await expect(page.locator(".study .poster svg > g")).toBeVisible();
+    await expect(page.locator('.sources a[href*="blob"]')).toHaveCount(
+      slug === "calix" ? 0 : 1,
+    );
+    await page.goBack();
+  }
+});
+
+for (const width of [390, 1440]) {
+  test(
+    "each visible poster animates its own drawing " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto("/");
+      const posters = page.locator(".gallery .poster");
+      const names = [
+        "drive",
+        "heartbeat",
+        "signal",
+        "wind",
+        "scan",
+        "unlock",
+        "bounce-coin",
+      ];
+      for (const [index, name] of names.entries()) {
+        const poster = posters.nth(index);
+        await poster.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        await expect
+          .poll(() =>
+            poster.locator("svg").evaluate((el) =>
+              el
+                .getAnimations({ subtree: true })
+                .filter(
+                  (a) => a.playState === "running" && a instanceof CSSAnimation,
+                )
+                .map((a) => (a as CSSAnimation).animationName),
+            ),
+          )
+          .toContain(name);
+      }
+      await page.waitForTimeout(1600);
+      await page.locator(".gallery").screenshot({
+        path: "output/playwright/drawings-" + width + ".png",
+        animations: "allow",
+      });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect
+        .poll(() =>
+          page
+            .locator(".gallery")
+            .evaluate(
+              (el) =>
+                el
+                  .getAnimations({ subtree: true })
+                  .filter((a) => a instanceof CSSAnimation).length,
+            ),
+        )
+        .toBe(0);
+    },
+  );
+}
+
+test("intro, letter physics, avatar and keyboard modes", async ({ page }) => {
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-arrive", "");
+  await page.waitForTimeout(1500);
+  const letter = page.locator("h1 span[aria-hidden]").first();
+  const r = (await letter.boundingBox())!;
+  await page.mouse.move(r.x + r.width * 0.4, r.y + r.height * 0.45);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width * 0.4 + 130, r.y + r.height * 0.45 + 60, {
+    steps: 8,
+  });
+  await expect
+    .poll(() =>
+      letter.evaluate((el) => parseFloat(getComputedStyle(el).translate)),
+    )
+    .toBeGreaterThan(95);
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(() =>
+      letter.evaluate((el) =>
+        Math.abs(parseFloat(getComputedStyle(el).translate)),
+      ),
+    )
+    .toBeLessThan(1);
+  await page.locator(".portrait").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".grin")).toHaveCSS("opacity", "1");
+  await page.locator(".brand").click({ clickCount: 3 });
+  await expect(root).toHaveAttribute("data-secret", "");
+  await page.keyboard.press("Shift+D");
+  await expect(root).toHaveAttribute("data-dev", "");
+  await expect(page.locator(".motion-switch")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(root).toHaveAttribute("data-still", "");
+  await page.reload();
+  await expect(root).not.toHaveAttribute("data-arrive", "");
+});
+test("pendulum, gravity, related work and contact", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const id = page.locator(".id");
+  await id.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await page.waitForTimeout(850);
+  const r = (await id.boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2 - 80, r.y + r.height / 2, {
+    steps: 10,
+  });
+  await expect
+    .poll(() =>
+      page
+        .locator(".strap")
+        .evaluate((el) => Math.abs(parseFloat(getComputedStyle(el).rotate))),
+    )
+    .toBeGreaterThan(5);
+  await page.mouse.up();
+  await expect(id).toHaveAttribute("aria-pressed", "false");
+  await id.focus();
+  await page.keyboard.press("Enter");
+  await expect(id).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(750);
+  await page.screenshot({ path: "output/playwright/flip.png" });
+  await page.getByRole("button", { name: "Kotlin" }).click();
+  await expect(page.locator(".related a")).toHaveText(/Calix/);
+  await page.locator(".gravity").click();
+  await page.waitForTimeout(1100);
+  await expect(page.locator(".slot button").first()).not.toHaveCSS(
+    "translate",
+    "0px",
+  );
+  await page
+    .locator(".playground")
+    .screenshot({ path: "output/playwright/gravity.png" });
+  await page.getByRole("button", { name: /Reset/ }).click();
+  await expect(page.locator(".gravity")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await page.getByRole("button", { name: "Copy email" }).click();
+  await expect(page.locator(".sent")).toHaveText(/Copied/);
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("gauravchauhan2318@gmail.com");
+});
+
+test("primary content works without scripts", async ({ browser }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 780 },
+  });
+  await page.goto("http://127.0.0.1:3146/");
+  await expect(page.locator(".portrait img")).toBeVisible();
+  await expect(page.locator(".gallery .entry")).toHaveCount(projects.length);
+  await expect(page.locator("header button")).toHaveCount(0);
+  await expect(page.locator("#skills")).toContainText("PyTorch");
+  await expect(page.locator(".email")).toBeVisible();
+  await page.locator(".projectLinks a").first().click();
+  await expect(page.locator("h1")).toContainText("RoadGuard");
+  await page.close();
+});
+
+for (const width of [390, 1440]) {
+  test(
+    "project simulations in gallery and studies " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto("/");
+      const motions = [
+        "merge",
+        "route",
+        "search",
+        "readSignal",
+        "readPixels",
+        "confirmTap",
+        "fillCategory",
+      ];
+      const checkScene = async (i: number) => {
+        const scene = page.locator(".scene" + i);
+        await expect(scene.locator("figcaption")).toContainText(
+          "Illustrative simulation",
+        );
+        await scene.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        await expect
+          .poll(() =>
+            scene.evaluate((el) =>
+              el
+                .getAnimations({ subtree: true })
+                .filter(
+                  (a) => a.playState === "running" && a instanceof CSSAnimation,
+                )
+                .map((a) => (a as CSSAnimation).animationName),
+            ),
+          )
+          .toContain(motions[i]);
+      };
+      await expect(page.locator(".sim")).toHaveCount(projects.length);
+      for (let i = 0; i < projects.length; i++) await checkScene(i);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect
+        .poll(() =>
+          page
+            .locator(".sim")
+            .evaluateAll(
+              (els) =>
+                els.flatMap((el) => el.getAnimations({ subtree: true })).length,
+            ),
+        )
+        .toBe(0);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      for (const [i, p] of projects.entries()) {
+        await page.goto("/work/" + p.slug);
+        await checkScene(i);
+      }
+    },
+  );
+}
+for (const width of [320, 1440]) {
+  test(
+    "gravity keeps balls apart and supports throws " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 940 });
+      await page.goto("/");
+      await page
+        .locator("#skills")
+        .evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+      await page.locator(".gravity").click();
+      const board = page.locator(".playground");
+      const balls = page.locator(".slot button");
+      const box = (await board.boundingBox())!;
+      const positions = () =>
+        balls.evaluateAll((els) =>
+          els.map((el) => {
+            const { x, y, width } = el.getBoundingClientRect();
+            return { x: x + width / 2, y: y + width / 2, r: width / 2 };
+          }),
+        );
+      await page.waitForTimeout(3200);
+      const ps = await positions();
+      for (const [i, p] of ps.entries()) {
+        expect(p.x - p.r).toBeGreaterThanOrEqual(box.x - 1);
+        expect(p.x + p.r).toBeLessThanOrEqual(box.x + box.width + 1);
+        expect(p.y + p.r).toBeLessThanOrEqual(box.y + box.height + 1);
+        for (const q of ps.slice(i + 1))
+          expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThan(
+            p.r + q.r - 1,
+          );
+      }
+      const k = ps.findIndex((p) => p.y === Math.min(...ps.map((p) => p.y)));
+      await page.mouse.move(ps[k].x, ps[k].y);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 44, box.y + 120, { steps: 6 });
+      await page.mouse.move(box.x + 130, box.y + 120, { steps: 4 });
+      await page.mouse.up();
+      await expect
+        .poll(async () => (await positions())[k].x)
+        .toBeGreaterThan(box.x + 143);
+      await expect(page.locator(".related a")).toHaveCount(0);
+      await page.getByRole("button", { name: /Reset/ }).click();
+      await expect(page.locator(".playground")).toHaveAttribute(
+        "data-free",
+        "false",
+      );
+    },
+  );
+}

@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 111" width="111" height="111" role="img" aria-labelledby="title">
+  <title id="title">Gaurav Chauhan — GC</title>
+  <defs>
+    <path id="g" d="M62 17 49 26a16 16 0 1 0-1 20H35V32h32v4A32 32 0 1 1 62 17Z"/>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="111" height="111">
+      <rect width="111" height="111" fill="white"/>
+      <use href="#g" stroke="black" stroke-width="6"/>
+    </mask>
+  </defs>
+  <path fill="none" mask="url(#cut)" stroke="#f55524" stroke-width="16" d="M102 59a25 25 0 1 0 0 31"/>
+  <use href="#g" fill="#10100f"/>
+</svg>

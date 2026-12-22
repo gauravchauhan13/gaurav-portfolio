@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.audit/
+output/
+test-results/
+playwright-report/
+.env*
+*.tsbuildinfo
+.vercel/
+
+next-env.d.ts
+emt.txt
+docs/RESEARCH.md
+docs/PROJECT_INVENTORY.md
+docs/CONTENT_SOURCES.md
+*.pdf.bak
