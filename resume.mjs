@@ -1,4 +1,5 @@
-ï»¿import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
 import {
   email,
   profiles,
@@ -41,5 +42,6 @@ await page.setContent(`<!doctype html><html lang="en"><title>Gaurav Chauhan | RÃ
   )
   .join("")}
 <h2>Credentials and practice</h2>${credentials.join("<br>")}</html>`);
-await page.pdf({ path: "public/gaurav-chauhan.pdf", tagged: true });
+await mkdir("output/pdf", { recursive: true });
+await page.pdf({ path: "output/pdf/resume-draft.pdf", tagged: true });
 await browser.close();
