@@ -1,6 +1,14 @@
 "use client";
 import { Icon } from "./Icon";
-import { bio, portraitSet, portraitSizes } from "./data";
+import {
+  coverName,
+  email,
+  profiles,
+  resume,
+  bio,
+  portraitSet,
+  portraitSizes,
+} from "./data";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -115,38 +123,77 @@ export function Badge() {
   const [flipped, flip] = useState(false);
   return (
     <div className="strap">
-      <button
-        className="id"
-        aria-label={flipped ? "Show student ID" : "Flip student ID"}
-        aria-describedby="flip-hint"
-        aria-pressed={flipped}
-        onClick={(e) => {
-          const b = e.currentTarget;
-          if (!b.hasAttribute("data-dragged") || e.detail === 0)
-            flip((v) => !v);
-        }}
-      >
-        <span className="front" aria-hidden={flipped}>
-          <small>GC / Student ID</small>
-          <Image
-            unoptimized
-            src="/portrait-640.avif"
-            width={1302}
-            height={1208}
-            sizes="250px"
-            alt=""
-          />
-          <b>Gaurav Chauhan</b>
-          <small>UPES • AI/ML</small>
-        </span>
-        <span className="back" aria-hidden={!flipped}>
-          <small>Dehradun · UPES</small>
-          <b>B.Tech · CSE</b>
-          <span>Artificial intelligence &amp; machine learning</span>
+      <div className="cardFaces">
+        <button
+          className="id"
+          aria-label={flipped ? "Show student ID" : "Flip student ID"}
+          aria-describedby="flip-hint"
+          aria-pressed={flipped}
+          onClick={(e) => {
+            const b = e.currentTarget;
+            if (!b.hasAttribute("data-dragged") || e.detail === 0)
+              flip((v) => !v);
+          }}
+        >
+          <span className="front" aria-hidden={flipped}>
+            <small>{bio.cardLabel}</small>
+            <Image
+              unoptimized
+              src="/portrait-640.avif"
+              width={1302}
+              height={1208}
+              sizes="250px"
+              alt=""
+            />
+            <b>{coverName}</b>
+            <span>{bio.degree}</span>
+            <span>{bio.specialisation}</span>
+            <small>{bio.university}</small>
+            <svg
+              aria-hidden
+              viewBox="0 0 170 45"
+              width="90%"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M40 12C48-11 9 14 10 28Q14 40 38 16L20 43 36 19 21 23M54 21C51 12 36 30 43 30L55 19Q49 40 66 17Q55 42 77 17Q67 38 85 17L79 30Q91 12 95 19M111 21Q113 14 104 19T99 30L112 18Q107 40 121 17L124 30Q135 14 142 17M31 39Q72 31 158 34" />
+            </svg>
+          </span>
+        </button>
+        <div className="back" inert={!flipped} aria-hidden={!flipped}>
+          <b>{coverName}</b>
+          <span>{bio.title}</span>
+          <small>{bio.location}</small>
+          <a href={"mailto:" + email}>{email}</a>
+          <div className="networks">
+            {(["GitHub", "LinkedIn"] as const).map((name) => (
+              <a key={name} href={profiles[name]}>
+                {name} <Icon name="external" />
+              </a>
+            ))}
+          </div>
           <span>{bio.interest}</span>
-          <strong>{bio.message}</strong>
-        </span>
-      </button>
+          <a href={resume.portfolio}>
+            <Image
+              src="/portfolio-qr.svg"
+              unoptimized
+              alt={bio.scan}
+              width={111}
+              height={111}
+            />
+          </a>
+          <a href="/gaurav-chauhan.vcf" download>
+            {bio.save} <Icon name="download" />
+          </a>
+        </div>
+      </div>
+      <noscript>
+        <a href="/gaurav-chauhan.vcf" download>
+          {bio.save}
+        </a>
+      </noscript>
       <small className="hint" id="flip-hint">
         <span className="drag-hint">Drag sideways or </span>tap to flip{" "}
         <Icon name="reset" />

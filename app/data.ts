@@ -307,13 +307,13 @@ export const jobs = [
     "Sep – Nov 2026",
     "Research Intern",
     "IRDE, DRDO · Dehradun",
-    "I worked on privacy-focused Android software, with an emphasis on offline reliability and testing on physical devices.",
+    "I developed Calix, a privacy-focused Android app that needed to work without a network connection.",
   ],
   [
     "Jun – Jul 2026",
     "Software Development Intern",
     "Industrial Training Institute · Chamba",
-    "I built a spam filtering pipeline, from cleaning messages and extracting features to training and evaluating a supervised classifier.",
+    "I built an email classifier to screen incoming messages for spam in real time.",
   ],
 ];
 export const credentials = [
@@ -386,7 +386,7 @@ import type icons from "./icons.json";
 export type Skill = [keyof typeof icons, string, number[]];
 export const groups: [string, Skill[]][] = [
   [
-    "Machine learning & vision",
+    "AI & machine learning",
     [
       ["pytorch", "PyTorch", [4]],
       ["opencv", "OpenCV", [3]],
@@ -403,21 +403,22 @@ export const groups: [string, Skill[]][] = [
     ],
   ],
   [
-    "Backend & APIs",
+    "Backend development",
     [
       ["fastapi", "FastAPI", [0, 1, 2, 7]],
       ["gradio", "Gradio", [4]],
     ],
   ],
+  ["Frontend development", [["react", "React", [2, 6]]]],
   [
-    "Databases & data engineering",
+    "Databases",
     [
       ["sqlite", "SQLite", [0, 2, 7]],
       ["clickhouse", "ClickHouse", [1]],
     ],
   ],
   [
-    "Deployment & tools",
+    "Tools & infrastructure",
     [
       ["docker", "Docker", [1, 7]],
       ["render", "Render", [0]],
@@ -456,26 +457,49 @@ export const diagramLabels = {
 
 export const highlights = [
   [
-    "Developed privacy-focused Android software for offline use.",
-    "Tested the app on emulators and physical devices.",
+    "I built the Android interface in Kotlin with Jetpack Compose and packaged the app as an installable APK.",
+    "I tested offline workflows on Android emulators and physical devices, checking that the app remained usable without a connection.",
   ],
   [
-    "Prepared messages and extracted features for spam filtering.",
-    "Trained and evaluated a supervised email classifier.",
+    "I cleaned email text and turned each message into features a supervised model could use.",
+    "I trained the classifier and evaluated its predictions against labelled messages.",
   ],
 ];
 
 export const bio = {
+  heroSubtitle: "Student at UPES, Dehradun",
+  title: "AI/ML Engineer & Software Developer",
   intro:
-    "AI/ML engineer building computer vision tools and software for fraud detection.",
+    "I build computer vision systems and tools that help researchers compare machine learning experiments.",
+  internship: "Former Research Intern at IRDE, DRDO",
+  location: "Dehradun, India",
+  heading: "A little about",
+  emphasis: "me.",
   about:
-    "I study computer science at UPES in Dehradun. I’m interested in what happens after a model makes a prediction.",
-  question:
-    "When a dashcam sees the same pothole in ten frames, how many repairs should appear on the map? Questions like that pull me between computer vision, backend engineering and applied research.",
+    "Hi, I’m Gaurav. I’m studying computer science and engineering at UPES in Dehradun, specialising in artificial intelligence and machine learning.",
+  journey:
+    "I like finding out how things work by trying to build them. In computer vision, I’ll start by asking how a model picks out a detail in a picture. Before long, I’m thinking about what the person reviewing that picture needs to see.",
+  experience:
+    "At the Industrial Training Institute in Chamba, I built an email spam classifier. Later, as a research intern at IRDE, DRDO, I worked on a privacy-focused Android app. I tested which tasks still worked when the phone was offline.",
+  approach:
+    "I enjoy tracking down the reason for a surprising result. When two models disagree, I start by checking whether they saw the same data. These days I’m exploring computer vision and building tools that make experiments easier to repeat.",
+  invitation:
+    "Working on an applied AI project or looking for a research collaborator? I’d love to hear from you.",
+  interest: "Ask me how I compare two models.",
+  methodTitle: "How I work",
   method:
-    "I start by deciding what to count. In RoadGuard, crops from the same photo stay in one data split. In FraudPulse, I send both detectors the same transaction. I built ResearchForge to record those choices alongside each experiment so another researcher can check the comparison.",
-  interest: "I love computer vision and building tools that work offline.",
-  message: "Show me a problem you’re curious about.",
+    "Before I compare results, I decide what should stay the same. In FraudPulse, both detectors see the same synthetic payments. In RoadGuard, I keep crops of the same photo together so the model can’t train on one part and get tested on another.",
+  explore: "Explore My Work",
+  talk: "Let’s Talk",
+  cardLabel: "GC / Student ID",
+  scan: "Scan for my portfolio",
+  save: "Save Contact",
+  degree: "B.Tech in Computer Science & Engineering",
+  specialisation: "Artificial Intelligence and Machine Learning",
+  university: "UPES, Dehradun",
+  seo: "Gaurav Chauhan | AI/ML Engineer & Software Developer",
+  description:
+    "Explore Gaurav Chauhan’s work in computer vision, applied machine learning and Android development. UPES undergraduate and former research intern at IRDE, DRDO.",
 };
 
 export const portraitSet =
@@ -557,4 +581,59 @@ export const resume = {
     "AI & Machine Learning · E&ICT Academy, IIT Roorkee",
     "LeetCode · 168+ problems solved, 100 Days Badge (2026), 51-day max streak",
   ],
+};
+
+export const coverName = "Gaurav Chauhan";
+export const jobTools = [
+  "Kotlin · Jetpack Compose",
+  "Supervised learning · Text classification",
+];
+export const education = {
+  location: "Dehradun · 2024 – present",
+  course:
+    "B.Tech in Computer Science & Engineering, Artificial Intelligence & Machine Learning",
+  preview: "Credential summary",
+};
+export const lab = {
+  title: "The Lab",
+  prompt: "Would you flag this payment?",
+  description:
+    "Try a simplified FraudPulse rule. A payment of ₹10,000 or more, or four payments in a minute, triggers a review.",
+  notice:
+    "Simulation with invented thresholds and synthetic payments. No model runs here.",
+  amount: "Payment amount",
+  count: "Payments this minute",
+  reasons: [
+    "Within both limits",
+    "Large payment",
+    "Rapid payments",
+    "Large and rapid payments",
+  ],
+  alerts: ["Pass", "Review"],
+  payments: [
+    ["Groceries", 850, 1],
+    ["Electronics", 18500, 1],
+    ["Gift cards", 2400, 5],
+  ] as const,
+};
+export const reports = [
+  "Pump · Seal leak",
+  "Conveyor · Belt jam",
+  "Valve · Pressure loss",
+];
+export const previews = {
+  road: "Dashcam illustration",
+  map: "Repair map",
+  trace: "Follow the route",
+  change: "Change sample",
+  incident: "Filter sample incidents",
+  empty: "No matching incidents",
+  split: "Change one assignment",
+  restore: "Restore split",
+  match: "10 / 10 unchanged",
+  mismatch: "9 / 10 unchanged",
+  images: ["Landscape", "Night sky"],
+  detector: "Preset scores only",
+  sample: "Illustrative preview",
+  archive: "Project archive",
 };

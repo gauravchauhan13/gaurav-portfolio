@@ -1,3 +1,4 @@
+import { Instrument } from "./Lab";
 import { SceneControl } from "./Chrome";
 import { captions, diagramLabels, projects, sceneNames } from "./data";
 export function Simulation({ index }: { index: number }) {
@@ -19,11 +20,39 @@ export function Simulation({ index }: { index: number }) {
           <ExtraScene />
         ) : i === 0 ? (
           <>
-            <path fill="#31353c" d="M36 196 150 25H270L384 196Z" />
+            <g stroke="none">
+              <path fill="#ffba81" d="M0 0H420V212H0Z" />
+              <circle cx="281" cy="44" r="27" fill="#fff4bd" />
+              <path
+                fill="#806c68"
+                d="M0 32 50 20 116 56 162 41 220 62 300 40 330 46 397 23 420 44V212H0Z"
+              />
+              <path
+                fill="#454938"
+                d="M0 43 35 59 65 48 108 63H280L353 46 406 53 420 44V212H0Z"
+              />
+              <path fill="#303237" d="M0 212 182 63H236L420 212Z" />
+              <path
+                stroke="#ffd8ad"
+                strokeWidth="3"
+                d="M12 212 184 63M400 212 233 63"
+              />
+              <path
+                stroke="#222"
+                strokeWidth="3"
+                d="M58 11V108M48 19H68M117 40V86M312 34V86M382 4V116M368 12H395"
+              />
+              <path
+                stroke="#222"
+                strokeWidth="1"
+                d="M0 18Q42 27 58 19Q81 45 117 40L175 63M382 12Q340 41 312 37L241 63"
+              />
+              <path fill="#151515" d="M0 192Q200 178 420 192V212H0Z" />
+            </g>
             <path
               stroke="#fff9e9"
               strokeDasharray="12 9"
-              d="M208 32V189"
+              d="M208 66V189"
               className="divider"
             />
             {[0, 1, 2].map((k) => (
@@ -39,10 +68,10 @@ export function Simulation({ index }: { index: number }) {
               />
               <circle cx="254" cy="99" r="9" fill="#fff" />
             </g>
-            <text x="10" y="22">
+            <text x="74" y="22">
               Frames
             </text>
-            <text x="310" y="22">
+            <text x="285" y="22">
               1 repair
             </text>
           </>
@@ -128,6 +157,7 @@ export function Simulation({ index }: { index: number }) {
           </>
         )}
       </svg>
+      <Instrument scene={i} />{" "}
       <figcaption>
         <span>Illustrative simulation · {sceneNames[i]}</span>
         <SceneControl name={sceneNames[i]} />

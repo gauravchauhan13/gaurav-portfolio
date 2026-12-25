@@ -219,8 +219,8 @@ export function coverPhysics(
         return;
       const r = id.getBoundingClientRect(),
         x = clamp((e.clientX - r.left) / r.width - 0.5, 0.5);
-      id.style.setProperty("--tilt", x * 22 + "deg");
-      id.style.setProperty("--shine", 50 + x * 100 + "%");
+      strap.style.setProperty("--tilt", x * 22 + "deg");
+      strap.style.setProperty("--shine", 50 + x * 100 + "%");
       if (!drag) return;
       if (!id.hasAttribute("data-dragged")) {
         if (Math.hypot(e.clientX - start, e.clientY - startY) < 7) return;
@@ -241,8 +241,8 @@ export function coverPhysics(
     { signal },
   );
   function reset() {
-    id.style.setProperty("--tilt", "0deg");
-    id.style.setProperty("--shine", "-20%");
+    strap.style.setProperty("--tilt", "0deg");
+    strap.style.setProperty("--shine", "-20%");
   }
   id.addEventListener(
     "lostpointercapture",

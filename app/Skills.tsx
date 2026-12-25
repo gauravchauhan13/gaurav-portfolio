@@ -26,9 +26,13 @@ export default function Skills() {
     };
   }, [gravity, version]);
 
+  const active = gravity
+    ? picked
+    : (groups.flatMap(([, list]) => list).find((skill) => skill[1] === label) ??
+      picked);
   return (
     <section className="wrap" id="skills">
-      <small>05 / Toolkit</small>
+      <small>06 / Toolkit</small>
       <Heading text="Tools I use" />
       <div className="playbar">
         <span>{gravity ? toolkitHints.throw : toolkitHints.select}</span>
@@ -70,11 +74,27 @@ export default function Skills() {
                   aria-label={skill[1]}
                   onFocus={() => show(skill[1])}
                   onBlur={() => show("")}
-                  onPointerEnter={() => show(skill[1])}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") show(skill[1]);
+                  }}
                   onPointerLeave={() => show("")}
                   title={skill[1]}
                 >
                   <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden>
+                    {skill[0] === "react" &&
+                      [0, 60, 120].map((a) => (
+                        <ellipse
+                          key={a}
+                          transform={"rotate(" + a + " 12 12)"}
+                          cx="12"
+                          cy="12"
+                          rx="11"
+                          ry="4.4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.2"
+                        />
+                      ))}
                     <path fill="currentColor" d={icons[skill[0]]} />
                   </svg>
                 </button>
@@ -85,11 +105,11 @@ export default function Skills() {
         ))}
       </div>
       <div className="related" aria-live="polite">
-        {picked && (
+        {active && (
           <>
-            <strong>{picked[1]}</strong>
+            <strong>{active[1]}</strong>
             {projects
-              .filter((p) => picked[2].includes(p.scene))
+              .filter((p) => active[2].includes(p.scene))
               .map((p) => (
                 <a href={"/work/" + p.slug} key={p.slug}>
                   {p.name} <Icon name="right" />

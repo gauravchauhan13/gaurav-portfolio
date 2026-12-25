@@ -1,10 +1,17 @@
 ﻿"use client";
 import { useRef, useState, Children, type ReactNode } from "react";
-import { projects, galleryCopy } from "./data";
+import { previews, projects, galleryCopy } from "./data";
 import repos from "./repos.json";
 const normalize = (value: string) =>
   value.toLowerCase().replaceAll(".", "").replace(/[-_/]/g, " ").trim();
-export default function Archive({ children }: { children: ReactNode }) {
+export default function Archive({
+  children,
+  interlude,
+}: {
+  children: ReactNode;
+  interlude: ReactNode;
+}) {
+  const [collapsed, collapse] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const terms = normalize(query).split(/\s+/);
@@ -24,6 +31,20 @@ export default function Archive({ children }: { children: ReactNode }) {
     );
     return terms.every((term) => keywords.includes(term));
   });
+  const rows =
+    Children.map(children, (child, i) => (
+      <div
+        className={i < 3 ? "feature" : "compact"}
+        hidden={!matches[i] || (i >= 3 && collapsed && !query)}
+      >
+        {child}
+      </div>
+    )) ?? [];
+  const sections = (
+    <div className="interlude" key="sections">
+      {interlude}
+    </div>
+  );
   const total = matches.filter(Boolean).length;
   return (
     <div id="projects">
@@ -56,11 +77,22 @@ export default function Archive({ children }: { children: ReactNode }) {
         </div>
       )}
       <div id="project-list" className="gallery">
-        {Children.map(children, (child, i) => (
-          <div className={i < 3 ? "feature" : "compact"} hidden={!matches[i]}>
-            {child}
+        {rows.slice(0, 3)}
+        {!query && sections}
+        {!query && (
+          <div id="archive">
+            <small>07 / More work</small>
+            <h2>{previews.archive}</h2>
+            <button
+              aria-expanded={!collapsed}
+              onClick={() => collapse(!collapsed)}
+            >
+              {collapsed ? "Show" : "Hide"} {projects.length - 3} projects
+            </button>
           </div>
-        ))}
+        )}
+        {rows.slice(3)}
+        {query && sections}
       </div>
     </div>
   );

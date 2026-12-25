@@ -5,7 +5,8 @@ import Image from "next/image";
 
 import "./style.css";
 import "./interactions.css";
-import { origin } from "./data";
+import "./edition.css";
+import { bio, origin } from "./data";
 const display = localFont({
   src: "../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
   weight: "100 900",
@@ -22,12 +23,19 @@ export const metadata = {
   icons: { icon: "/gaurav-chauhan.svg" },
   metadataBase: new URL(origin),
   title: {
-    default: "Gaurav Chauhan — AI/ML Engineer & Software Developer",
+    default: bio.seo,
     template: "%s — Gaurav Chauhan",
   },
-  description:
-    "Computer vision, machine learning and software engineering by Gaurav Chauhan, a computer science undergraduate at UPES in Dehradun.",
-  openGraph: { images: ["/cover.png"] },
+  description: bio.description,
+  openGraph: {
+    images: [
+      {
+        url: "/cover.png",
+        alt: "Gaurav Chauhan — AI/ML engineering portfolio",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: ["/cover.png"] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -79,7 +87,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </svg>
           </a>
           <nav>
-            {["About", "Work", "Experience", "Contact"].map((x) => (
+            {["About", "Work", "Experience", "Lab", "Contact"].map((x) => (
               <a key={x} href={"/#" + x.toLowerCase()}>
                 {x}
               </a>

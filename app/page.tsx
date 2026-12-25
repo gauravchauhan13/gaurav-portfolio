@@ -1,3 +1,5 @@
+import { Lab } from "./Lab";
+import { jobTools, education, coverName } from "./data";
 import { Icon } from "./Icon";
 import Archive from "./Archive";
 import { Avatar, Badge } from "./Avatar";
@@ -28,15 +30,15 @@ import { Poster } from "./Poster";
 import Motion from "./Motion";
 export const metadata = { alternates: { canonical: "/" } };
 const letters = [
-  ["P", 0, 10, 20, -7],
-  ["O", 12, 24, 15, -9],
-  ["R", 21, 7, 16, 25],
-  ["T", 35, 0, 18, -3],
-  ["F", 55, 4, 16, 13],
-  ["O", 64.2, 20.5, 12.5, 6],
-  ["L", 74.8, 12, 14, -9],
-  ["I", 85.5, 6, 15, 12],
-  ["O", 88, 21, 13, 9],
+  ["P", 0, 9, 18.8, -10],
+  ["O", 12, 22, 14.2, 9],
+  ["R", 20, 6, 15.4, 19],
+  ["T", 34.5, 0, 16.8, -5],
+  ["F", 54, 2, 15.4, 11],
+  ["O", 65, 19, 13, 8],
+  ["L", 75.3, 10, 14.5, -11],
+  ["I", 86, 5, 14, 12],
+  ["O", 88, 20, 12.8, 8],
 ] as const;
 export default function Home() {
   return (
@@ -58,7 +60,7 @@ export default function Home() {
             name: "Gaurav Chauhan",
             url: origin,
             sameAs: Object.values(profiles),
-            jobTitle: "AI/ML Engineer",
+            jobTitle: bio.title,
             image: origin + "/portrait.webp",
             knowsAbout: [
               "Computer vision",
@@ -93,15 +95,34 @@ export default function Home() {
           </h1>
           <Avatar />
           <div className="intro">
-            <b>Gaurav Chauhan</b>
+            <b>{coverName}</b>
+            <strong>{bio.heroSubtitle}</strong>
             <p>{bio.intro}</p>
+            <span>{bio.internship}</span>
+            <span>{bio.location}</span>
+            <a className="scroll" href="#about">
+              <Icon name="down" />
+              Scroll to explore
+            </a>
           </div>
           <div className="actions">
             <a href="#work">
-              View My Work <Icon name="down" />
+              <svg
+                className="coverArrow"
+                aria-hidden
+                viewBox="0 0 160 94"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 19C30 57 91 51 80 19C71 -6 39 14 60 37C80 59 128 37 147 86M125 76L147 86L153 62" />
+              </svg>
+              {bio.explore} <Icon name="down" />
             </a>
-            <a href="/gaurav-chauhan.pdf" download>
-              Download Résumé <Icon name="download" />
+            <a href="#contact">
+              {bio.talk} <Icon name="down" />
             </a>
             <div>
               <a href={profiles.GitHub}>
@@ -109,6 +130,9 @@ export default function Home() {
               </a>
               <a href={profiles.LinkedIn}>
                 LinkedIn <Icon name="external" />
+              </a>
+              <a href="/gaurav-chauhan.pdf" download>
+                Résumé <Icon name="download" />
               </a>
             </div>
           </div>
@@ -119,20 +143,21 @@ export default function Home() {
         <div>
           <small>02 / About</small>
           <h2>
-            Hi, I’m <em>Gaurav.</em>
+            {bio.heading} <em>{bio.emphasis}</em>
           </h2>
           <p className="lead">{bio.about}</p>
-          <p>{bio.question}</p>
-          <details>
-            <summary>
-              <Icon name="plus" />
-              How I work
-            </summary>
-            <p>{bio.method}</p>
-          </details>
-          <a href={"mailto:" + email}>
-            {email} <Icon name="external" />
-          </a>
+          <p>{bio.journey}</p>
+          <p>{bio.experience}</p>
+          <p>{bio.approach}</p>
+          <p>{bio.invitation}</p>
+          <div className="connect">
+            <a href="#contact">
+              {bio.talk} <Icon name="down" />
+            </a>
+            <a href={"mailto:" + email}>
+              {email} <Icon name="external" />
+            </a>
+          </div>
         </div>
       </section>
       <section id="work" className="wrap">
@@ -143,13 +168,64 @@ export default function Home() {
           </a>
         </div>
         <h2 className="outline">Selected work</h2>
+        <details className="method">
+          <summary>
+            <Icon name="plus" />
+            {bio.methodTitle}
+          </summary>
+          <p>{bio.method}</p>
+        </details>
         <div className="ribbon" aria-hidden>
           {projects.map((project, i) => (
             <Poster index={i} key={project.slug} />
           ))}
         </div>
 
-        <Archive>
+        <Archive
+          interlude={
+            <>
+              <section className="wrap" id="experience">
+                <small>04 / Field notes</small>
+                <Heading text="Experience" />
+                {jobs.map(([date, title, org, description], i) => (
+                  <div className="job" key={date}>
+                    <div>
+                      <b>{date}</b>
+                      <small>Completed</small>
+                    </div>
+                    <div>
+                      <h3>{title}</h3>
+                      {org}
+                    </div>
+                    <div>
+                      <p>{description}</p>
+                      <details open={i === 0}>
+                        <summary>
+                          <Icon name="plus" />
+                          {jobTools[i]}
+                        </summary>
+                        <ul>
+                          {highlights[i].map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+
+                        {!i && (
+                          // eslint-disable-next-line @next/next/no-html-link-for-pages
+                          <a href="/work/calix">
+                            Calix <Icon name="right" />
+                          </a>
+                        )}
+                      </details>
+                    </div>
+                  </div>
+                ))}
+              </section>
+              <Lab />
+              <Skills />
+            </>
+          }
+        >
           {projects.map((p, i) => {
             const study = studies[p.slug as Slug];
             return (
@@ -207,53 +283,38 @@ export default function Home() {
           })}
         </Archive>
       </section>
-      <section className="wrap" id="experience">
-        <small>04 / Field notes</small>
-        <Heading text="Experience" />
-        {jobs.map(([date, title, org], i) => (
-          <div className="job" key={date}>
-            <div>
-              <b>{date}</b>
-              <small>Completed</small>
-            </div>
-            <div>
-              <h3>{title}</h3>
-              {org}
-            </div>
-            <ul>
-              {highlights[i].map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-      <Skills />
       <section className="wrap split education">
         <div>
-          <small>06 / Education</small>
+          <small>08 / Education</small>
           <h2>UPES</h2>
-          <p>Dehradun · 2024 – present</p>
-          <p>
-            B.Tech in Computer Science &amp; Engineering
-            <br />
-            Artificial Intelligence &amp; Machine Learning
-          </p>
+          <p>{education.location}</p>
+          <p className="lead">{education.course}</p>
         </div>
         <div>
           <h3>Credentials &amp; achievements</h3>
-          {credentials.map((c, i) => (
-            <div className="row" key={c}>
-              <Icon name="star" />
-              {i === 3 ? (
+          {credentials.map((c, i) =>
+            i === 3 ? (
+              <div className="row" key={c}>
+                <Icon name="star" />
                 <a href={profiles.LeetCode}>
                   {c} <Icon name="external" />
                 </a>
-              ) : (
-                c
-              )}
-            </div>
-          ))}
+              </div>
+            ) : (
+              <details key={c} className="credential">
+                <summary>
+                  <Icon name="star" />
+                  {c}
+                  <Icon name="plus" />
+                </summary>
+                <div>
+                  <small>{education.preview}</small>
+                  <b>{coverName}</b>
+                  <p>{c}</p>
+                </div>
+              </details>
+            ),
+          )}
         </div>
       </section>
     </>

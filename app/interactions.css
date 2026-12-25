@@ -851,9 +851,6 @@ footer {
 footer h2.reveal {
   font-size: min(11.6vw, 204px);
 }
-footer h2 span {
-  color: var(--paper);
-}
 footer h2 span:last-child {
   display: block;
 }
@@ -863,8 +860,16 @@ footer .reveal span:last-child:after {
 .social a {
   transition: translate 0.22s;
 }
-.address button {
-  color: var(--paper);
+/* Keep the contact controls above the heading during its entrance. */
+.address {
+  position: relative;
+}
+footer :focus-visible {
+  outline-color: #ff9466;
+}
+.address button:hover {
+  background: var(--accent);
+  color: var(--ink);
 }
 .sent .plane {
   animation: fly 1.3s ease-in-out;
@@ -1485,10 +1490,6 @@ details[open] summary .icon {
 .about a {
   overflow-wrap: anywhere;
   max-width: 100%;
-}
-.social a:focus-visible,
-.address :focus-visible {
-  outline-color: #ff9466;
 }
 :focus-visible {
   scroll-margin-block: 12px;

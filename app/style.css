@@ -2,9 +2,11 @@
   box-sizing: border-box;
 }
 :root {
-  --paper: #f9f8f4;
-  --ink: #10100f;
-  --accent: #f55524;
+  --paper: #f8f7f3;
+  --stock: #ede9e1;
+  --muted: #626262;
+  --ink: #121212;
+  --accent: #ff5722;
   --line: #c9c8c1;
 }
 html {
@@ -329,8 +331,9 @@ article {
   font-size: clamp(40px, 4.4vw, 80px);
 }
 footer {
-  background: var(--ink);
+  background: #151515;
   color: var(--paper);
+  --line: #494949;
   padding: 7vw 6% 3vw;
 }
 footer h2 {
@@ -350,7 +353,7 @@ footer div,
 }
 footer div {
   margin-top: 8vw;
-  border-top: 1px solid #666;
+  border-top: 1px solid var(--line);
   padding-top: 24px;
 }
 footer div a:last-child {

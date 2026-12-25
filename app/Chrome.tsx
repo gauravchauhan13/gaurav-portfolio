@@ -103,31 +103,36 @@ export function Controls() {
       { threshold: 0.12 },
     );
     document
-      .querySelectorAll("h2,.job,.study .row,.sim,.cover,.study .poster")
+      .querySelectorAll(
+        ".about p,.dashboard,h2,.job,.study .row,.sim,.cover,.study .poster",
+      )
       .forEach((el) => observer.observe(el));
-    document.querySelectorAll<HTMLElement>(".social a").forEach((a) => {
-      a.addEventListener(
-        "pointermove",
-        (e) => {
-          if (root.hasAttribute("data-still") || e.pointerType !== "mouse")
-            return;
-          const r = a.getBoundingClientRect();
-          a.style.translate =
-            (e.clientX - r.left - r.width / 2) * 0.18 +
-            "px " +
-            (e.clientY - r.top - r.height / 2) * 0.3 +
-            "px";
-        },
-        { signal },
-      );
-      a.addEventListener(
-        "pointerleave",
-        () => {
-          a.style.translate = "";
-        },
-        { signal },
-      );
-    });
+    document
+      .querySelectorAll<HTMLElement>(".social a,.actions > a")
+      .forEach((a) => {
+        a.addEventListener(
+          "pointermove",
+          (e) => {
+            if (root.hasAttribute("data-still") || e.pointerType !== "mouse")
+              return;
+            const r = a.getBoundingClientRect();
+            a.style.translate =
+              (e.clientX - r.left - r.width / 2) *
+                (a.closest(".actions") ? 0.055 : 0.18) +
+              "px " +
+              (e.clientY - r.top - r.height / 2) * 0.3 +
+              "px";
+          },
+          { signal },
+        );
+        a.addEventListener(
+          "pointerleave",
+          () => {
+            a.style.translate = "";
+          },
+          { signal },
+        );
+      });
     return () => {
       abort.abort();
       observer.disconnect();
@@ -177,7 +182,7 @@ export function Contact() {
   }
   return (
     <footer id="contact">
-      <small>07 / Contact</small>
+      <small>09 / Contact</small>
       <Heading text="Let’s build something." />
       <section className="address">
         <a className="email" href={"mailto:" + email}>

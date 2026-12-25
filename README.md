@@ -9,4 +9,4 @@ Next.js App Router with static pages, strict TypeScript, local variable fonts an
 
 Read [motion notes](docs/MOTION_SPEC.md), [quality checks](docs/QA_REPORT.md) and [deployment](docs/DEPLOYMENT.md) before publishing.
 
-Select the portrait to smile or click the GC logo three times for another expression. The site uses a single light palette. Drag the cover letters and ID, then click the ID to flip it. The toolkit includes optional gravity and a reset control.
+Select the portrait to smile or click the GC logo three times for another expression. The portfolio uses a single light palette. The Lab is a synthetic rule demonstration. Drag the cover letters and ID, then click the ID to flip it. The toolkit includes optional gravity and a reset control.
