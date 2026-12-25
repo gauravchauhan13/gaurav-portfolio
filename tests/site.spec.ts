@@ -132,6 +132,42 @@ for (const width of [390, 1440]) {
   });
 }
 
+test("résumé order, artwork, case navigation and toolkit links", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const order = [
+    "RoadGuard AI",
+    "FraudPulse",
+    "ResearchForge",
+    "Calix",
+    "K.A.V.A.C.H AI",
+    "PD Motor",
+    "AI Image Detector",
+    "Spendly",
+  ];
+  await expect(page.locator(".gallery .entry h3")).toHaveText(order);
+  await expect(page.locator(".feature h3")).toHaveText(order.slice(0, 3));
+  await expect(page.locator(".feature .scene7")).toBeVisible();
+  await expect(page.locator(".feature .poster b")).toHaveText([
+    "01",
+    "02",
+    "03",
+  ]);
+  await page.getByRole("button", { name: "FastAPI", exact: true }).click();
+  await expect(page.locator(".related a")).toHaveText([
+    order[0],
+    order[1],
+    order[2],
+    order[4],
+  ]);
+  await page.goto("/work/fraudpulse");
+  await page.locator(".next").click();
+  await expect(page.locator("h1")).toHaveText("ResearchForge");
+  await expect(page.locator(".next")).toHaveAttribute("href", "/work/calix");
+});
+
 test("ResearchForge search, demo and public verification links", async ({
   page,
 }) => {
@@ -189,10 +225,11 @@ for (const width of [390, 1440]) {
       const names = [
         "drive",
         "heartbeat",
+        "verify",
+        "unlock",
         "signal",
         "wind",
         "scan",
-        "unlock",
         "bounce-coin",
       ];
       for (const [index, name] of names.entries()) {
@@ -395,9 +432,9 @@ for (const width of [390, 1440]) {
         )
         .toBe(0);
       await page.emulateMedia({ reducedMotion: "no-preference" });
-      for (const [i, p] of projects.entries()) {
+      for (const p of projects) {
         await page.goto("/work/" + p.slug);
-        await checkScene(i);
+        await checkScene(p.scene);
       }
     },
   );

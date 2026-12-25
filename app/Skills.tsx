@@ -88,11 +88,13 @@ export default function Skills() {
         {picked && (
           <>
             <strong>{picked[1]}</strong>
-            {picked[2].map((i) => (
-              <a href={"/work/" + projects[i].slug} key={i}>
-                {projects[i].name} <Icon name="right" />
-              </a>
-            ))}
+            {projects
+              .filter((p) => picked[2].includes(p.scene))
+              .map((p) => (
+                <a href={"/work/" + p.slug} key={p.slug}>
+                  {p.name} <Icon name="right" />
+                </a>
+              ))}
           </>
         )}
       </div>

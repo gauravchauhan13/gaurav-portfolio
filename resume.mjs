@@ -6,42 +6,79 @@ import {
   github,
   projects,
   jobs,
-  credentials,
+  demo,
+  resume,
 } from "./app/data.ts";
+
+const link = (href, text) => `<a href="${href}">${text}</a>`;
+const row = (name, right) =>
+  `<div class="row"><strong>${name}</strong><span>${right}</span></div>`;
+const bullets = (lines) =>
+  `<ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul>`;
+const featured = projects.filter((p) => Object.hasOwn(resume.projects, p.slug));
 const browser = await chromium.launch({ channel: "chrome" });
-const page = await browser.newPage();
-await page.setContent(`<!doctype html><html lang="en"><title>Gaurav Chauhan | Résumé</title>
-<style>@page{size:A4;margin:15mm 16mm}body{margin:0;font:10.5pt/1.35 Arial;color:#171717}h1{font-size:30pt;letter-spacing:-1pt;margin:0}a{color:#183c77}h2{font-size:12pt;text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid;margin:21px 0 8px}p{margin:5px 0 10px}span{float:right}</style>
-<h1>Gaurav Chauhan</h1><p>AI/ML Engineering · Software Development · Applied Research</p>
-<a href="mailto:${email}">${email}</a> &nbsp; ${Object.entries(profiles)
-  .map(([n, u]) => '<a href="' + u + '">' + n + "</a>")
-  .join(" &nbsp; ")}
-<h2>Education</h2><span>2024 – present</span><b>UPES, Dehradun</b><br>B.Tech in Computer Science & Engineering · Artificial Intelligence & Machine Learning
-<h2>Experience</h2>${jobs.map(([d, t, o, c]) => "<span>" + d + "</span><b>" + t + "</b> · " + o + "<p>" + c + "</p>").join("")}
-<h2>Selected projects</h2>${projects
-  .slice(0, 5)
-  .map(
-    (p, i) =>
-      '<b><a href="' +
-      github +
-      "/" +
-      p.repo +
-      '">' +
-      p.name +
-      "</a></b> · " +
-      p.stack +
-      "<p>" +
-      [
-        "Combined two YOLO detectors with crop classification, crack segmentation and tracking. Mapped damage to maintenance records using synchronized GPS data.",
-        "Compared Isolation Forest and deterministic rules on matched synthetic transactions. Evaluated F1 and tail latency across both paths.",
-        "Team project for Smart India Hackathon 2026. The prototype retrieves OSHA incident precedents and grounds safety responses in report IDs.",
-        "Research prototype for measuring finger-tapping rhythm, amplitude and pauses from video landmarks and analyzing drawing patterns.",
-        "Connected a binary image classification notebook to a browser interface for scoring uploaded images.",
-      ][i] +
-      "</p>",
+try {
+  const page = await browser.newPage();
+  await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Gaurav Chauhan | AI/ML Engineering</title>
+  <style>
+  @page{size:A4;margin:12mm 14mm}
+  body{margin:0;font:10pt/1.31 Arial;color:#192833}
+  h1{font-size:25pt;letter-spacing:-1pt;margin:0;color:#112c3d}
+  a{color:#095767;text-underline-offset:2px}
+  header{text-align:center}
+  header a{margin:0 5px}
+  h2{font-size:11pt;letter-spacing:1.1pt;text-transform:uppercase;color:#095767;border-bottom:1px solid #78979e;margin:12pt 0 5pt;padding-bottom:2pt}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:6pt 0 1pt}
+  .row strong{font-size:10.6pt}
+  .row span{font-size:9.4pt;white-space:nowrap}
+  .stack{font-size:9.5pt;color:#344957;font-weight:400}
+  ul{margin:2pt 0 4pt;padding-left:14pt}
+  li{padding-left:1pt;margin:1.5pt 0}
+  p{margin:2pt 0}
+  </style>
+  <header><h1>Gaurav Chauhan</h1>
+  ${link("mailto:" + email, email)} · ${link(resume.portfolio, "Portfolio")} · ${Object.entries(
+    profiles,
   )
-  .join("")}
-<h2>Credentials and practice</h2>${credentials.join("<br>")}</html>`);
-await mkdir("output/pdf", { recursive: true });
-await page.pdf({ path: "output/pdf/resume-draft.pdf", tagged: true });
-await browser.close();
+    .map(([label, url]) => link(url, label))
+    .join(" · ")}</header>
+  <h2>Education</h2>
+  ${resume.education.map(([name, dates, course]) => row(name, dates) + course).join("")}
+  <h2>Work experience</h2>
+  ${jobs.map(([dates, role, org], i) => row(role + " · " + org, dates) + bullets(resume.experience[i])).join("")}
+  <h2>Selected projects</h2>
+  ${featured
+    .map((p) => {
+      const live = p.slug === "roadguard" ? demo : p.demoUrl;
+      const links = [
+        live && link(live, "Demo"),
+        link(github + "/" + p.repo, "GitHub"),
+        p.slug === "researchforge" &&
+          link(github + "/" + p.repo + "/blob/main/" + p.evidence, "Tests"),
+      ];
+      return (
+        row(
+          p.name + ' <span class="stack"> / ' + p.field + "</span>",
+          links.filter(Boolean).join(" · "),
+        ) +
+        '<div class="stack">' +
+        p.stack +
+        "</div>" +
+        bullets(resume.projects[p.slug])
+      );
+    })
+    .join("")}
+  <h2>Technical skills</h2>
+  ${resume.skills.map(([area, tools]) => `<p><b>${area}</b> · ${tools}</p>`).join("")}
+  <h2>Certifications &amp; achievements</h2>
+  ${resume.distinctions.map((line) => `<p>${line}</p>`).join("")}
+  </html>`);
+  await mkdir("output/pdf", { recursive: true });
+  await page.pdf({
+    path: "output/pdf/resume-draft.pdf",
+    preferCSSPageSize: true,
+    tagged: true,
+  });
+} finally {
+  await browser.close();
+}

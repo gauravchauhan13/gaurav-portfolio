@@ -638,6 +638,14 @@ ol {
     transform-origin: 202px 45px;
     animation: glint var(--cycle) ease-in-out infinite;
   }
+  .gallery [data-playing] .verified {
+    stroke-dasharray: 100;
+    animation: verify var(--cycle) ease-in-out infinite;
+  }
+  @keyframes verify {
+    0%, 100% { stroke-dashoffset: 100; }
+    35%, 85% { stroke-dashoffset: 0; }
+  }
   @keyframes heartbeat {
     to {
       stroke-dashoffset: -100;

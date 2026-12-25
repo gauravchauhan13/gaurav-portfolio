@@ -1,10 +1,11 @@
 import { projects } from "./data";
 
-export function Poster({ index: i }: { index: number }) {
-  const p = projects[i];
+export function Poster({ index }: { index: number }) {
+  const p = projects[index];
+  const i = p.scene;
   return (
     <div className="poster" aria-hidden style={{ background: p.color }}>
-      <small>GC / 0{i + 1}</small>
+      <small>GC / 0{index + 1}</small>
       <svg
         viewBox="0 0 240 180"
         fill="none"
@@ -130,11 +131,16 @@ export function Poster({ index: i }: { index: number }) {
                 d="M21 60 120 10 219 60 120 110Z"
               />
             ))}
-            <path d="m85 58 24 14 44-27" strokeWidth="8" />
+            <path
+              className="verified"
+              pathLength="100"
+              d="m85 58 24 14 44-27"
+              strokeWidth="8"
+            />
           </g>
         )}
       </svg>
-      <b>0{i + 1}</b>
+      <b>0{index + 1}</b>
     </div>
   );
 }

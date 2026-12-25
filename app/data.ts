@@ -12,16 +12,18 @@ const host =
 export const origin = new URL(
   process.env.SITE_URL || (host ? `https://${host}` : "http://localhost:3000"),
 ).origin;
-export const projects = [
+// Keep artwork and toolkit references stable when the résumé order changes.
+const catalog = [
   {
     slug: "roadguard",
+    priority: 1,
     name: "RoadGuard AI",
     repo: "RoadGuard-Project23",
     color: "#92b2fe",
     field: "Computer vision",
-    stack: "C++20 · Python · ONNX Runtime · FastAPI · SQLite",
+    stack: "C++20 · Python · YOLO · ONNX Runtime · FastAPI · SQLite",
     summary:
-      "A dashcam sees the same pothole across frames. A repair crew needs one work order.",
+      "Turns repeated dashcam detections of a pothole into a single work order on a map.",
     intro:
       "A driver passes one pothole. A camera sees it in frame after frame. How do you turn all those detections into one useful maintenance record?",
     flow: [
@@ -61,13 +63,14 @@ export const projects = [
   },
   {
     slug: "fraudpulse",
+    priority: 2,
     name: "FraudPulse",
     repo: "FraudPulse",
     color: "#ff805c",
     field: "Event processing",
     stack: "Python · Redpanda · ClickHouse · FastAPI · Docker",
     summary:
-      "When do fraud rules and an anomaly detector disagree on the same payment?",
+      "Compares fraud rules and Isolation Forest on the same stream of synthetic payments.",
     intro:
       "A sudden burst of payments is easy to describe as a rule. A change in one customer’s routine is harder. I wanted to see where those signals disagree.",
     flow: ["Generator", "FastAPI", "Rules + ML", "Evaluator", "Streamlit"],
@@ -93,13 +96,14 @@ export const projects = [
   },
   {
     slug: "kavach",
+    priority: 5,
     name: "K.A.V.A.C.H AI",
     repo: "SIH",
     color: "#d3cbab",
     field: "Industrial safety",
     stack: "Python · FAISS · FastAPI · React",
     summary:
-      "How can a safety reviewer find similar incidents and check the source reports?",
+      "Our hackathon team built a search tool that links safety incidents to similar OSHA reports. This repository is my fork.",
     intro:
       "Has this happened before? Our Smart India Hackathon team built a way to trace a new incident narrative back to similar OSHA reports.",
     flow: ["OSHA text", "Risk score", "FAISS search", "Citations", "Review"],
@@ -125,6 +129,7 @@ export const projects = [
   },
   {
     slug: "motor",
+    priority: 6,
     name: "PD Motor",
     repo: "PD-detector",
     color: "#b4ce89",
@@ -156,6 +161,7 @@ export const projects = [
   },
   {
     slug: "image-detector",
+    priority: 7,
     name: "AI Image Detector",
     repo: "AI-image-detector",
     color: "#ffbdcd",
@@ -183,12 +189,14 @@ export const projects = [
   },
   {
     slug: "calix",
+    priority: 4,
     name: "Calix",
     repo: "calix",
     color: "#bcb0ed",
     field: "Android engineering",
     stack: "Kotlin · Jetpack Compose · Android",
-    summary: "Designing a privacy-focused Android app for offline use.",
+    summary:
+      "During my research internship, I built an offline Android app and tested it on emulators and physical devices.",
     intro:
       "What should still work when a phone loses its connection? During my research internship, I worked on Calix, an Android project that put offline use and privacy at the center of that question.",
     flow: [
@@ -219,6 +227,7 @@ export const projects = [
   },
   {
     slug: "spendly",
+    priority: 8,
     name: "Spendly",
     repo: "Spendly-Finance-tracking-app",
     color: "#f6c45b",
@@ -250,13 +259,14 @@ export const projects = [
   },
   {
     slug: "researchforge",
+    priority: 3,
     name: "ResearchForge",
     repo: "ResearchForge",
     color: "#8ae1ba",
     field: "ML reproducibility",
     stack: "Python · FastAPI · Next.js · PostgreSQL · SQLite · MCP · Gemini",
     summary:
-      "Can you trace a model score back to the exact images, labels and code that produced it?",
+      "Traces a reported model score back to the dataset split, code version and supporting papers.",
     intro:
       "Two runs share a dataset name, but did they use the same test images? I built ResearchForge to keep the evidence behind a comparison in one place.",
     flow: [
@@ -288,6 +298,10 @@ export const projects = [
     evidence: "docs/live-test-report.md",
   },
 ];
+export const projects = catalog
+  .map((project, scene) => ({ ...project, scene }))
+  .sort((a, b) => a.priority - b.priority);
+
 export const jobs = [
   [
     "Sep – Nov 2026",
@@ -310,16 +324,16 @@ export const credentials = [
 ];
 export const studies = {
   roadguard: {
-    role: "I built the vision pipeline, tracking logic and inspection dashboard.",
+    role: "I connected YOLO detectors, frame tracking and GPS data to a live inspection dashboard.",
     result:
       "I audited 7,706 annotated images and 8,203 raw boxes. Seven clean test scenes produced zero false alarms.",
     lesson:
       "Count unique repairs alongside detections. A detector can be right in every frame and still produce a misleading queue.",
   },
   fraudpulse: {
-    role: "I built the synthetic event generator, detector comparison and benchmark dashboard.",
+    role: "I built the transaction generator, event pipeline and dashboard that shows where the detectors disagree.",
     result:
-      "The evaluator reports precision, recall, F1 and p50, p95 and p99 decision latency for each detector on synthetic events.",
+      "The benchmark shows precision, recall and F1 alongside median, p95 and p99 decision latency for each detector.",
     lesson:
       "A fair comparison starts with the same event and the same clock. The evaluator measures from event generation to decision. A production deployment would need its own traffic and latency study.",
   },
@@ -360,7 +374,7 @@ export const studies = {
   researchforge: {
     role: "I built the research workspace, dataset checks, experiment registry and offline evidence validator.",
     result:
-      "In a 10-image detection test, all 10 assignments and their partition fingerprints survived export. The first manifest stayed byte-identical after result import.",
+      "A synthetic test preserved all 10 image assignments through export and caught a deliberately mismatched file.",
     lesson:
       "A reviewer can spot a changed file before spending time repeating an experiment.",
   },
@@ -459,7 +473,7 @@ export const bio = {
   question:
     "When a dashcam sees the same pothole in ten frames, how many repairs should appear on the map? Questions like that pull me between computer vision, backend engineering and applied research.",
   method:
-    "I start by deciding what to count. In RoadGuard, crops from the same photo stay in one data split. In FraudPulse, I send both detectors the same transaction. I keep those decisions alongside the models so someone else can repeat the comparison.",
+    "I start by deciding what to count. In RoadGuard, crops from the same photo stay in one data split. In FraudPulse, I send both detectors the same transaction. I built ResearchForge to record those choices alongside each experiment so another researcher can check the comparison.",
   interest: "I love computer vision and building tools that work offline.",
   message: "Show me a problem you’re curious about.",
 };
@@ -480,4 +494,67 @@ export const galleryCopy = {
   role: "My role",
   team: "Team project",
   result: "Outcome",
+};
+
+// Public résumé copy, keyed independently of the gallery's display positions.
+export const resume = {
+  portfolio: "https://gaurav-portfolio-vert-eight.vercel.app",
+  education: [
+    [
+      "University of Petroleum and Energy Studies (UPES), Dehradun",
+      "2024–Present",
+      "B.Tech in Computer Science & Engineering · CGPA 7.6/10",
+    ],
+    [
+      "Carmel School, Chamba",
+      "2020–2023",
+      "Intermediate 74% (2022–2023) · Secondary 88% (2020–2021)",
+    ],
+  ],
+  experience: [
+    [
+      "Developed Calix, a privacy-focused Android app using Kotlin and Jetpack Compose. Built an installable APK and tested offline workflows on emulators and physical devices.",
+    ],
+    [
+      "Built an email spam classifier for real-time screening. Prepared messages, extracted features, trained a supervised model and evaluated its predictions.",
+    ],
+  ],
+  projects: {
+    roadguard: [
+      "Combined YOLOv8 and YOLO11 detection, GoogLeNet classification and U-Net segmentation to assess road damage. Audited 7,706 annotated images and 8,203 raw boxes from RDD2022 India.",
+      "Tracked defects across video frames and synchronized GPS data to consolidate repeat detections into mapped work orders on a FastAPI dashboard.",
+    ],
+    fraudpulse: [
+      "Streamed synthetic payments through fraud rules and an Isolation Forest to compare how each detector handled account takeovers and unusual transaction bursts.",
+      "Built a dashboard to compare precision, recall, F1 and p95/p99 decision latency on identical transactions.",
+    ],
+    researchforge: [
+      "Built a workspace for searching PDFs, checking Gemini citations and linking experiment results to versioned datasets, fixed splits and code revisions.",
+      "Verified all 10 image assignments in a synthetic split export and detected a file mismatch using SHA-256. Packaged the verification history for offline review.",
+    ],
+  },
+  skills: [
+    ["Languages", "Python, C++, Kotlin, JavaScript, TypeScript, C"],
+    [
+      "AI & ML",
+      "PyTorch, scikit-learn, OpenCV, YOLO, ONNX Runtime, computer vision, NLP, FAISS",
+    ],
+    [
+      "Web & APIs",
+      "FastAPI, Node.js, Express.js, REST APIs, Kafka/Redpanda, React, Next.js, HTML, CSS, Tailwind CSS",
+    ],
+    [
+      "Android & data",
+      "Android SDK, Jetpack Compose, WorkManager, Android IME, MVVM, Clean Architecture, MongoDB, PostgreSQL, SQLite, Room, SQLCipher",
+    ],
+    [
+      "Cloud & tools",
+      "Docker, Oracle Cloud Infrastructure (OCI), Git, GitHub, Gradle",
+    ],
+  ],
+  distinctions: [
+    "Oracle Certified · OCI 2025 Generative AI Professional and OCI AI Foundations Associate",
+    "AI & Machine Learning · E&ICT Academy, IIT Roorkee",
+    "LeetCode · 168+ problems solved, 100 Days Badge (2026), 51-day max streak",
+  ],
 };

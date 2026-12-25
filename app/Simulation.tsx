@@ -1,6 +1,7 @@
 import { SceneControl } from "./Chrome";
-import { captions, diagramLabels, sceneNames } from "./data";
-export function Simulation({ index: i }: { index: number }) {
+import { captions, diagramLabels, projects, sceneNames } from "./data";
+export function Simulation({ index }: { index: number }) {
+  const i = projects[index].scene;
   const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending, FrozenSplit][
     i - 3
   ];
