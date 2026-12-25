@@ -571,6 +571,22 @@ summary {
   text-align: center;
   margin: 10px 0 5px;
 }
+.scene7 {
+  background: #e2f6ed;
+}
+.playing .splitDot {
+  animation: traceSplit 3.6s ease-in-out infinite both;
+}
+@keyframes traceSplit {
+  0%,
+  12% {
+    transform: translateY(-36px);
+  }
+  55%,
+  100% {
+    transform: translateY(36px);
+  }
+}
 .scene0 {
   background: #e4ecff;
 }

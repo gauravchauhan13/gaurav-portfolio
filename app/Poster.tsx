@@ -120,6 +120,19 @@ export function Poster({ index: i }: { index: number }) {
             />
           </g>
         )}
+        {i === 7 && (
+          <g strokeLinejoin="round" strokeWidth="3">
+            {[50, 26, 2].map((offset) => (
+              <path
+                key={offset}
+                transform={`translate(0 ${offset})`}
+                fill={p.color}
+                d="M21 60 120 10 219 60 120 110Z"
+              />
+            ))}
+            <path d="m85 58 24 14 44-27" strokeWidth="8" />
+          </g>
+        )}
       </svg>
       <b>0{i + 1}</b>
     </div>

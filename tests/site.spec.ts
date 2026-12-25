@@ -62,7 +62,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator(".gallery .lane")).toHaveCount(1);
     await expect(page.locator(".gallery img")).toHaveCount(0);
     const band = page.locator(".ribbon");
-    await expect(band.locator(".poster")).toHaveCount(7);
+    await expect(band.locator(".poster")).toHaveCount(projects.length);
     await expect(page.getByRole("button", { name: /Replay/ })).toHaveCount(0);
     const letters = page.locator(".cover h1 span[aria-hidden]");
     await expect
@@ -118,7 +118,7 @@ for (const width of [390, 1440]) {
     await expect(band).toBeHidden();
     await expect(letters.first()).toHaveCSS("animation-name", "none");
     const entries = page.locator(".entry:visible");
-    await expect(entries).toHaveCount(7);
+    await expect(entries).toHaveCount(projects.length);
     const search = page.getByRole("searchbox");
     await search.fill("fork");
     await expect(entries).toHaveCount(1);
@@ -128,13 +128,41 @@ for (const width of [390, 1440]) {
     await expect(entries).toContainText("Calix");
     await search.fill("zzzz");
     await page.getByRole("button", { name: "Clear search" }).click();
-    await expect(entries).toHaveCount(7);
+    await expect(entries).toHaveCount(projects.length);
   });
 }
 
+test("ResearchForge search, demo and public verification links", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("searchbox").fill("Gemini MCP");
+  const entry = page.locator(".entry:visible");
+  await expect(entry).toHaveCount(1);
+  await expect(entry.getByText("ResearchForge", { exact: true })).toBeVisible();
+  const live = "https://researchforge-kappa.vercel.app/";
+  await expect(entry.getByRole("link", { name: "Demo" })).toHaveAttribute(
+    "href",
+    live,
+  );
+  await entry
+    .getByRole("link", { name: "Read ResearchForge case study" })
+    .click();
+  await expect(page.getByRole("link", { name: "Live app" })).toHaveAttribute(
+    "href",
+    live,
+  );
+  await expect(
+    page.getByRole("link", { name: "Live test report" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/gauravchauhan13/ResearchForge/blob/HEAD/docs/live-test-report.md",
+  );
+});
+
 test("new projects link from the grid and shortlist", async ({ page }) => {
   await page.goto("/");
-  for (const slug of ["calix", "spendly"]) {
+  for (const slug of ["calix", "spendly", "researchforge"]) {
     const path = "/work/" + slug;
     await expect(page.locator('.entry .art[href="' + path + '"]')).toHaveCount(
       1,
@@ -330,6 +358,7 @@ for (const width of [390, 1440]) {
         "readPixels",
         "confirmTap",
         "fillCategory",
+        "traceSplit",
       ];
       const checkScene = async (i: number) => {
         const scene = page.locator(".scene" + i);

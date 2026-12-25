@@ -33,5 +33,10 @@
     "repo": "Spendly-Finance-tracking-app",
     "language": "JavaScript",
     "fork": false
+  },
+  {
+    "repo": "ResearchForge",
+    "language": "Python",
+    "fork": false
   }
 ]

@@ -1,7 +1,9 @@
 import { SceneControl } from "./Chrome";
 import { captions, diagramLabels, sceneNames } from "./data";
 export function Simulation({ index: i }: { index: number }) {
-  const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending][i - 3];
+  const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending, FrozenSplit][
+    i - 3
+  ];
   return (
     <figure className={"sim scene" + i}>
       <svg
@@ -335,6 +337,52 @@ function Spending() {
       <text x="313" y="125" textAnchor="middle" fontSize="23">
         100
       </text>
+    </>
+  );
+}
+
+function FrozenSplit() {
+  const [original, imported, ...groups] = diagramLabels.researchforge;
+  const colors = ["#8ae1ba", "#a897ea", "#ff805c"];
+  return (
+    <>
+      <text x="16" y="32">
+        {original}
+      </text>
+      <text x="16" y="145">
+        {imported}
+      </text>
+      {Array.from({ length: 10 }, (_, i) => (
+        <g key={i} transform={`translate(${126 + i * 28},0)`}>
+          <path d="M0 44V120" strokeDasharray="3 5" />
+          {[15, 128].map((y) => (
+            <rect
+              key={y}
+              x="-11"
+              y={y}
+              width="22"
+              height="22"
+              rx="4"
+              fill={colors[i < 6 ? 0 : i < 8 ? 1 : 2]}
+            />
+          ))}
+          <circle
+            className="splitDot"
+            cy="82"
+            r="4"
+            fill="currentColor"
+            style={{ animationDelay: i * 0.12 + "s" }}
+          />
+        </g>
+      ))}
+      {groups.map((label, i) => (
+        <g key={label} transform={`translate(${[22, 150, 316][i]},182)`}>
+          <circle r="7" fill={colors[i]} />
+          <text x="15" y="6">
+            {label} · {[6, 2, 2][i]}
+          </text>
+        </g>
+      ))}
     </>
   );
 }

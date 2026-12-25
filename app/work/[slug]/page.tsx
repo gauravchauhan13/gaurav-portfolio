@@ -113,12 +113,20 @@ export default async function Case({ params }: Props) {
             Live dashboard <Icon name="external" />
           </a>
         )}
+        {p.demoUrl && (
+          <a href={p.demoUrl}>
+            Live app <Icon name="external" />
+          </a>
+        )}
         <a href={repo}>
           GitHub <Icon name="external" />
         </a>
         {p.evidence && (
           <a href={repo + "/blob/HEAD/" + p.evidence}>
-            Implementation notes <Icon name="external" />
+            {p.slug === "researchforge"
+              ? "Live test report"
+              : "Implementation notes"}{" "}
+            <Icon name="external" />
           </a>
         )}
       </div>

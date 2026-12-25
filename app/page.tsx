@@ -194,8 +194,8 @@ export default function Home() {
                     <a href={github + "/" + p.repo}>
                       GitHub <Icon name="external" />
                     </a>
-                    {!i && (
-                      <a href={demo}>
+                    {(p.demoUrl || !i) && (
+                      <a href={p.demoUrl ?? demo}>
                         Demo <Icon name="external" />
                       </a>
                     )}

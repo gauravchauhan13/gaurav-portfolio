@@ -248,6 +248,45 @@ export const projects = [
     ],
     evidence: "src/components/Reports.js",
   },
+  {
+    slug: "researchforge",
+    name: "ResearchForge",
+    repo: "ResearchForge",
+    color: "#8ae1ba",
+    field: "ML reproducibility",
+    stack: "Python · FastAPI · Next.js · PostgreSQL · SQLite · MCP · Gemini",
+    summary:
+      "Can you trace a model score back to the exact images, labels and code that produced it?",
+    intro:
+      "Two runs share a dataset name, but did they use the same test images? I built ResearchForge to keep the evidence behind a comparison in one place.",
+    flow: [
+      "Cite papers",
+      "Freeze split",
+      "Register run",
+      "Import result",
+      "Verify files",
+    ],
+    notes: [
+      [
+        "Check the source",
+        "A researcher sets a goal, a target device and optional limits on latency and model size. Read-only MCP tools retrieve PDF pages. ResearchForge checks each quotation from Gemini against its source and links it to the filename and page.",
+      ],
+      [
+        "Keep the test set fixed",
+        "A ZIP can keep its name after someone edits a label. I fingerprint the archive, labels and partitions separately. Automatic splits keep exact image copies together. For related scenes, researchers can import assignments they grouped in advance.",
+      ],
+      [
+        "Bring the result back",
+        "Researchers export the split and experiment settings, then train on their own infrastructure. The registry checks the returning result against the experiment ID, dataset hash, split, task and code version. A new revision preserves the earlier record.",
+      ],
+      [
+        "What a reviewer can verify",
+        "The live test used synthetic data. I checked a mismatched file and a matching one, then exported both attempts. The offline validator checked the bundle’s internal consistency. Proving that the reported score is reproducible still requires an independent run.",
+      ],
+    ],
+    demoUrl: "https://researchforge-kappa.vercel.app/",
+    evidence: "docs/live-test-report.md",
+  },
 ];
 export const jobs = [
   [
@@ -318,6 +357,13 @@ export const studies = {
     lesson:
       "When totals disagree, check the filter boundaries before looking at how the chart is drawn.",
   },
+  researchforge: {
+    role: "I built the research workspace, dataset checks, experiment registry and offline evidence validator.",
+    result:
+      "In a 10-image detection test, all 10 assignments and their partition fingerprints survived export. The first manifest stayed byte-identical after result import.",
+    lesson:
+      "A reviewer can spot a changed file before spending time repeating an experiment.",
+  },
 };
 export type Slug = keyof typeof studies;
 export const demo = "https://roadguard-dashboard.onrender.com";
@@ -336,30 +382,30 @@ export const groups: [string, Skill[]][] = [
   [
     "Programming languages",
     [
-      ["python", "Python", [0, 1, 2, 3, 4]],
+      ["python", "Python", [0, 1, 2, 3, 4, 7]],
       ["cplusplus", "C++", [0]],
       ["kotlin", "Kotlin", [5]],
-      ["javascript", "JavaScript", [6]],
+      ["javascript", "JavaScript", [6, 7]],
     ],
   ],
   [
     "Backend & APIs",
     [
-      ["fastapi", "FastAPI", [0, 1, 2]],
+      ["fastapi", "FastAPI", [0, 1, 2, 7]],
       ["gradio", "Gradio", [4]],
     ],
   ],
   [
     "Databases & data engineering",
     [
-      ["sqlite", "SQLite", [0, 2]],
+      ["sqlite", "SQLite", [0, 2, 7]],
       ["clickhouse", "ClickHouse", [1]],
     ],
   ],
   [
     "Deployment & tools",
     [
-      ["docker", "Docker", [1]],
+      ["docker", "Docker", [1, 7]],
       ["render", "Render", [0]],
     ],
   ],
@@ -373,6 +419,7 @@ export const captions = [
   "A landscape passes through the classifier. Two bars show complementary example scores for AI-generated and real images.",
   "A phone loses its connection. A tap still receives local feedback in this illustrative offline interaction.",
   "Three example expenses become color-coded slices of a monthly spending chart.",
+  "Ten sample images keep their original assignments across export and reimport. Six go to training, two to validation and two to testing.",
 ];
 
 export const sceneNames = [
@@ -383,8 +430,10 @@ export const sceneNames = [
   "Image classification",
   "Offline interaction",
   "Monthly spending",
+  "Frozen split",
 ];
 export const diagramLabels = {
+  researchforge: ["Original", "Imported", "Train", "Validation", "Test"],
   motor: ["Fingertips", "Separation"],
   detector: ["Image", "AI-generated", "Real"],
   calix: ["Offline", "Tap"],
