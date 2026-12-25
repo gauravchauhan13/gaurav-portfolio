@@ -820,10 +820,13 @@ output strong {
   gap: 6px;
   justify-content: space-between;
 }
-.front img {
+.front picture {
   margin: 2px 0;
   width: 100%;
   max-width: 225px;
+}
+.front img {
+  margin: 0;
 }
 .front b,
 .back b {

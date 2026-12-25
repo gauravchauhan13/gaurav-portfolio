@@ -12,6 +12,29 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+function PortraitImage({ onLoad }: { onLoad?: () => void }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <picture>
+      {!failed && (
+        <source type="image/avif" srcSet={portraitSet} sizes={portraitSizes} />
+      )}
+      <Image
+        unoptimized
+        loading="eager"
+        decoding="async"
+        fetchPriority={onLoad ? "high" : "auto"}
+        src="/portrait.webp"
+        onLoad={onLoad}
+        onError={() => setFailed(true)}
+        width={1302}
+        height={1208}
+        alt="Gaurav Chauhan wearing glasses and a black hoodie"
+      />
+    </picture>
+  );
+}
+
 export function Avatar() {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -65,21 +88,9 @@ export function Avatar() {
       aria-label="Say hello to Gaurav"
       onClick={(e) => e.currentTarget.toggleAttribute("data-happy")}
     >
-      <picture>
-        <source type="image/avif" srcSet={portraitSet} sizes={portraitSizes} />
-        <Image
-          unoptimized
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          src="/portrait.webp"
-          onLoad={() => ref.current?.setAttribute("data-loaded", "")}
-          width={1302}
-          height={1208}
-          sizes="(max-width:700px) 72vw, 42vw"
-          alt="Gaurav Chauhan wearing glasses and a black hoodie"
-        />
-      </picture>
+      <PortraitImage
+        onLoad={() => ref.current?.setAttribute("data-loaded", "")}
+      />
       <svg className="eyes" viewBox="0 0 460 312" aria-hidden>
         <defs>
           <clipPath id="eyes">
@@ -137,14 +148,7 @@ export function Badge() {
         >
           <span className="front" aria-hidden={flipped}>
             <small>{bio.cardLabel}</small>
-            <Image
-              unoptimized
-              src="/portrait-640.avif"
-              width={1302}
-              height={1208}
-              sizes="250px"
-              alt=""
-            />
+            <PortraitImage />
             <b>{coverName}</b>
             <span>{bio.degree}</span>
             <span>{bio.specialisation}</span>
