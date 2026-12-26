@@ -143,7 +143,7 @@ test("résumé order, artwork, case navigation and toolkit links", async ({
     "ResearchForge",
     "Calix",
     "K.A.V.A.C.H AI",
-    "PD Motor",
+    "NeuroTrace",
     "AI Image Detector",
     "Spendly",
   ];
@@ -591,4 +591,12 @@ test("blocked clipboard selects just the email address", async ({ page }) => {
   expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
     "gauravchauhan2318@gmail.com",
   );
+});
+
+test("NeuroTrace links and study limits", async ({ page }) => {
+  await page.goto("/work/motor");
+  await expect(page.getByRole("link", { name: "Live app" })).toHaveAttribute("href", "https://neurotrace-jet.vercel.app/");
+  await expect(page.getByRole("link", { name: "Research paper (PDF)" })).toHaveAttribute("href", "https://github.com/gauravchauhan13/PD-detector/blob/HEAD/research/NeuroTrace-IEEE-Paper.pdf");
+  await expect(page.getByText(/10 of 15 controls/)).toBeVisible();
+  await expect(page.getByText(/never returns a diagnosis/)).toBeVisible();
 });

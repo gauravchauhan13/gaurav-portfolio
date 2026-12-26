@@ -130,34 +130,35 @@ const catalog = [
   {
     slug: "motor",
     priority: 6,
-    name: "PD Motor",
+    name: "NeuroTrace",
     repo: "PD-detector",
     color: "#b4ce89",
     field: "Applied research",
-    stack: "MediaPipe · OpenCV · Python · SciPy",
-    summary: "Measuring rhythm and motion from fingertip traces.",
+    stack: "MediaPipe · PyTorch · scikit-learn · FastAPI",
+    summary: "Testing what finger taps and spirals can tell us about Parkinson’s.",
     intro:
-      "A hand moving toward the camera can make the same tap look larger. This research prototype explores how to measure movement consistently from video and drawings.",
-    flow: ["Frames", "Landmarks", "Signal", "Peaks", "Features"],
+      "A spiral classifier ranked cases more accurately when the guide blinked, yet it missed twice as many controls. I built NeuroTrace to examine what changes when a recording protocol changes.",
+    flow: ["Tap", "Draw", "Analyze", "Report"],
     notes: [
       [
-        "Removing scale",
-        "MediaPipe landmarks give the thumb and index finger positions. The pipeline divides their separation by a wrist-to-palm reference distance so changes in camera distance have less influence.",
+        "Two tasks, one movement report",
+        "The browser tracks thumb–index distance relative to palm length, then records a spiral or wave. It checks visibility and drawing coverage before reporting rhythm, pauses and tracing error. It never returns a diagnosis.",
       ],
       [
-        "Finding the beat",
-        "The tapping module resamples the signal at 50 Hz and smooths it with a Savitzky–Golay filter. Peak timing and amplitude describe pauses, variation in rhythm and changes in movement size.",
+        "Testing the shared model",
+        "I compared 27 configurations on separate cohorts of 230 bilateral tapping groups and 75 spiral files. Shuffling the other task’s training labels matched or beat the shared model in 20 of 39 tapping runs and all 39 spiral runs. I couldn’t attribute the gains to disease-specific transfer.",
       ],
       [
-        "A second task",
-        "The drawing path examines spiral and wave traces with image processing and machine learning. It provides a separate view of motor patterns. Input quality checks matter because missed landmarks can resemble pauses.",
+        "What the baseline revealed",
+        "Age and recorded gender achieved 0.756 AUROC for self-reported status. Adding motor features yielded 0.720. The paired interval included zero, so the data didn’t establish added predictive value.",
       ],
       [
-        "Research limits",
-        "This is an educational prototype. Its outputs describe patterns in the study data and cannot diagnose Parkinson’s disease or estimate an individual’s disease probability.",
+        "A guide change exposed a weakness",
+        "On 68 matched spiral files, the pressure-free model correctly rejected 10 of 15 controls with a steady guide and 5 with a blinking guide. The threshold stayed fixed. My IEEE-format manuscript reports these results and the limits of using separate cohorts.",
       ],
     ],
-    evidence: "features/tapping.py",
+    demoUrl: "https://neurotrace-jet.vercel.app/",
+    evidence: "research/NeuroTrace-IEEE-Paper.pdf",
   },
   {
     slug: "image-detector",
@@ -345,11 +346,11 @@ export const studies = {
       "A similarity score is useful only if the reviewer can open the precedent and check what made it relevant.",
   },
   motor: {
-    role: "I developed a research prototype to extract motion features from tapping videos and drawings.",
+    role: "I built the browser assessment and evaluated offline motor models with grouped cross-validation.",
     result:
-      "The tapping path produces timing, amplitude and pause features from a resampled signal.",
+      "The shared spiral model’s balanced accuracy fell from 79.6% to 66.7% when the guide changed.",
     lesson:
-      "Check landmark quality before interpreting a pause. Tracking loss can look like a change in movement.",
+      "A model can rank cases well and still miss controls at a fixed threshold. I kept the browser report focused on movement measurements.",
   },
   "image-detector": {
     role: "I connected a training notebook to a Gradio interface for image classification.",

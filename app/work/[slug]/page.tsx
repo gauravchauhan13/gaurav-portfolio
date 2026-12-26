@@ -125,7 +125,9 @@ export default async function Case({ params }: Props) {
           <a href={repo + "/blob/HEAD/" + p.evidence}>
             {p.slug === "researchforge"
               ? "Live test report"
-              : "Implementation notes"}{" "}
+              : p.slug === "motor"
+                ? "Research paper (PDF)"
+                : "Implementation notes"}{" "}
             <Icon name="external" />
           </a>
         )}
