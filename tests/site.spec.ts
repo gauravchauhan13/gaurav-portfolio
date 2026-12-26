@@ -49,7 +49,7 @@ test("navigation and motion", async ({ page }) => {
   await page.locator(".gallery a").first().click();
   await expect(page.locator("h1")).toHaveText("RoadGuard AI");
   await page.locator(".next").click();
-  await expect(page.locator("h1")).toHaveText("FraudPulse");
+  await expect(page.locator("h1")).toHaveText("NeuroTrace");
   await page.getByText("Back to top").click();
   await expect(page).toHaveURL(/#top/);
 });
@@ -139,17 +139,17 @@ test("résumé order, artwork, case navigation and toolkit links", async ({
   await page.goto("/");
   const order = [
     "RoadGuard AI",
+    "NeuroTrace",
     "FraudPulse",
     "ResearchForge",
     "Calix",
     "K.A.V.A.C.H AI",
-    "NeuroTrace",
     "AI Image Detector",
     "Spendly",
   ];
   await expect(page.locator(".gallery .entry h3")).toHaveText(order);
   await expect(page.locator(".feature h3")).toHaveText(order.slice(0, 3));
-  await expect(page.locator(".feature .scene7")).toBeVisible();
+  await expect(page.locator(".feature .scene3")).toBeVisible();
   await expect(page.locator(".feature .poster b")).toHaveText([
     "01",
     "02",
@@ -158,9 +158,9 @@ test("résumé order, artwork, case navigation and toolkit links", async ({
   await page.getByRole("button", { name: "FastAPI", exact: true }).click();
   await expect(page.locator(".related a")).toHaveText([
     order[0],
-    order[1],
     order[2],
-    order[4],
+    order[3],
+    order[5],
   ]);
   await page.goto("/work/fraudpulse");
   await page.locator(".next").click();
@@ -222,17 +222,17 @@ for (const width of [390, 1440]) {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.goto("/");
       const posters = page.locator(".gallery .poster");
-      const names = [
-        "drive",
-        "heartbeat",
-        "verify",
-        "unlock",
-        "signal",
-        "wind",
-        "scan",
-        "bounce-coin",
-      ];
-      for (const [index, name] of names.entries()) {
+      const animations: Record<string, string> = {
+        roadguard: "drive",
+        fraudpulse: "heartbeat",
+        researchforge: "verify",
+        calix: "unlock",
+        kavach: "signal",
+        motor: "wind",
+        "image-detector": "scan",
+        spendly: "bounce-coin",
+      };
+      for (const [index, project] of projects.entries()) {
         const poster = posters.nth(index);
         await poster.evaluate((el) =>
           el.scrollIntoView({ block: "center", behavior: "instant" }),
@@ -248,7 +248,7 @@ for (const width of [390, 1440]) {
                 .map((a) => (a as CSSAnimation).animationName),
             ),
           )
-          .toContain(name);
+          .toContain(animations[project.slug]);
       }
       await page.waitForTimeout(1600);
       await page.locator(".gallery").screenshot({
