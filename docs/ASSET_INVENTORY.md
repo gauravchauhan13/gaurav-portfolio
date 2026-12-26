@@ -10,3 +10,5 @@
 The current portrait uses 640, 880 and 1302 pixel AVIF variants from the full-resolution illustration. public/portrait.webp is the lossless fallback. The older gaurav-anime.webp is a legacy asset. app/Avatar.tsx draws separate eye, eyelid and smile layers. The student card uses the small portrait.
 
 app/icons.json contains selected Simple Icons SVG path data (CC0, brand marks belong to their respective owners). app/Simulation.tsx contains original diagrams with illustrative data only.
+
+Case studies use WebP browser captures from the public RoadGuard dashboard and work order queue, NeuroTrace synthetic walkthrough, and ResearchForge new-project form and public GitHub test report. The 526 × 641 form capture shows only built-in example text. Other images are 1440 × 960. No account or participant data is included.

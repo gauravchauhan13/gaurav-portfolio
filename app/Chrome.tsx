@@ -104,7 +104,7 @@ export function Controls() {
     );
     document
       .querySelectorAll(
-        ".about p,.dashboard,h2,.job,.study .row,.sim,.cover,.study .poster",
+        ".about p,h2,.job,.study .row,.sim,.cover,.study .poster",
       )
       .forEach((el) => observer.observe(el));
     document

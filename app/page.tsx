@@ -6,14 +6,7 @@ import { Avatar, Badge } from "./Avatar";
 import { Heading } from "./Chrome";
 import Skills from "./Skills";
 import { Simulation } from "./Simulation";
-import {
-  portraitSet,
-  portraitSizes,
-  studies,
-  type Slug,
-  github,
-  demo,
-} from "./data";
+import { portraitSet, portraitSizes, studies, type Slug, github } from "./data";
 
 import {
   galleryCopy,
@@ -270,8 +263,8 @@ export default function Home() {
                     <a href={github + "/" + p.repo}>
                       GitHub <Icon name="external" />
                     </a>
-                    {(p.demoUrl || !i) && (
-                      <a href={p.demoUrl ?? demo}>
+                    {p.demoUrl && (
+                      <a href={p.demoUrl}>
                         Demo <Icon name="external" />
                       </a>
                     )}

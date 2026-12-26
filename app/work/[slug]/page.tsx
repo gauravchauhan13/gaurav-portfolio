@@ -1,9 +1,10 @@
 import { Icon } from "../../Icon";
-import { studies, type Slug } from "../../data";
+import { projects, github, demoCopy, studies, type Slug } from "../../data";
 import { Simulation } from "../../Simulation";
 
+import { Fragment } from "react";
 import Image from "next/image";
-import { projects, github } from "../../data";
+
 import { Poster } from "../../Poster";
 import { notFound } from "next/navigation";
 type Props = { params: Promise<{ slug: string }> };
@@ -57,6 +58,68 @@ export default async function Case({ params }: Props) {
         <h2>{p.slug === "kavach" ? "Team project" : "My role"}</h2>
         <p>{studies[p.slug as Slug].role}</p>
       </section>
+      {p.walkthrough && (
+        <section className="demoEvidence" aria-labelledby="demo-title">
+          <div className="index-head">
+            <h2 id="demo-title" className="subhead">
+              {demoCopy.heading}
+            </h2>
+            <a href={p.demoUrl}>
+              {slug === "roadguard" ? demoCopy.dashboard : demoCopy.app}{" "}
+              <Icon name="external" />
+            </a>
+          </div>
+          <div className="demoLayout">
+            <div>
+              <h3>{p.walkthrough.result}</h3>
+              <p>{p.walkthrough.context}</p>
+              {slug === "researchforge" && (
+                <a href={repo + "/blob/HEAD/" + p.evidence}>
+                  {demoCopy.report} <Icon name="external" />
+                </a>
+              )}
+            </div>
+            <fieldset className="demoScreens">
+              <legend className="sr">{demoCopy.choose}</legend>
+              {p.walkthrough.screens.map((screen, index) => {
+                const { src, label, caption, alt } = screen;
+                return (
+                  <Fragment key={src}>
+                    <input
+                      className="sr"
+                      type="radio"
+                      name="demo-screen"
+                      id={"screen-" + index}
+                      defaultChecked={index === 0}
+                    />
+                    <label htmlFor={"screen-" + index}>{label}</label>
+                    <figure>
+                      <a
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={demoCopy.expand + " · " + label}
+                      >
+                        <Image
+                          src={src}
+                          width={"width" in screen ? screen.width : 1440}
+                          height={"height" in screen ? screen.height : 960}
+                          alt={alt}
+                          unoptimized
+                        />
+                        <span>
+                          {demoCopy.expand} <Icon name="external" />
+                        </span>
+                      </a>
+                      <figcaption>{caption}</figcaption>
+                    </figure>
+                  </Fragment>
+                );
+              })}
+            </fieldset>
+          </div>
+        </section>
+      )}
       <Simulation index={i} />
       <h2 className="subhead">System flow</h2>
       <ol style={{ background: p.color }}>
@@ -86,21 +149,6 @@ export default async function Case({ params }: Props) {
           <p>{copy}</p>
         </div>
       ))}
-      {!i && (
-        <figure className="dashboard">
-          <Image
-            alt="RoadGuard dashboard showing the maintenance queue ranked by priority, observations and repair status"
-            src="/dashboard.webp"
-            width={1400}
-            height={900}
-            sizes="(max-width: 900px) 90vw, 1100px"
-          />
-          <figcaption>
-            Live dashboard capture · Demo records, independent of the training
-            data and evaluation above.
-          </figcaption>
-        </figure>
-      )}
       <section className="contribution">
         <h2>Outcome &amp; lessons</h2>
         <p>
@@ -108,16 +156,6 @@ export default async function Case({ params }: Props) {
         </p>
       </section>
       <div className="sources">
-        {!i && (
-          <a href="https://roadguard-dashboard.onrender.com">
-            Live dashboard <Icon name="external" />
-          </a>
-        )}
-        {p.demoUrl && (
-          <a href={p.demoUrl}>
-            Live app <Icon name="external" />
-          </a>
-        )}
         <a href={repo}>
           GitHub <Icon name="external" />
         </a>

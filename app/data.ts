@@ -12,10 +12,41 @@ const host =
 export const origin = new URL(
   process.env.SITE_URL || (host ? `https://${host}` : "http://localhost:3000"),
 ).origin;
+export const demo = "https://roadguard-dashboard.onrender.com";
+export const demoCopy = {
+  heading: "Demo & results",
+  report: "Read the test results",
+  choose: "Choose a screenshot",
+  expand: "Full size",
+  dashboard: "Live dashboard",
+  app: "Live app",
+};
 // Keep artwork and toolkit references stable when the résumé order changes.
 const catalog = [
   {
     slug: "roadguard",
+    demoUrl: demo,
+    walkthrough: {
+      result: "6 frames, 1 work order",
+      context:
+        "The first pothole appears in six frames. RoadGuard groups them into one repair request. The 450 defects and 18 critical work orders shown here are demo records. Model evaluation is covered separately below.",
+      screens: [
+        {
+          label: "Overview",
+          src: "/dashboard.webp",
+          alt: "RoadGuard dashboard showing 450 unique defects, 309 potholes and 18 critical work orders.",
+          caption:
+            "The dashboard ranks repairs by priority across inspection sessions.",
+        },
+        {
+          label: "Work orders",
+          src: "/roadguard-orders.webp",
+          alt: "Work order RG-EVENT-000028 with six observations, a severity score of 90 and pending status.",
+          caption:
+            "The first row keeps the six observations together. Its location is marked as ungeotagged.",
+        },
+      ],
+    },
     priority: 1,
     name: "RoadGuard AI",
     repo: "RoadGuard-Project23",
@@ -129,13 +160,42 @@ const catalog = [
   },
   {
     slug: "motor",
+    walkthrough: {
+      result: "16 taps in 8 seconds",
+      context:
+        "In this synthetic example, the average time between openings was 500 ms. The spiral stayed an average of 4.59 pixels from the guide on a 500-pixel canvas. These are simulated movement measurements, separate from the offline study below.",
+      screens: [
+        {
+          label: "Tapping",
+          src: "/neurotrace-tapping.webp",
+          alt: "Simulated hand landmarks beside the thumb–index distance trace during an eight-second recording.",
+          caption:
+            "The camera-free demo plots finger openings as the simulated hand moves.",
+        },
+        {
+          label: "Review",
+          src: "/neurotrace-review.webp",
+          alt: "Completed tapping signal and spiral tracing shown side by side for review.",
+          caption:
+            "Both recordings can be replayed before generating the report.",
+        },
+        {
+          label: "Report",
+          src: "/neurotrace-report.webp",
+          alt: "Synthetic NeuroTrace report showing tap timing and spiral deviation with a notice about the limits of the assessment.",
+          caption:
+            "The report describes movement. It cannot confirm or rule out Parkinson’s disease.",
+        },
+      ],
+    },
     priority: 6,
     name: "NeuroTrace",
     repo: "PD-detector",
     color: "#b4ce89",
     field: "Applied research",
     stack: "MediaPipe · PyTorch · scikit-learn · FastAPI",
-    summary: "Testing what finger taps and spirals can tell us about Parkinson’s.",
+    summary:
+      "Testing what finger taps and spirals can tell us about Parkinson’s.",
     intro:
       "A spiral classifier ranked cases more accurately when the guide blinked, yet it missed twice as many controls. I built NeuroTrace to examine what changes when a recording protocol changes.",
     flow: ["Tap", "Draw", "Analyze", "Report"],
@@ -260,6 +320,29 @@ const catalog = [
   },
   {
     slug: "researchforge",
+    walkthrough: {
+      result: "10 of 10 assignments preserved",
+      context:
+        "The published test verified that six training images, two validation images and two test images kept their assignments. A separate file check caught a deliberate mismatch. The run used synthetic data and trained no model.",
+      screens: [
+        {
+          label: "New project",
+          width: 526,
+          height: 641,
+          src: "/researchforge-project.webp",
+          alt: "ResearchForge new-project form with RoadGuard example text and optional latency and model size limits.",
+          caption:
+            "After sign-in, the form pairs a research goal with a target device. The example sets a goal of under 50 ms per image.",
+        },
+        {
+          label: "Test report",
+          src: "/researchforge-tests.webp",
+          alt: "GitHub test report table documenting the fixed split import and file integrity checks.",
+          caption:
+            "Published on GitHub on 25 December 2026. The fixed assignments and artifact integrity rows document both checks.",
+        },
+      ],
+    },
     priority: 3,
     name: "ResearchForge",
     repo: "ResearchForge",
@@ -381,7 +464,6 @@ export const studies = {
   },
 };
 export type Slug = keyof typeof studies;
-export const demo = "https://roadguard-dashboard.onrender.com";
 
 import type icons from "./icons.json";
 export type Skill = [keyof typeof icons, string, number[]];

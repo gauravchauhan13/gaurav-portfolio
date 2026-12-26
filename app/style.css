@@ -552,15 +552,115 @@ ol {
     transform: none;
   }
 }
-.dashboard {
-  max-width: 1120px;
-  margin: 3rem auto;
+.demoEvidence {
+  border-block: 1px solid var(--line);
+  padding: clamp(24px, 4vw, 64px) 0;
 }
-.dashboard img {
+.demoEvidence .index-head a {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+}
+.demoEvidence .index-head a:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.demoLayout {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 5%;
+  margin-top: 2rem;
+}
+.demoLayout h3 {
+  font: 850 clamp(30px, 3.5vw, 62px)/1.02 var(--font-display);
+  letter-spacing: -0.06em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+.demoLayout p {
+  line-height: 1.58;
+  margin-bottom: 12px;
+}
+.demoScreens {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  position: relative;
+}
+.demoScreens label {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: clamp(14px, 1.12vw, 18px);
+  font-weight: 700;
+  padding: 0 clamp(10px, 1.5vw, 24px);
+  border-bottom: 3px solid transparent;
+}
+.demoScreens input:checked + label {
+  border-color: var(--accent);
+  background: var(--stock);
+}
+.demoScreens input:focus-visible + label {
+  outline: 3px solid #3062df;
+  outline-offset: -3px;
+}
+.demoScreens figure {
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  display: none;
+}
+.demoScreens input:checked + label + figure {
+  display: block;
+}
+.demoScreens a {
+  display: block;
+  position: relative;
+  border: 1px solid var(--line);
+}
+.demoScreens img {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 1rem;
+}
+.demoScreens img[width="526"] {
+  max-width: 526px;
+  margin: 20px auto 42px;
+}
+.demoScreens a span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 7px 12px;
+  font-size: 14px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.demoScreens a:hover span {
+  background: var(--accent);
+  color: var(--ink);
+}
+.demoScreens figcaption {
+  font: 500 clamp(14px, 1.08vw, 18px)/1.5 var(--font-body);
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 900px) {
+  .demoLayout {
+    grid-template-columns: 100%;
+    gap: 18px;
+  }
+  .demoScreens label {
+    flex: 1;
+    justify-content: center;
+    padding: 0 6px;
+  }
 }
 .cover h1 span[aria-hidden] {
   -webkit-text-stroke: 0.03em;
@@ -646,8 +746,14 @@ ol {
     animation: verify var(--cycle) ease-in-out infinite;
   }
   @keyframes verify {
-    0%, 100% { stroke-dashoffset: 100; }
-    35%, 85% { stroke-dashoffset: 0; }
+    0%,
+    100% {
+      stroke-dashoffset: 100;
+    }
+    35%,
+    85% {
+      stroke-dashoffset: 0;
+    }
   }
   @keyframes heartbeat {
     to {
