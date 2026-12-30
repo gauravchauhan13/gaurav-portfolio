@@ -3,9 +3,14 @@ import { SceneControl } from "./Chrome";
 import { captions, diagramLabels, projects, sceneNames } from "./data";
 export function Simulation({ index }: { index: number }) {
   const i = projects[index].scene;
-  const ExtraScene = [TapTrace, ImageScan, OfflineTap, Spending, FrozenSplit][
-    i - 3
-  ];
+  const ExtraScene = [
+    TapTrace,
+    ImageScan,
+    OfflineTap,
+    Spending,
+    FrozenSplit,
+    MailReview,
+  ][i - 3];
   return (
     <figure className={"sim scene" + i}>
       <svg
@@ -372,6 +377,79 @@ function Spending() {
   );
 }
 
+function MailReview() {
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <path strokeDasharray="3 6" d="M70 94H350" />
+      <circle className="mail-step" cx="70" cy="94" r="5" fill="currentColor" />
+      {diagramLabels.mail.map((title, k) => (
+        <g key={title} transform={"translate(" + (70 + k * 140) + " 94)"}>
+          <circle r="49" fill={k === 2 ? "#8bdac6" : "#fffaf0"} />
+          {k === 0 ? (
+            <g transform="translate(0 5)">
+              <path
+                className="mail-flap"
+                d="M-26-15 0-34 26-15Z"
+                fill="#72c8b3"
+              />
+              <g className="mail-paper">
+                <rect
+                  x="-20"
+                  y="-27"
+                  width="40"
+                  height="38"
+                  rx="3"
+                  fill="white"
+                />
+                <path d="M-12-20h24m-24 6h14" />
+              </g>
+              <path
+                fill="#8bdac6"
+                d="M-26-15 0 3 26-15V16Q26 19 23 19H-23Q-26 19-26 16Z"
+              />
+              <path d="M-24 17-6-1M24 17 6-1" />
+            </g>
+          ) : k === 1 ? (
+            <g>
+              <path d="M-20-27H9L21-15V27H-20Z" fill="white" />
+              <path d="M9-27V-15H21" fill="#8bdac6" />
+              <path
+                className="mail-ink"
+                pathLength="100"
+                d="M-12-13H2M-12-4H12M-12 5H12M-12 14H3"
+              />
+              <g className="mail-pen">
+                <path d="M4 14 7 4 26-15 33-8 14 11Z" fill="#ffae72" />
+                <path d="m22-11 7 7M7 4l7 7" />
+              </g>
+            </g>
+          ) : (
+            <g>
+              <path
+                className="review-eye"
+                fill="#fffaf0"
+                d="M-31 0Q0-39 31 0Q0 39-31 0Z"
+              />
+              <g className="review-pupil">
+                <circle r="11" fill="currentColor" />
+                <circle r="3" fill="#fff" stroke="none" cx="3" cy="-4" />
+              </g>
+              <circle
+                className="review-ring"
+                r="41"
+                pathLength="100"
+                strokeWidth="3"
+              />
+            </g>
+          )}
+          <text y="78" textAnchor="middle">
+            {title}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+}
 function FrozenSplit() {
   const [original, imported, ...groups] = diagramLabels.researchforge;
   const colors = ["#8ae1ba", "#a897ea", "#ff805c"];

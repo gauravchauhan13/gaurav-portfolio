@@ -12,6 +12,27 @@ export function Poster({ index }: { index: number }) {
         stroke="currentColor"
         strokeWidth="2"
       >
+        {i === 8 && (
+          <g strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 69h24m-31 18h22m-13 18h23" />
+            <rect
+              x="48"
+              y="39"
+              width="151"
+              height="103"
+              rx="10"
+              fill="#fffaf0"
+            />
+            <path d="m50 44 73 54 73-54M52 137l52-53m39 0 52 53" />
+            <circle cx="178" cy="119" r="34" fill={p.color} />
+            <path
+              className="verified"
+              pathLength="100"
+              d="m161 119 12 12 23-26"
+              strokeWidth="6"
+            />
+          </g>
+        )}
         {i === 0 && (
           <g strokeLinejoin="round">
             {[-42, -34, -26, -18, 0, 18, 26, 34, 42].map((offset) => (

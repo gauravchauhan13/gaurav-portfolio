@@ -49,7 +49,7 @@ test("navigation and motion", async ({ page }) => {
   await page.locator(".gallery a").first().click();
   await expect(page.locator("h1")).toHaveText("RoadGuard AI");
   await page.locator(".next").click();
-  await expect(page.locator("h1")).toHaveText("NeuroTrace");
+  await expect(page.locator("h1")).toHaveText("Mail Sentinel");
   await page.getByText("Back to top").click();
   await expect(page).toHaveURL(/#top/);
 });
@@ -132,16 +132,17 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("résumé order, artwork, case navigation and toolkit links", async ({
+test("portfolio order, artwork, case navigation and toolkit links", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const order = [
     "RoadGuard AI",
+    "Mail Sentinel",
     "NeuroTrace",
-    "FraudPulse",
     "ResearchForge",
+    "FraudPulse",
     "Calix",
     "K.A.V.A.C.H AI",
     "AI Image Detector",
@@ -158,21 +159,22 @@ test("résumé order, artwork, case navigation and toolkit links", async ({
   await page.getByRole("button", { name: "FastAPI", exact: true }).click();
   await expect(page.locator(".related a")).toHaveText([
     order[0],
-    order[2],
+    order[1],
     order[3],
-    order[5],
+    order[4],
+    order[6],
   ]);
-  await page.goto("/work/fraudpulse");
+  await page.goto("/work/motor");
   await page.locator(".next").click();
   await expect(page.locator("h1")).toHaveText("ResearchForge");
-  await expect(page.locator(".next")).toHaveAttribute("href", "/work/calix");
+  await expect(page.locator(".next")).toHaveAttribute("href", "/work/fraudpulse");
 });
 
 test("ResearchForge search, demo and public verification links", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("searchbox").fill("Gemini MCP");
+  await page.getByRole("searchbox").fill("ResearchForge Gemini MCP");
   const entry = page.locator(".entry:visible");
   await expect(entry).toHaveCount(1);
   await expect(entry.getByText("ResearchForge", { exact: true })).toBeVisible();
@@ -226,6 +228,7 @@ for (const width of [390, 1440]) {
         roadguard: "drive",
         fraudpulse: "heartbeat",
         researchforge: "verify",
+        "mail-sentinel": "verify",
         calix: "unlock",
         kavach: "signal",
         motor: "wind",
@@ -396,6 +399,7 @@ for (const width of [390, 1440]) {
         "confirmTap",
         "fillCategory",
         "traceSplit",
+        "mail-review",
       ];
       const checkScene = async (i: number) => {
         const scene = page.locator(".scene" + i);
@@ -599,4 +603,19 @@ test("NeuroTrace links and study limits", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Research paper (PDF)" })).toHaveAttribute("href", "https://github.com/gauravchauhan13/PD-detector/blob/HEAD/research/NeuroTrace-IEEE-Paper.pdf");
   await expect(page.getByText(/10 of 15 controls/)).toBeVisible();
   await expect(page.getByText(/never returns a diagnosis/)).toBeVisible();
+});
+
+test("Mail Sentinel links and review flow", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("searchbox").fill("Gemini MCP");
+  await expect(page.locator(".entry:visible h3")).toHaveText(["Mail Sentinel","ResearchForge"]);
+  await page.getByRole("link", {name:"Read Mail Sentinel case study"}).click();
+  await expect(page.locator("h1")).toHaveText("Mail Sentinel");
+  await expect(page.locator(".sources a").first()).toHaveAttribute("href","https://github.com/gauravchauhan13/mail-sentinel");
+  await expect(page.locator(".sources a").last()).toHaveAttribute("href","https://github.com/gauravchauhan13/mail-sentinel/blob/HEAD/MCP.md");
+  await expect(page.locator(".next")).toHaveAttribute("href","/work/motor");
+  for (const width of [320,1440]) {
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });

@@ -94,7 +94,7 @@ const catalog = [
   },
   {
     slug: "fraudpulse",
-    priority: 3,
+    priority: 5,
     name: "FraudPulse",
     repo: "FraudPulse",
     color: "#ff805c",
@@ -127,7 +127,7 @@ const catalog = [
   },
   {
     slug: "kavach",
-    priority: 6,
+    priority: 7,
     name: "K.A.V.A.C.H AI",
     repo: "SIH",
     color: "#d3cbab",
@@ -188,7 +188,7 @@ const catalog = [
         },
       ],
     },
-    priority: 2,
+    priority: 3,
     name: "NeuroTrace",
     repo: "PD-detector",
     color: "#b4ce89",
@@ -222,7 +222,7 @@ const catalog = [
   },
   {
     slug: "image-detector",
-    priority: 7,
+    priority: 8,
     name: "AI Image Detector",
     repo: "AI-image-detector",
     color: "#ffbdcd",
@@ -250,7 +250,7 @@ const catalog = [
   },
   {
     slug: "calix",
-    priority: 5,
+    priority: 6,
     name: "Calix",
     repo: "calix",
     color: "#bcb0ed",
@@ -288,7 +288,7 @@ const catalog = [
   },
   {
     slug: "spendly",
-    priority: 8,
+    priority: 9,
     name: "Spendly",
     repo: "Spendly-Finance-tracking-app",
     color: "#f6c45b",
@@ -381,6 +381,39 @@ const catalog = [
     demoUrl: "https://researchforge-kappa.vercel.app/",
     evidence: "docs/live-test-report.md",
   },
+  {
+    slug: "mail-sentinel",
+    priority: 2,
+    name: "Mail Sentinel",
+    repo: "mail-sentinel",
+    color: "#8bdac6",
+    field: "AI applications",
+    stack: "Python · FastAPI · Next.js · Gemini · MCP · Redis · PostgreSQL",
+    summary:
+      "Turns a meeting request into an editable reply that waits for human review.",
+    intro:
+      "An email asks for a meeting. The assistant can look up a time and suggest a reply. Who gets to send it?",
+    flow: ["Gmail", "Screening", "Gemini", "Draft", "Human review"],
+    notes: [
+      [
+        "Where the assistant stops",
+        "I gave the Model Context Protocol (MCP) server eight tools. Six read or analyze mail and proposals. Two put a reply or calendar event in a review queue. There is no MCP tool for approving or executing the request.",
+      ],
+      [
+        "Treating mail as untrusted input",
+        "An email can contain instructions aimed at the model. The backend cleans HTML, checks for suspicious patterns and separates the message from the task instructions. It validates the returned fields and withholds suggested replies for flagged messages.",
+      ],
+      [
+        "One mailbox per Google identity",
+        "I bind each web session to a verified Google identity. Users can replace or remove their encrypted Gemini key. Background jobs look up the key for the mailbox that owns the message.",
+      ],
+      [
+        "Testing the boundary",
+        "I simulated two users and checked whether the second could open the first user's mail or replay its jobs. I also tested what happens after a key is removed. Google sign-in mode keeps Gmail and Calendar read-only, even after approval.",
+      ],
+    ],
+    evidence: "MCP.md",
+  },
 ];
 export const projects = catalog
   .map((project, scene) => ({ ...project, scene }))
@@ -407,6 +440,13 @@ export const credentials = [
   "LeetCode 100 Days Badge · 2026",
 ];
 export const studies = {
+  "mail-sentinel": {
+    role: "I built the inbox, Google sign-in, background jobs and a human-in-the-loop MCP server.",
+    result:
+      "The assistant can propose a reply or event. Only the reviewer can approve it, and the MCP tools cannot send it.",
+    lesson:
+      "The local test suite covers 86 backend and 9 frontend cases, including two simulated users with separate credentials.",
+  },
   roadguard: {
     role: "I connected YOLO detectors, frame tracking and GPS data to a live inspection dashboard.",
     result:
@@ -479,7 +519,7 @@ export const groups: [string, Skill[]][] = [
   [
     "Programming languages",
     [
-      ["python", "Python", [0, 1, 2, 3, 4, 7]],
+      ["python", "Python", [0, 1, 2, 3, 4, 7, 8]],
       ["cplusplus", "C++", [0]],
       ["kotlin", "Kotlin", [5]],
       ["javascript", "JavaScript", [6, 7]],
@@ -488,22 +528,22 @@ export const groups: [string, Skill[]][] = [
   [
     "Backend development",
     [
-      ["fastapi", "FastAPI", [0, 1, 2, 7]],
+      ["fastapi", "FastAPI", [0, 1, 2, 7, 8]],
       ["gradio", "Gradio", [4]],
     ],
   ],
-  ["Frontend development", [["react", "React", [2, 6]]]],
+  ["Frontend development", [["react", "React", [2, 6, 8]]]],
   [
     "Databases",
     [
-      ["sqlite", "SQLite", [0, 2, 7]],
+      ["sqlite", "SQLite", [0, 2, 7, 8]],
       ["clickhouse", "ClickHouse", [1]],
     ],
   ],
   [
     "Tools & infrastructure",
     [
-      ["docker", "Docker", [1, 7]],
+      ["docker", "Docker", [1, 7, 8]],
       ["render", "Render", [0]],
     ],
   ],
@@ -518,6 +558,7 @@ export const captions = [
   "A phone loses its connection. A tap still receives local feedback in this illustrative offline interaction.",
   "Three example expenses become color-coded slices of a monthly spending chart.",
   "Ten sample images keep their original assignments across export and reimport. Six go to training, two to validation and two to testing.",
+  "An incoming email becomes a draft and waits for a reviewer.",
 ];
 
 export const sceneNames = [
@@ -529,8 +570,10 @@ export const sceneNames = [
   "Offline interaction",
   "Monthly spending",
   "Frozen split",
+  "Reply review",
 ];
 export const diagramLabels = {
+  mail: ["Inbox", "Draft", "Review"],
   researchforge: ["Original", "Imported", "Train", "Validation", "Test"],
   motor: ["Fingertips", "Separation"],
   detector: ["Image", "AI-generated", "Real"],
