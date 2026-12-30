@@ -189,7 +189,7 @@ nav a:hover {
   gap: 3vw;
   grid-template-columns: minmax(0, 1fr) 53%;
   padding: clamp(22px, 4vw, 68px);
-  background: var(--stock);
+  background: color-mix(in srgb, var(--project-color) 25%, white);
   border: none;
 }
 .feature .art {
@@ -213,6 +213,7 @@ nav a:hover {
   padding-top: 76px;
 }
 .feature .sim {
+  background: color-mix(in srgb, var(--project-color) 7%, white);
   grid-column: auto;
   width: 100%;
   max-width: none;
@@ -228,27 +229,9 @@ nav a:hover {
 .feature .copy p:first-of-type {
   font-size: clamp(19px, 1.7vw, 30px);
 }
-.feature:has(.scene0) .entry {
-  background: #e4ecff;
-}
-.feature .scene0 {
-  background: #f7f9ff;
-}
 .scene0 .pin {
   scale: 0.8;
   transform-origin: 254px 139px;
-}
-.feature:has(.scene1) .entry {
-  background: #ffe2d6;
-}
-.feature .scene1 {
-  background: #fff8f3;
-}
-.feature:has(.scene7) .entry {
-  background: #d8e9e2;
-}
-.feature .scene7 {
-  background: #f6fff9;
 }
 .feature .sim > svg {
   max-height: 320px;

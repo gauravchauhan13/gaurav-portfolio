@@ -619,3 +619,29 @@ test("Mail Sentinel links and review flow", async ({ page }) => {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
+
+test("featured tiles share their poster palette at both breakpoints", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const colors = await page.locator(".feature .entry").evaluateAll((cards) =>
+      cards.map((card) => {
+        const poster = getComputedStyle(card.querySelector(".poster")!).backgroundColor;
+        const expected = (percent: number) => {
+          const sample = document.createElement("div");
+          sample.style.backgroundColor = "color-mix(in srgb, " + poster + " " + percent + "%, white)";
+          card.appendChild(sample);
+          const color = getComputedStyle(sample).backgroundColor;
+          sample.remove();
+          return color;
+        };
+        return {
+          actual: [getComputedStyle(card).backgroundColor, getComputedStyle(card.querySelector(".sim")!).backgroundColor],
+          expected: [expected(25), expected(7)],
+        };
+      }),
+    );
+    expect(colors).toHaveLength(3);
+    for (const pair of colors) expect(pair.actual).toEqual(pair.expected);
+  }
+});

@@ -1709,7 +1709,6 @@ details[open] summary .icon {
 }
 
 .scene8 { background: #e2f6ef; }
-.feature:has(.scene8) .entry { background: #c7eadd; }
 .scene8 .mail-flap { transform-origin: 0 -15px; }
 .scene8 .review-ring { stroke-dasharray: 100; stroke-dashoffset: 100; }
 @media (prefers-reduced-motion: no-preference) {

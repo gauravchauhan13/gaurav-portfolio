@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Lab } from "./Lab";
 import { jobTools, education, coverName } from "./data";
 import { Icon } from "./Icon";
@@ -222,7 +223,11 @@ export default function Home() {
           {projects.map((p, i) => {
             const study = studies[p.slug as Slug];
             return (
-              <section className="entry" key={p.slug}>
+              <section
+                className="entry"
+                key={p.slug}
+                style={{ "--project-color": p.color } as CSSProperties}
+              >
                 <a
                   className="art"
                   href={"/work/" + p.slug}
