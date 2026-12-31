@@ -140,6 +140,7 @@ test("portfolio order, artwork, case navigation and toolkit links", async ({
   const order = [
     "RoadGuard AI",
     "Mail Sentinel",
+    "Folio",
     "NeuroTrace",
     "ResearchForge",
     "FraudPulse",
@@ -150,7 +151,7 @@ test("portfolio order, artwork, case navigation and toolkit links", async ({
   ];
   await expect(page.locator(".gallery .entry h3")).toHaveText(order);
   await expect(page.locator(".feature h3")).toHaveText(order.slice(0, 3));
-  await expect(page.locator(".feature .scene3")).toBeVisible();
+  await expect(page.locator(".feature .scene9")).toBeVisible();
   await expect(page.locator(".feature .poster b")).toHaveText([
     "01",
     "02",
@@ -160,9 +161,10 @@ test("portfolio order, artwork, case navigation and toolkit links", async ({
   await expect(page.locator(".related a")).toHaveText([
     order[0],
     order[1],
-    order[3],
+    order[2],
     order[4],
-    order[6],
+    order[5],
+    order[7],
   ]);
   await page.goto("/work/motor");
   await page.locator(".next").click();
@@ -226,6 +228,7 @@ for (const width of [390, 1440]) {
       const posters = page.locator(".gallery .poster");
       const animations: Record<string, string> = {
         roadguard: "drive",
+        folio: "verify",
         fraudpulse: "heartbeat",
         researchforge: "verify",
         "mail-sentinel": "verify",
@@ -400,6 +403,7 @@ for (const width of [390, 1440]) {
         "fillCategory",
         "traceSplit",
         "mail-review",
+        "folioTransfer",
       ];
       const checkScene = async (i: number) => {
         const scene = page.locator(".scene" + i);
@@ -613,7 +617,7 @@ test("Mail Sentinel links and review flow", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Mail Sentinel");
   await expect(page.locator(".sources a").first()).toHaveAttribute("href","https://github.com/gauravchauhan13/mail-sentinel");
   await expect(page.locator(".sources a").last()).toHaveAttribute("href","https://github.com/gauravchauhan13/mail-sentinel/blob/HEAD/MCP.md");
-  await expect(page.locator(".next")).toHaveAttribute("href","/work/motor");
+  await expect(page.locator(".next")).toHaveAttribute("href","/work/folio");
   for (const width of [320,1440]) {
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -645,3 +649,25 @@ test("featured tiles share their poster palette at both breakpoints", async ({ p
     for (const pair of colors) expect(pair.actual).toEqual(pair.expected);
   }
 });
+
+test("project diagrams work without scripts and the flagship compares cutoffs", async ({ browser })=>{
+ const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:850}})
+ for(const project of projects){
+   await page.goto("/work/"+project.slug)
+   await expect(page.locator(".drawing")).toHaveCount(3)
+   await expect(page.locator(".branch-map .outcomes div")).toHaveCount(2)
+ }
+ await page.goto("/work/roadguard")
+ await page.locator('label[for="cutoff-1"]').click()
+ await expect(page.getByText("Kept for review")).toBeVisible()
+ await page.close()
+})
+
+test("Folio links its live app and the new home and revision views",async ({page})=>{
+ await page.goto("/work/folio")
+ await expect(page.getByRole("link",{name:"Live app"})).toHaveAttribute("href","https://folio-notebook-pi.vercel.app/")
+ await expect(page.locator(".next")).toHaveAttribute("href","/work/motor")
+ await expect(page.locator(".demoScreens img")).toHaveCount(2)
+ await page.locator('label[for="screen-1"]').click()
+ await expect(page.locator('img[src="/folio-revision.png"]')).toBeVisible()
+})

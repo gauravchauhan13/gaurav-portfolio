@@ -94,7 +94,7 @@ const catalog = [
   },
   {
     slug: "fraudpulse",
-    priority: 5,
+    priority: 6,
     name: "FraudPulse",
     repo: "FraudPulse",
     color: "#ff805c",
@@ -127,7 +127,7 @@ const catalog = [
   },
   {
     slug: "kavach",
-    priority: 7,
+    priority: 8,
     name: "K.A.V.A.C.H AI",
     repo: "SIH",
     color: "#d3cbab",
@@ -188,7 +188,7 @@ const catalog = [
         },
       ],
     },
-    priority: 3,
+    priority: 4,
     name: "NeuroTrace",
     repo: "PD-detector",
     color: "#b4ce89",
@@ -222,7 +222,7 @@ const catalog = [
   },
   {
     slug: "image-detector",
-    priority: 8,
+    priority: 9,
     name: "AI Image Detector",
     repo: "AI-image-detector",
     color: "#ffbdcd",
@@ -250,7 +250,7 @@ const catalog = [
   },
   {
     slug: "calix",
-    priority: 6,
+    priority: 7,
     name: "Calix",
     repo: "calix",
     color: "#bcb0ed",
@@ -288,7 +288,7 @@ const catalog = [
   },
   {
     slug: "spendly",
-    priority: 9,
+    priority: 10,
     name: "Spendly",
     repo: "Spendly-Finance-tracking-app",
     color: "#f6c45b",
@@ -343,7 +343,7 @@ const catalog = [
         },
       ],
     },
-    priority: 4,
+    priority: 5,
     name: "ResearchForge",
     repo: "ResearchForge",
     color: "#8ae1ba",
@@ -414,6 +414,78 @@ const catalog = [
     ],
     evidence: "MCP.md",
   },
+  {
+    slug: "folio",
+    priority: 3,
+    name: "Folio",
+    repo: "folio-notebook",
+    color: "#efb6c0",
+    field: "Learning tools",
+    stack:
+      "React · TypeScript · IndexedDB · FastAPI · SQLite · Supabase · Google Drive · Ollama",
+    demoUrl: "https://folio-notebook-pi.vercel.app/",
+    summary:
+      "Turns scanned course material into searchable notes and revision cards, with optional cloud backups.",
+    intro:
+      "A student highlights a scanned lecture on a laptop, revises offline and comes back on another device. Which copy should win if both have changed?",
+    flow: ["Import", "Read or OCR", "Annotate", "Practise", "Back up"],
+    walkthrough: {
+      result: "From a blank library to a daily review",
+      context:
+        "The public app keeps study material in the browser. These examples show a first visit and a test notebook after a review session. No student records were used.",
+      screens: [
+        {
+          src: "/folio-home.png",
+          label: "First visit",
+          width: 1280,
+          height: 720,
+          alt: "Folio home with a single Start a new notebook tile.",
+          caption:
+            "The first visit starts with an empty library. A notebook groups the readings and practice material.",
+        },
+        {
+          src: "/folio-revision.png",
+          label: "Revision",
+          width: 1366,
+          height: 768,
+          alt: "Daily review progress for a sample notebook.",
+          caption:
+            "A two-card test session reaches its daily goal. The browser test reloads the app to check that progress survives.",
+        },
+      ],
+    },
+    notes: [
+      [
+        "When a scan has no text",
+        "A PDF can display perfectly while a search returns nothing. Folio reads the text layer first and runs English OCR on pages that need it. A reader can retry a page and inspect the extracted text before relying on it for revision.",
+      ],
+      [
+        "Two ways to study",
+        "The web app uses PDF.js, IndexedDB and local search. The desktop edition adds a Python API, SQLite and local model support. Keeping these paths separate lets students start in a browser without installing a model. Each edition uses its own backup format.",
+      ],
+      [
+        "Where a question goes",
+        "I kept excerpt search as the starting point. A signed-in student can choose a local Ollama model or supply a Gemini, OpenAI or Claude key. The app selects up to six passages and maps the answer’s source numbers back to the reading. A valid page number still needs a human check against the original text.",
+      ],
+      [
+        "Keeping keys out of a backup",
+        "Personal keys live in a separate browser database, encrypted with a device-held key. The notebook exporter leaves that database out. A student using a chat subscription can review a prepared prompt, copy it and open their own chat instead. That path needs no mailbox access.",
+      ],
+      [
+        "A study session",
+        "A highlight stays attached to its source. Sticky notes collect questions, a calendar holds revision tasks and a focus timer sets the length of a session. Card ratings shape what comes up for review. A learner can return to the page to check the answer.",
+      ],
+      [
+        "Who owns the copy?",
+        "Signing in connects an account. A separate choice enables Drive access. Folio remembers the selected Drive account and checks the last backup before uploading. A changed copy pauses automatic uploads so the student can review it. A restore replaces the library, so the interface asks for confirmation.",
+      ],
+      [
+        "Testing a broken connection",
+        "The test browser goes offline, adds a task and reconnects. A simulated Drive endpoint receives the queued update. A second scenario changes the remote file while the tab is open and checks that uploads stop. These tests exercise recovery logic with simulated providers. Live account permissions still need a separate check.",
+      ],
+    ],
+    evidence: "CLOUD.md",
+  },
 ];
 export const projects = catalog
   .map((project, scene) => ({ ...project, scene }))
@@ -440,6 +512,13 @@ export const credentials = [
   "LeetCode 100 Days Badge · 2026",
 ];
 export const studies = {
+  folio: {
+    role: "I built the notebook interface, scanned-page search and revision tools, then connected local storage to optional cloud backups.",
+    result:
+      "A browser test restored a ZIP in a fresh session after a simulated Drive upload failed and retried.",
+    lesson:
+      "An offline edit and a newer remote backup need different treatment. I queue the edit when connectivity drops and pause when the remote copy changes.",
+  },
   "mail-sentinel": {
     role: "I built the inbox, Google sign-in, background jobs and a human-in-the-loop MCP server.",
     result:
@@ -519,7 +598,7 @@ export const groups: [string, Skill[]][] = [
   [
     "Programming languages",
     [
-      ["python", "Python", [0, 1, 2, 3, 4, 7, 8]],
+      ["python", "Python", [0, 1, 2, 3, 4, 7, 8, 9]],
       ["cplusplus", "C++", [0]],
       ["kotlin", "Kotlin", [5]],
       ["javascript", "JavaScript", [6, 7]],
@@ -528,15 +607,15 @@ export const groups: [string, Skill[]][] = [
   [
     "Backend development",
     [
-      ["fastapi", "FastAPI", [0, 1, 2, 7, 8]],
+      ["fastapi", "FastAPI", [0, 1, 2, 7, 8, 9]],
       ["gradio", "Gradio", [4]],
     ],
   ],
-  ["Frontend development", [["react", "React", [2, 6, 8]]]],
+  ["Frontend development", [["react", "React", [2, 6, 8, 9]]]],
   [
     "Databases",
     [
-      ["sqlite", "SQLite", [0, 2, 7, 8]],
+      ["sqlite", "SQLite", [0, 2, 7, 8, 9]],
       ["clickhouse", "ClickHouse", [1]],
     ],
   ],
@@ -559,6 +638,7 @@ export const captions = [
   "Three example expenses become color-coded slices of a monthly spending chart.",
   "Ten sample images keep their original assignments across export and reimport. Six go to training, two to validation and two to testing.",
   "An incoming email becomes a draft and waits for a reviewer.",
+  "A highlighted passage moves from a reading page to a revision card.",
 ];
 
 export const sceneNames = [
@@ -571,6 +651,7 @@ export const sceneNames = [
   "Monthly spending",
   "Frozen split",
   "Reply review",
+  "Page to card",
 ];
 export const diagramLabels = {
   mail: ["Inbox", "Draft", "Review"],
@@ -762,4 +843,382 @@ export const previews = {
   detector: "Preset scores only",
   sample: "Illustrative preview",
   archive: "Project archive",
+};
+
+export const blueprints = {
+  roadguard: {
+    system: [
+      "Dashcam frames",
+      "E08 detector router",
+      "Tracked defects",
+      "GPS samples",
+      "Time alignment",
+      "Dashboard map",
+    ],
+    structure:
+      "The C++ engine evaluates imagery locally through ONNX Runtime. The two paths meet at a frame timestamp. FastAPI and SQLite make the resulting inspection records available to a reviewer. A missing coordinate leaves the visual evidence usable.",
+    states: [
+      "Candidate",
+      "Pass cutoff",
+      "Detection",
+      "Match over time",
+      "Track",
+      "Group evidence",
+      "Work order",
+    ],
+    lifecycle:
+      "Follow the first pothole in the public demo. Six observations support one repair request, RG-EVENT-000028. Its severity score is 90 and its status is pending. A reviewer can still see it even though it has no location.",
+    branch: [
+      "Read a frame timestamp",
+      "Can GPS samples locate it?",
+      "Interpolate the position and map the defect.",
+      "Keep the evidence without placing a pin.",
+    ],
+    example:
+      "A map can hide missing data. An inspection total based only on map pins would drop the example above. A useful audit compares mapped records with the complete work-order list.",
+  },
+  "mail-sentinel": {
+    system: [
+      "Gmail message",
+      "Input screening",
+      "Gemini analysis",
+      "MCP proposal",
+      "Review queue",
+      "Human decision",
+    ],
+    structure:
+      "The web session establishes mailbox ownership. A background job selects credentials for that mailbox. The analysis path produces structured suggestions, while the proposal path determines what the reviewer sees.",
+    states: [
+      "Received",
+      "Screen text",
+      "Screened",
+      "Validate fields",
+      "Drafted",
+      "Queue proposal",
+      "In review",
+    ],
+    lifecycle:
+      "Consider an invitation buried in a long email thread. A suggested time can reach review without creating a calendar event. Google sign-in mode retains read-only access even after the reviewer approves.",
+    branch: [
+      "Inspect the message body",
+      "Did screening flag the email?",
+      "Withhold the suggested reply.",
+      "Validate the proposed fields before review.",
+    ],
+    example:
+      "A practical regression test changes the logged-in user between reading a message and replaying a job. The second user must never inherit the first mailbox’s context. The same boundary applies when someone removes their model key.",
+  },
+  folio: {
+    system: [
+      "Browser app",
+      "IndexedDB library",
+      "Browser ZIP",
+      "Desktop API",
+      "SQLite + files",
+      "Desktop ZIP",
+    ],
+    structure:
+      "Both editions offer the same study tools. Their storage layouts differ, so each produces a separate archive. Google Drive accepts either format. Private Supabase backups use the browser library. Neither path requires sending a document to a model to save it.",
+    states: [
+      "Saved locally",
+      "Edit a note",
+      "Queued",
+      "Reconnect",
+      "Uploading",
+      "Verify revision",
+      "Backed up",
+    ],
+    lifecycle:
+      "An edit during upload creates another local revision. Folio compares the current revision with the archived one before reporting success. A failed final backup keeps the sign-out choice open.",
+    branch: [
+      "Read the latest Drive file",
+      "Has the remote copy changed?",
+      "Pause auto-sync and review the remote copy.",
+      "Upload pending edits and verify the returned file.",
+    ],
+    example:
+      "Imagine editing the same notebook on two laptops. Automatically restoring either copy could erase the other edit. The backup works at library level, so a person chooses which version to keep. Save a local ZIP first if both versions matter.",
+  },
+  motor: {
+    system: [
+      "Camera frames",
+      "Hand landmarks",
+      "Tap intervals",
+      "Drawing samples",
+      "Guide comparison",
+      "Tracing error",
+    ],
+    structure:
+      "The browser produces two kinds of measurements. Normalizing fingertip distance by palm length reduces sensitivity to hand size in the frame. Tracing error depends on the guide and canvas. Both need their own quality checks.",
+    states: [
+      "Ready",
+      "Begin task",
+      "Recording",
+      "Finish capture",
+      "Checking",
+      "Pass checks",
+      "Reported",
+    ],
+    lifecycle:
+      "A missed hand can look like a long pause. A partially traced spiral can omit the hardest segment. Visibility and drawing coverage determine whether the measurements are useful enough to interpret.",
+    branch: [
+      "Review a captured trial",
+      "Is the recording usable?",
+      "Report the measured rhythm or tracing error.",
+      "Check framing or coverage before repeating the task.",
+    ],
+    example:
+      "The separate offline study asks how model behavior changes with protocol. The matched spiral comparison holds the threshold fixed, so the change in rejected controls is visible even when a ranking metric improves.",
+  },
+  researchforge: {
+    system: [
+      "Paper pages",
+      "Quote verification",
+      "Linked evidence",
+      "Dataset ZIP",
+      "Split registry",
+      "Run manifest",
+    ],
+    structure:
+      "One path binds a quotation to a page. The other binds an experiment to its data and split. A reviewer needs both to separate a claim in a paper from a result obtained on a particular set of images.",
+    states: [
+      "Draft split",
+      "Freeze rows",
+      "Registered",
+      "Export settings",
+      "Training outside the app",
+      "Import results",
+      "Revision",
+    ],
+    lifecycle:
+      "The training machine can change while the test set stays fixed. Preserving the earlier revision lets a reviewer ask which run produced each reported score and which files the run used.",
+    branch: [
+      "Import an experiment result",
+      "Do the run identifiers match?",
+      "Record the result against the registered experiment.",
+      "Investigate the mismatched task, split or dataset.",
+    ],
+    example:
+      "The synthetic test accounts for six training images, two validation images and two test images. One replaced file breaks agreement even if the assignment counts still add to ten. An independent training run is a separate reproducibility check.",
+  },
+  fraudpulse: {
+    system: [
+      "Synthetic payment",
+      "Windowed rules",
+      "Rule alert",
+      "Same payment",
+      "Isolation Forest",
+      "Outlier score",
+    ],
+    structure:
+      "The generator supplies known scenario labels. Both evaluators see the same payment. ClickHouse stores events and alerts, while the Streamlit view compares decisions and their timing.",
+    states: [
+      "Generated",
+      "Submit event",
+      "Dispatched",
+      "Run detector",
+      "Scored",
+      "Compare label",
+      "Evaluated",
+    ],
+    lifecycle:
+      "The latency clock starts when the generator creates the event. Measuring only model execution would omit the time between creation and dispatch. Tail percentiles show how long the slower decisions take.",
+    branch: [
+      "Compare the two decisions",
+      "Do the detectors disagree?",
+      "Inspect the injected label and recent activity.",
+      "Check the label for a shared miss or false alarm.",
+    ],
+    example:
+      "A burst of small transfers might trigger a velocity rule even if no individual payment looks exceptional. This is an illustrative review case. Agreement alone cannot establish correctness because both detectors can miss the same injected scenario.",
+  },
+  calix: {
+    system: [
+      "Kotlin source",
+      "Compose interface",
+      "Android APK",
+      "Test scenario",
+      "Emulator run",
+      "Device check",
+    ],
+    structure:
+      "This is a public view of the build and test workflow from my internship. It covers the Android interface and how I tested the installed application. Internal services, screens and user data are outside the disclosure scope.",
+    states: [
+      "Installed",
+      "Open app",
+      "Ready",
+      "Go offline",
+      "Offline",
+      "Try an action",
+      "Observed",
+    ],
+    lifecycle:
+      "These states describe a test session. I would record what the user sees after the action and compare it with what they expected to happen. The labels deliberately avoid assumptions about private storage or backend behavior.",
+    branch: [
+      "Repeat an offline interaction",
+      "Is the outcome clear on the phone?",
+      "Check the same steps after reopening the app.",
+      "Compare the device and emulator interaction.",
+    ],
+    example:
+      "For a repeatable check, keep the starting screen and action fixed. Then vary the network condition, touch input or keyboard. This isolates the circumstance that changes what a person can finish offline.",
+  },
+  kavach: {
+    system: [
+      "Incident narrative",
+      "Text features",
+      "Risk estimate",
+      "Report collection",
+      "FAISS index",
+      "Similar reports",
+    ],
+    structure:
+      "The team combines text and structured risk features separately from retrieval. A similar report helps the reviewer inspect precedent. The risk estimate and the similarity ranking answer different questions.",
+    states: [
+      "Submitted",
+      "Encode text",
+      "Indexed query",
+      "Search reports",
+      "Matches",
+      "Check source ID",
+      "Reviewed",
+    ],
+    lifecycle:
+      "For an illustrative equipment incident, an analyst can compare language in earlier reports and examine contributing factors. A matching phrase does not establish that the incidents shared a cause.",
+    branch: [
+      "Review a Copilot response",
+      "Does it cite a supporting report ID?",
+      "Open the referenced report and inspect the claim.",
+      "Mark the response as ungrounded.",
+    ],
+    example:
+      "A reference gives the analyst a place to start. A second check asks whether the cited passage actually supports the answer. That distinction matters when synthetic organization fields appear alongside real incident narratives.",
+  },
+  "image-detector": {
+    system: [
+      "Training notebook",
+      "EfficientNet-B0",
+      "Saved weights",
+      "Uploaded image",
+      "RGB transform",
+      "Gradio scores",
+    ],
+    structure:
+      "The application rebuilds the network and loads its learned weights. The evaluation transform determines what the network sees when someone supplies a file with a different image mode or resolution.",
+    states: [
+      "Uploaded",
+      "Convert RGB",
+      "Prepared",
+      "Run model",
+      "Scored",
+      "Format result",
+      "Displayed",
+    ],
+    lifecycle:
+      "A single network output passes through a sigmoid. The interface derives the other score by subtraction. The two values add to one by construction, so they provide one piece of evidence.",
+    branch: [
+      "Prepare an uploaded image",
+      "Is the input already RGB?",
+      "Apply the evaluation transform to the RGB image.",
+      "Convert the input to RGB before applying the transform.",
+    ],
+    example:
+      "For a follow-up test I would pair original and recompressed images, keep generator families separate across splits and inspect score changes within each pair. This would help distinguish sensitivity to encoding from sensitivity to generation artifacts.",
+  },
+  spendly: {
+    system: [
+      "Expense form",
+      "React context",
+      "Budget overview",
+      "Dated expenses",
+      "Category totals",
+      "Chart.js report",
+    ],
+    structure:
+      "An amount becomes a number when the form submits. The budget view compares a category with its limit. The report chooses a date window before computing each category total.",
+    states: [
+      "Draft",
+      "Complete fields",
+      "Valid entry",
+      "Add expense",
+      "Recorded",
+      "Apply range",
+      "Included",
+    ],
+    lifecycle:
+      "An expense remains recorded even when changing the report range removes it from view. A reviewer can explain a changed total by tracing which dates entered or left the selected range.",
+    branch: [
+      "Select three months in March",
+      "Is the entry dated January through March?",
+      "Include the amount in its category total.",
+      "Leave it outside this report.",
+    ],
+    example:
+      "Take two fictional purchases of ₹250 each, one on December 31 and the other on January 1. The March three-month report includes only the January purchase. A budget calculation over both rows would show ₹500. The difference comes from the input dates.",
+  },
+} as const satisfies Record<
+  Slug,
+  {
+    system: readonly string[];
+    structure: string;
+    states: readonly string[];
+    lifecycle: string;
+    branch: readonly string[];
+    example: string;
+  }
+>;
+
+export const drawingCopy = {
+  heading: "How it works",
+  views: ["System architecture", "State diagram", "Decision flowchart"],
+  description:
+    "These diagrams trace the main components, a typical sequence of states and one decision that changes the outcome.",
+  branches: ["Yes", "No"],
+};
+export const inspection = {
+  title: "One frame, two cutoffs",
+  detail:
+    "In demo_road_sample_02_potholes.jpg the detector assigned a pothole proposal a confidence of 0.162. Switch profiles to see how a single setting changes the review queue.",
+  options: [
+    [
+      "Balanced · 0.20",
+      "Filtered out",
+      "At 0.20, the proposal falls below the cutoff. The reviewer sees fewer candidates, but this faint pothole disappears.",
+    ],
+    [
+      "High recall · 0.15",
+      "Kept for review",
+      "At 0.15, the proposal survives. The reviewer can inspect it alongside other low-confidence candidates, including possible shadows.",
+    ],
+  ],
+  score: "Proposal 0.162",
+  results: "Three separate evaluation tasks",
+  metrics: [
+    [
+      "Detection",
+      "0.5512",
+      "mAP at 0.50 overlap",
+      "Averaging over overlap thresholds from 0.50 to 0.95 reduces the score to 0.2925. More precise box placement matters.",
+    ],
+    [
+      "Classification",
+      "0.8013",
+      "Test accuracy",
+      "The crop classifier labels detected regions. A correct label cannot recover a defect the router never proposed.",
+    ],
+    [
+      "Segmentation",
+      "0.7030",
+      "Global IoU",
+      "The crack mask reached a Dice score of 0.8256. Both scores measure pixel overlap with annotations.",
+    ],
+  ],
+  context:
+    "The release reports these values on locked tests. Each stage uses a different unit of evaluation. None measures how often a maintenance crew agrees with a work order.",
+  duplicates: "Which observations belong together?",
+  explanation:
+    "Within a frame, the documented spatial checks use an intersection-over-union threshold of 0.50 and a containment threshold of 0.70. Containment helps when a small box sits inside a much larger one. Across frames, tracking handles moving image coordinates. Those are distinct decisions. Two nearby potholes can look like one, while a single pothole can reappear after a gap.",
+  audit:
+    "I would test both mistakes on clips with adjacent defects and brief occlusions, then count merged repairs and duplicate orders separately. Frame accuracy alone would hide both errors.",
+  source: "Release metrics and operating profiles",
 };

@@ -1,4 +1,5 @@
 [
+  { "repo": "folio-notebook", "language": "TypeScript", "fork": false },
   { "repo": "mail-sentinel", "language": "Python", "fork": false },
   {
     "repo": "RoadGuard-Project23",

@@ -6,6 +6,7 @@ import Image from "next/image";
 import "./style.css";
 import "./interactions.css";
 import "./edition.css";
+import "./engineering.css";
 import { bio, origin } from "./data";
 const display = localFont({
   src: "../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",

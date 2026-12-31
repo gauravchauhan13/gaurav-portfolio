@@ -5,13 +5,45 @@ export function Poster({ index }: { index: number }) {
   const i = p.scene;
   return (
     <div className="poster" aria-hidden style={{ background: p.color }}>
-      <small>GC / 0{index + 1}</small>
+      <small>GC / {String(index + 1).padStart(2, "0")}</small>
       <svg
         viewBox="0 0 240 180"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
       >
+        {i === 9 && (
+          <g strokeLinejoin="round" strokeLinecap="round" strokeWidth="3">
+            <rect
+              x="42"
+              y="21"
+              width="124"
+              height="138"
+              rx="10"
+              fill="#fffaf0"
+            />
+            {[44, 68, 92, 116, 140].map((y) => (
+              <path key={y} d={"M34 " + y + "h18"} />
+            ))}
+            <path d="M68 54h76M68 70h56M68 86h70" />
+            <g transform="rotate(-8 160 118)">
+              <rect
+                x="109"
+                y="88"
+                width="98"
+                height="66"
+                rx="8"
+                fill="#bcf1da"
+              />
+              <path
+                className="verified"
+                pathLength="100"
+                strokeWidth="6"
+                d="m137 120 14 14 30-30"
+              />
+            </g>
+          </g>
+        )}
         {i === 8 && (
           <g strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M16 69h24m-31 18h22m-13 18h23" />
@@ -161,7 +193,7 @@ export function Poster({ index }: { index: number }) {
           </g>
         )}
       </svg>
-      <b>0{index + 1}</b>
+      <b>{String(index + 1).padStart(2, "0")}</b>
     </div>
   );
 }

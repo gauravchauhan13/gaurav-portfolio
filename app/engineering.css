@@ -1,0 +1,331 @@
+.engineering {
+  margin: 5em 0;
+  --wash: color-mix(in srgb, var(--tint) 18%, var(--paper));
+}
+.engineering p {
+  max-width: 64ch;
+  line-height: 1.6;
+}
+.engineering h3 {
+  font: 750 clamp(22px, 2vw, 32px)/1.1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.drawing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.36fr);
+  gap: 4vw;
+  padding: 2.6em 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.drawing:first-of-type {
+  margin-top: 2em;
+}
+.engineering .drawing figcaption {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: left;
+}
+.drawing figcaption span {
+  display: inline-block;
+  background: var(--tint);
+  padding: 0.16em 0.65em;
+  border-radius: 2em;
+  font-weight: 750;
+}
+.drawing h3,
+.inspection h3 {
+  margin: 0.6em 0;
+}
+.drawing-board {
+  min-width: 0;
+  font-size: clamp(14px, 1.12vw, 19px);
+  padding: 2.5em 1.4em;
+  background:
+    radial-gradient(#0002 0.7px, transparent 0.9px) 0 0/14px 14px,
+    var(--wash);
+  border-radius: 12px;
+  text-align: center;
+}
+.lane-map,
+.state-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lane-map + .lane-map {
+  margin-top: 1.25em;
+}
+.drawing-board b,
+.branch-map strong {
+  font-weight: 700;
+}
+.lane-map b,
+.state-map b,
+.branch-map > b,
+.branch-map strong {
+  flex: 1;
+  background: var(--paper);
+  border: 1.5px solid;
+  border-radius: 6px;
+  padding: 1em 0.45em;
+  line-height: 1.25;
+}
+.lane-map b:nth-child(3),
+.state-map b:last-child,
+.branch-map strong {
+  background: var(--tint);
+}
+.direction {
+  width: 7%;
+  margin: 0 0.3em;
+  flex: none;
+}
+.state-map {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0.5em;
+}
+.state-map b {
+  border-radius: 4em;
+}
+.state-map span {
+  display: grid;
+  justify-items: center;
+  font-size: 0.9em;
+  gap: 4px;
+}
+.state-map span .direction {
+  width: 42px;
+}
+.state-map span:nth-child(4) {
+  grid-area: 2/3;
+  gap: 14px;
+  padding: 0.4em 0 1em;
+}
+.state-map span:nth-child(4) svg,
+.branch-map > .direction {
+  transform: rotate(90deg);
+}
+.state-map b:nth-child(5) {
+  grid-area: 3/3;
+}
+.state-map span:nth-child(6) {
+  grid-area: 3/2;
+}
+.state-map span:nth-child(6) svg {
+  transform: rotate(180deg);
+}
+.state-map b:nth-child(7) {
+  grid-area: 3/1;
+}
+.branch-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.branch-map > .direction {
+  width: 34px;
+  margin: 13px;
+}
+.branch-map > b {
+  border-radius: 30px;
+  padding: 0.65em 1.2em;
+}
+.branch-map strong {
+  border-radius: 0;
+  padding: 1em 1.2em;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  position: relative;
+  padding-top: 2.5em;
+}
+.outcomes:before,
+.outcomes:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1.2em;
+  border-left: 1.5px solid;
+}
+.outcomes:after {
+  left: calc(25% - 0.25em);
+  right: calc(25% - 0.25em);
+  height: 1.3em;
+  top: 1.2em;
+  border-right: 1.5px solid;
+  border-top: 1.5px solid;
+}
+.outcomes div {
+  background: var(--paper);
+  padding: 1em;
+  border: 1.5px solid;
+  border-radius: 8px;
+}
+.outcomes b {
+  display: block;
+  margin-bottom: 0.3em;
+}
+.profile-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 0;
+  margin: 2em 0;
+  padding: 0;
+  min-width: 0;
+}
+.profile-picker label {
+  border: 1px solid;
+  padding: 0.55em 1em;
+  border-radius: 32px;
+  cursor: pointer;
+}
+.profile-picker input:checked + label {
+  background: var(--ink);
+  color: var(--paper);
+}
+.profile-picker input:focus-visible + label {
+  outline: 3px solid;
+  outline-offset: 4px;
+}
+.profile-result {
+  display: none;
+  order: 1;
+  flex: 1 0 100%;
+  padding: 2em;
+  background: var(--wash);
+  align-items: center;
+  gap: 4vw;
+  border-radius: 12px;
+}
+.profile-picker input:checked + label + div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.gauge {
+  height: 9px;
+  background: linear-gradient(90deg, #1c4198 54%, #fff 54%);
+  position: relative;
+  margin: 4em 0;
+  font-size: 16px;
+}
+.gauge span,
+.gauge b {
+  position: absolute;
+  white-space: nowrap;
+  left: 54%;
+  transform: translateX(-50%);
+  bottom: 145%;
+}
+.gauge b {
+  top: 230%;
+  bottom: auto;
+  left: 66.67%;
+}
+.gauge i {
+  position: absolute;
+  top: -4px;
+  left: 66.67%;
+  height: 26px;
+  border-left: 3px solid;
+}
+#cutoff-1:checked + label + div .gauge :is(i, b) {
+  left: 50%;
+}
+.inspection p + p {
+  margin-top: 1em;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2em;
+  margin: 2em 0;
+}
+.metrics > div {
+  border-top: 2px solid;
+}
+.metrics strong {
+  display: block;
+  font: 800 clamp(36px, 5vw, 88px)/1.15 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.metrics p {
+  margin-top: 1em;
+  font-size: 1rem;
+}
+.inspection a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 950px) {
+  .drawing,
+  .metrics,
+  .profile-picker input:checked + label + div {
+    grid-template-columns: 1fr;
+  }
+  .drawing-board {
+    padding: 1.6em 1em;
+  }
+}
+@media (max-width: 580px) {
+  .lane-map,
+  .state-map {
+    display: flex;
+    flex-direction: column;
+  }
+  .lane-map b,
+  .state-map b {
+    width: 90%;
+  }
+  .lane-map .direction,
+  .state-map span svg.direction {
+    transform: rotate(90deg);
+    margin: 10px;
+    width: 28px;
+  }
+  .state-map span,
+  .state-map span:nth-child(4) {
+    display: flex;
+    gap: 4px;
+    padding: 0;
+    min-height: 38px;
+  }
+  .outcomes {
+    gap: 0.5em;
+  }
+  .outcomes div {
+    padding: 0.65em;
+  }
+  .profile-result {
+    padding: 1em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sim .folio-mark {
+    animation: folioTransfer 4s ease-in-out infinite;
+  }
+  @keyframes folioTransfer {
+    0%,
+    15% {
+      transform: translateX(0);
+    }
+    65%,
+    90% {
+      transform: translate(212px, -13px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}

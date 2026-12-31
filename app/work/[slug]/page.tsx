@@ -1,3 +1,4 @@
+import { Engineering } from "../../Engineering";
 import { Icon } from "../../Icon";
 import { projects, github, demoCopy, studies, type Slug } from "../../data";
 import { Simulation } from "../../Simulation";
@@ -43,7 +44,7 @@ export default async function Case({ params }: Props) {
       <div className="split">
         <div>
           <small>
-            0{i + 1} / {p.field}
+            {String(i+1).padStart(2,"0")} / {p.field}
           </small>
           <h1>{p.name}</h1>
           <p className="lead">{p.intro}</p>
@@ -143,6 +144,7 @@ export default async function Case({ params }: Props) {
           </b>
         </div>
       )}
+      <Engineering slug={p.slug as Slug} color={p.color} repo={repo}/>
       {p.notes.map(([title, copy]) => (
         <div className="row" key={title}>
           <h2>{title}</h2>

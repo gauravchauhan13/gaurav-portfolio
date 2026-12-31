@@ -10,6 +10,7 @@ export function Simulation({ index }: { index: number }) {
     Spending,
     FrozenSplit,
     MailReview,
+    FolioReview,
   ][i - 3];
   return (
     <figure className={"sim scene" + i}>
@@ -493,5 +494,42 @@ function FrozenSplit() {
         </g>
       ))}
     </>
+  );
+}
+
+function FolioReview() {
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <rect x="32" y="21" width="140" height="170" rx="10" fill="#fffdf6" />
+      <path d="M52 45h77" strokeWidth="6" />
+      <rect
+        x="48"
+        y="86"
+        width="104"
+        height="16"
+        rx="3"
+        fill="#ffd581"
+        stroke="none"
+      />
+      {[66, 80, 94, 108, 122, 150, 164].map((y) => (
+        <path key={y} d={"M52 " + y + "h" + (y === 122 ? 54 : 96)} />
+      ))}
+      <path d="M183 105h50m-10-10 10 10-10 10" strokeDasharray="4 5" />
+      <rect
+        x="253"
+        y="48"
+        width="136"
+        height="105"
+        rx="12"
+        fill="#efb6c0"
+        transform="rotate(6 321 101)"
+      />
+      <rect x="245" y="54" width="136" height="105" rx="12" fill="#fffdf6" />
+      <path d="M266 117h86m-86 14h54" />
+      <g className="folio-mark">
+        <rect x="48" y="86" width="104" height="16" rx="3" fill="#ffd581" />
+        <path d="M53 94h94" />
+      </g>
+    </g>
   );
 }
