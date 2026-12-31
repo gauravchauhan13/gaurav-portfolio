@@ -1,6 +1,14 @@
 import { Engineering } from "../../Engineering";
 import { Icon } from "../../Icon";
-import { projects, github, demoCopy, studies, type Slug } from "../../data";
+import {
+  accessGuides,
+  guideLabels,
+  projects,
+  github,
+  demoCopy,
+  studies,
+  type Slug,
+} from "../../data";
 import { Simulation } from "../../Simulation";
 
 import { Fragment } from "react";
@@ -34,6 +42,8 @@ export default async function Case({ params }: Props) {
   const p = projects[i],
     next = projects[(i + 1) % projects.length],
     repo = github + "/" + p.repo;
+  const [availability, title, context, task, check, label, path] =
+    accessGuides[p.slug as Slug];
   return (
     <section className="wrap study">
       {/* A document navigation reattaches gallery observers and enables native view transitions. */}
@@ -44,7 +54,7 @@ export default async function Case({ params }: Props) {
       <div className="split">
         <div>
           <small>
-            {String(i+1).padStart(2,"0")} / {p.field}
+            {String(i + 1).padStart(2, "0")} / {p.field}
           </small>
           <h1>{p.name}</h1>
           <p className="lead">{p.intro}</p>
@@ -58,6 +68,22 @@ export default async function Case({ params }: Props) {
       <section className="contribution">
         <h2>{p.slug === "kavach" ? "Team project" : "My role"}</h2>
         <p>{studies[p.slug as Slug].role}</p>
+      </section>
+      <section className="access-guide" aria-labelledby="access-title">
+        <div>
+          <span style={{ backgroundColor: p.color }}>{availability}</span>
+          <h2 id="access-title">{title}</h2>
+          <p>{context}</p>
+          <a href={path.startsWith("/") ? repo + path : path}>
+            {label} <Icon name="external" />
+          </a>
+        </div>
+        <dl>
+          <dt>{guideLabels.try}</dt>
+          <dd>{task}</dd>
+          <dt>{guideLabels.check}</dt>
+          <dd>{check}</dd>
+        </dl>
       </section>
       {p.walkthrough && (
         <section className="demoEvidence" aria-labelledby="demo-title">
@@ -144,7 +170,7 @@ export default async function Case({ params }: Props) {
           </b>
         </div>
       )}
-      <Engineering slug={p.slug as Slug} color={p.color} repo={repo}/>
+      <Engineering slug={p.slug as Slug} color={p.color} repo={repo} />
       {p.notes.map(([title, copy]) => (
         <div className="row" key={title}>
           <h2>{title}</h2>

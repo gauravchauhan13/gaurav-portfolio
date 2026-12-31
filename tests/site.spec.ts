@@ -671,3 +671,17 @@ test("Folio links its live app and the new home and revision views",async ({page
  await page.locator('label[for="screen-1"]').click()
  await expect(page.locator('img[src="/folio-revision.png"]')).toBeVisible()
 })
+
+test("every case study has a practical access route",async ({page})=>{
+  await page.goto("/")
+  await expect(page.locator(".projectLinks a").filter({hasText:"Demo"})).toHaveCount(4)
+  await expect(page.locator(".projectLinks a").filter({hasText:"Android release"})).toHaveAttribute("href",/calix\/releases\/tag\/v0.1.0$/)
+  for(const p of projects){
+    await page.goto("/work/"+p.slug)
+    const guide=page.locator(".access-guide")
+    await expect(guide.locator("h2")).toBeVisible()
+    await expect(guide.locator("dd")).toHaveCount(2)
+    await expect(guide.locator("a")).toHaveAttribute("href",/^https:\/\/(github.com|neurotrace-jet.vercel.app)\//)
+    if(p.demoUrl)await expect(page.locator(".demoEvidence .index-head a")).toHaveAttribute("href",p.demoUrl)
+  }
+})

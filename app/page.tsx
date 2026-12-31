@@ -10,6 +10,7 @@ import { Simulation } from "./Simulation";
 import { portraitSet, portraitSizes, studies, type Slug, github } from "./data";
 
 import {
+  accessGuides,
   galleryCopy,
   highlights,
   bio,
@@ -237,7 +238,9 @@ export default function Home() {
                   <Poster index={i} />
                 </a>
                 <div className="copy">
-                  <small>{p.field}</small>
+                  <small>
+                    {p.field} · {accessGuides[p.slug as Slug][0]}
+                  </small>
                   <h3>
                     <a href={"/work/" + p.slug}>{p.name}</a>
                   </h3>
@@ -268,6 +271,11 @@ export default function Home() {
                     <a href={github + "/" + p.repo}>
                       GitHub <Icon name="external" />
                     </a>
+                    {p.slug === "calix" && (
+                      <a href={github + "/" + p.repo + accessGuides.calix[6]}>
+                        {accessGuides.calix[5]} <Icon name="external" />
+                      </a>
+                    )}
                     {p.demoUrl && (
                       <a href={p.demoUrl}>
                         Demo <Icon name="external" />
