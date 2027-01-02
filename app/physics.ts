@@ -232,6 +232,7 @@ export function coverPhysics(
         return;
       const r = id.getBoundingClientRect(),
         x = clamp((e.clientX - r.left) / r.width - 0.5, 0.5);
+      const height = drag ? strap.offsetHeight : 0;
       strap.style.setProperty("--tilt", x * 22 + "deg");
       strap.style.setProperty("--shine", 50 + x * 100 + "%");
       if (!drag) return;
@@ -240,7 +241,7 @@ export function coverPhysics(
         id.setAttribute("data-dragged", "");
       }
       const a = clamp(
-        offset - (e.clientX - start) / (strap.offsetHeight * 0.66),
+        offset - (e.clientX - start) / (height * 0.66),
         maxSwing,
       );
       speed = clamp(

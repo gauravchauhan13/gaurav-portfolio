@@ -59,6 +59,8 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
+    await expect(page.locator(".portrait img")).toHaveAttribute("fetchpriority", "high");
+    await expect(page.locator(".portrait img")).not.toHaveAttribute("loading", "lazy");
     await expect(page.locator(".gallery .lane")).toHaveCount(1);
     await expect(page.locator(".gallery img")).toHaveCount(0);
     const band = page.locator(".ribbon");

@@ -124,8 +124,8 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
       b.y = b.top = b.el.offsetTop;
       b.vx = gravity ? Math.sin((i + 1) * 7.8) * 210 : 0;
       b.vy = 0;
-      draw(b);
     }
+    balls.forEach(draw);
     wake();
   }
   const view = observeMotion((_, active) => {

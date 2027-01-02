@@ -97,11 +97,13 @@ export default function Motion() {
         card.style.rotate = "";
         return;
       }
+      const bounds = band.hasAttribute("data-active")
+        ? band.getBoundingClientRect()
+        : null;
       if (portrait.hasAttribute("data-visible"))
         portrait.style.translate =
           innerWidth <= 700 ? "" : "0 " + Math.min(14, scrollY * 0.035) + "px";
-      if (!band.hasAttribute("data-active")) return;
-      const bounds = band.getBoundingClientRect();
+      if (!bounds) return;
       const target = Math.max(
         0,
         Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)),
@@ -195,11 +197,11 @@ export default function Motion() {
             reduce.matches
           )
             return;
+          const r = link.getBoundingClientRect();
           if (!preview.classList.contains("open")) {
             preview.querySelector(".sim")?.classList.add("playing");
             preview.classList.add("open");
           }
-          const r = link.getBoundingClientRect();
           const x =
             e.clientX > innerWidth - 330 ? e.clientX - 300 : e.clientX + 24;
           preview.style.translate =

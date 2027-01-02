@@ -13,6 +13,7 @@ function PortraitImage({ onLoad }: { onLoad?: () => void }) {
         unoptimized={failed}
         sizes={portraitSizes}
         preload={Boolean(onLoad)}
+        fetchPriority={onLoad ? "high" : "auto"}
         decoding="async"
         src="/portrait.webp"
         onLoad={onLoad}

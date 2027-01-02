@@ -36,28 +36,30 @@ export function Controls() {
     );
     const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
     let frame = 0;
+    let current = -1;
     function paint() {
       frame = 0;
-      const length = root.scrollHeight - innerHeight;
-      progress.style.transform =
-        "scaleX(" +
-        Math.max(0, Math.min(1, scrollY / Math.max(1, length))) +
-        ")";
+      const height = innerHeight;
+      const length = root.scrollHeight - height;
+      const y = scrollY;
+      // Finish layout reads before updating the progress bar or navigation.
       let active = -1;
-      targets.forEach((section, i) => {
-        if (section && section.getBoundingClientRect().top < innerHeight * 0.34)
-          active = i;
-      });
-      if (
-        length - scrollY < 5 ||
-        (targets.at(-1)?.getBoundingClientRect().top ?? Infinity) <
-          innerHeight * 0.34
-      )
-        active = links.length - 1;
-      links.forEach((a, i) => {
-        if (active === i) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      });
+      if (length - y < 5) active = links.length - 1;
+      else {
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const section = targets[i];
+          if (section && section.getBoundingClientRect().top < height * 0.34) {
+            active = i;
+            break;
+          }
+        }
+      }
+      progress.style.transform =
+        "scaleX(" + Math.max(0, Math.min(1, y / Math.max(1, length))) + ")";
+      if (current === active) return;
+      links[current]?.removeAttribute("aria-current");
+      links[active]?.setAttribute("aria-current", "location");
+      current = active;
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(paint);
@@ -66,7 +68,7 @@ export function Controls() {
     window.addEventListener("resize", schedule, { signal });
     const dimensions = new ResizeObserver(schedule);
     dimensions.observe(document.body);
-    paint();
+    schedule();
     let count = 0,
       last = 0;
     document.querySelector<HTMLElement>(".brand")!.addEventListener(
