@@ -101,7 +101,8 @@ nav a[aria-current]::after {
   animation: resolve 0.72s both;
 }
 [data-arrive] .trace path {
-  stroke-dasharray: 1;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: ink 0.46s ease-out backwards;
 }
 [data-arrive] .trace path + path {
@@ -119,15 +120,12 @@ nav a[aria-current]::after {
   100% {
     opacity: 0;
     scale: 1;
-    visibility: hidden;
   }
 }
 @keyframes ink {
   from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
+    opacity: 0;
+    transform: translateY(15%) scale(.8);
   }
 }
 @keyframes appear {
@@ -153,33 +151,28 @@ nav a[aria-current]::after {
   animation-play-state: paused;
 }
 [data-arrive] .cover h1 span[aria-hidden] {
-  animation-name: settle, drift;
+  animation-name: settle, none;
   animation-timing-function: linear, ease-in-out;
 }
 @keyframes settle {
   0% {
-    translate: 0 -120%;
-    transform: rotate(-23deg);
+    transform: translateY(-120%) rotate(-23deg);
     opacity: 0;
   }
   20% {
     opacity: 1;
-    translate: 0 -103%;
+    transform: translateY(-103%) rotate(0deg);
   }
   49% {
-    translate: 0 5%;
-    transform: rotate(4deg);
+    transform: translateY(5%) rotate(4deg);
   }
   68% {
-    translate: 0 -11%;
-    transform: rotate(-3deg);
+    transform: translateY(-11%) rotate(-3deg);
   }
   87% {
-    translate: 0 2%;
-    transform: rotate(1deg);
+    transform: translateY(2%) rotate(1deg);
   }
   100% {
-    translate: 0 0;
     transform: rotate(0deg);
   }
 }
@@ -216,7 +209,7 @@ nav a[aria-current]::after {
 .portrait[data-visible] {
   animation: breathe 5.7s ease-in-out infinite;
 }
-[data-arrive] .portrait {
+[data-arrive] .portrait[data-visible] {
   animation:
     rise 0.69s 0.44s backwards,
     breathe 5.7s ease-in-out infinite;
@@ -414,7 +407,7 @@ summary {
 .reveal span:last-child {
   position: relative;
 }
-.about em:after,
+.about .seen em:after,
 .reveal.seen span:last-child:after {
   position: absolute;
   content: "";
@@ -623,24 +616,24 @@ summary {
 .sim:not(.playing) * {
   animation-play-state: paused !important;
 }
-.sim .box {
+.sim.playing .box {
   animation: merge 4.6s infinite;
 }
-.sim .pin {
+.sim.playing .pin {
   transform-origin: 254px 139px;
   animation: mark 4.6s infinite;
 }
-.sim .divider,
-.connections {
+.sim.playing .divider,
+.sim.playing .connections {
   animation: drive 2.5s linear infinite reverse;
 }
-.sim .particle {
+.sim.playing .particle {
   animation: route 3.68s linear infinite;
 }
-.sim .lens {
+.sim.playing .lens {
   animation: search 4s ease-in-out infinite;
 }
-.sim .report {
+.sim.playing .report {
   animation: match 4s infinite;
 }
 @keyframes merge {
@@ -871,7 +864,7 @@ footer :focus-visible {
   background: var(--accent);
   color: var(--ink);
 }
-.sent .plane {
+.address.playing .sent .plane {
   animation: fly 1.3s ease-in-out;
 }
 @keyframes fly {
@@ -1132,7 +1125,7 @@ footer :focus-visible {
 .reveal {
   word-spacing: 0.08em;
 }
-[data-still] .sim .box {
+[data-still] .sim.playing .box {
   transform: var(--start);
 }
 [data-still] .sim .particle:nth-of-type(3) {
@@ -1500,7 +1493,17 @@ details[open] summary .icon {
 .cover h1 span[aria-hidden] {
   animation-play-state: running;
 }
-.cover:not(.playing) h1 span[aria-hidden],
+.brand:not(.playing) .trace,
+.brand:not(.playing) .trace path,
+.brand:not(.playing) img,
+[data-paused-reveal],
+[data-paused-reveal]::before,
+[data-paused-reveal] span,
+[data-paused-reveal] span::after,
+[data-paused-reveal] em::after {
+  animation-play-state: paused !important;
+}
+.cover h1:not(.playing) span[aria-hidden],
 .cover h1 span.held[aria-hidden] {
   animation-play-state: paused;
 }
@@ -1697,7 +1700,7 @@ details[open] summary .icon {
   .id {
     touch-action: pan-y pinch-zoom;
   }
-  .sim .box {
+  .sim.playing .box {
     transform: var(--start);
   }
   .sim .particle:nth-of-type(3) {

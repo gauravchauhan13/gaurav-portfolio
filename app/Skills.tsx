@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import { Heading } from "./Chrome";
 import { projects, groups, toolkitHints, type Skill } from "./data";
-import { bindBalls } from "./balls";
+import { observeMotion } from "./visibility";
 
 import icons from "./icons.json";
 
@@ -19,9 +19,21 @@ export default function Skills() {
       if (media.matches) toggle(false);
     };
     media.addEventListener("change", stop);
-    const dispose = bindBalls(board.current!, gravity);
+    const zone = board.current!;
+    let dispose: (() => void) | undefined;
+    let cancelled = false;
+    const view = observeMotion((_, active) => {
+      if (!active) return;
+      view.disconnect();
+      void import("./balls").then(({ bindBalls }) => {
+        if (!cancelled) dispose = bindBalls(zone, gravity);
+      });
+    });
+    view.observe(zone);
     return () => {
-      dispose();
+      cancelled = true;
+      view.disconnect();
+      dispose?.();
       media.removeEventListener("change", stop);
     };
   }, [gravity, version]);

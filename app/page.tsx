@@ -7,7 +7,7 @@ import { Avatar, Badge } from "./Avatar";
 import { Heading } from "./Chrome";
 import Skills from "./Skills";
 import { Simulation } from "./Simulation";
-import { portraitSet, portraitSizes, studies, type Slug, github } from "./data";
+import { studies, type Slug, github } from "./data";
 
 import {
   accessGuides,
@@ -38,14 +38,6 @@ const letters = [
 export default function Home() {
   return (
     <>
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        imageSrcSet={portraitSet}
-        imageSizes={portraitSizes}
-        fetchPriority="high"
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -80,7 +72,7 @@ export default function Home() {
                   top: y + "cqw",
                   fontSize: s + "cqw",
                   rotate: `calc(${r}deg + var(--spin,0deg))`,
-                  animationDelay: `${300 + i * 42}ms, ${930 + i * 42}ms`,
+                  animationDelay: `${300 + i * 42}ms, ${i * 42}ms`,
                   animationDuration: `630ms, ${3600 + ((i * 475) % 1700)}ms`,
                 }}
               >
@@ -171,8 +163,9 @@ export default function Home() {
           <p>{bio.method}</p>
         </details>
         <div className="ribbon" aria-hidden>
+          <span className="ribbon-center" />
           {projects.map((project, i) => (
-            <Poster index={i} key={project.slug} />
+            <Poster index={i} key={project.slug} ribbon />
           ))}
         </div>
 

@@ -1,4 +1,5 @@
-﻿const dt = 1 / 120;
+﻿import { observeMotion } from "./visibility";
+const dt = 1 / 120;
 const limit = (n: number, max: number) => Math.min(max, Math.max(0, n));
 const speed = (n: number) => Math.max(-1450, Math.min(1450, n));
 
@@ -127,8 +128,8 @@ export function bindBalls(zone: HTMLDivElement, gravity: boolean) {
     }
     wake();
   }
-  const view = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const view = observeMotion((_, active) => {
+    visible = active;
     if (visible) wake();
     else {
       cancelAnimationFrame(frame);

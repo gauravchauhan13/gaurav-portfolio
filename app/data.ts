@@ -709,10 +709,8 @@ export const bio = {
     "Explore Gaurav Chauhan’s work in computer vision, applied machine learning and Android development. UPES undergraduate and former research intern at IRDE, DRDO.",
 };
 
-export const portraitSet =
-  "/portrait-640.avif 640w, /portrait-880.avif 880w, /portrait-1302.avif 1302w";
 export const portraitSizes =
-  "(max-width:700px) 54vw, (max-width:1050px) 45vw, min(41vw, 736px)";
+  "(max-width:700px) min(61vw, 35svh), (max-width:1050px) 43vw, min(41vw, 62svh, 736px)";
 
 export const toolkitHints = {
   select: "Choose a tool to see where I used it.",

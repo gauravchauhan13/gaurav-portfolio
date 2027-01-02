@@ -1,4 +1,5 @@
-﻿const clamp = (n: number, max: number) => Math.min(max, Math.max(-max, n));
+﻿import { observeMotion } from "./visibility";
+const clamp = (n: number, max: number) => Math.min(max, Math.max(-max, n));
 export function coverPhysics(
   cover: HTMLElement,
   strap: HTMLElement,
@@ -64,8 +65,9 @@ export function coverPhysics(
     }
     if (moving) wake();
   }
+  let coverVisible = false;
   function wake() {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (coverVisible && !frame) frame = requestAnimationFrame(update);
   }
   for (const b of letters) {
     b.el.addEventListener(
@@ -160,8 +162,9 @@ export function coverPhysics(
         ? requestAnimationFrame(swing)
         : 0;
   }
+  let badgeVisible = false;
   function release() {
-    if (!pendulum) {
+    if (badgeVisible && !pendulum) {
       previous = performance.now();
       pendulum = requestAnimationFrame(swing);
     }
@@ -179,20 +182,30 @@ export function coverPhysics(
       Math.min(0.4, (room - 5) / (strap.offsetHeight - 30)),
     );
   }
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) {
+  const observer = observeMotion((target, active) => {
+    if (target !== id) {
+      coverVisible = active;
+      if (!active) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        px = py = -1000;
+      } else if (last) wake();
+      return;
+    }
+    badgeVisible = active;
+    if (!active) {
       cancelAnimationFrame(pendulum);
-      angle = speed = pendulum = 0;
-      strap.style.rotate = "";
+      pendulum = 0;
       return;
     }
     if (!entered && !still()) {
       entered = true;
       measureSwing();
       angle = Math.min(0.16, maxSwing);
-      release();
     }
+    if (angle || speed) release();
   });
+  observer.observe(cover.querySelector("h1")!);
   observer.observe(id);
   id.addEventListener(
     "pointerdown",

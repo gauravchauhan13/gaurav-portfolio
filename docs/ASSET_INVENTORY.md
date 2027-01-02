@@ -7,7 +7,7 @@
 - public/cover.png is a rendered social preview. public/gaurav-chauhan.pdf is the phone-free public résumé generated from app/data.ts. The draft generator writes only to output/pdf. Archivo and DM Sans are distributed under the SIL Open Font License in their Fontsource packages.
 - public/gaurav-chauhan.svg is the standalone GC monogram used for both the header and favicon. The letters are vector paths with a transparent background.
 
-The current portrait uses 640, 880 and 1302 pixel AVIF variants from the full-resolution illustration. public/portrait.webp is the lossless fallback. The older gaurav-anime.webp is a legacy asset. app/Avatar.tsx draws separate eye, eyelid and smile layers. The student card uses the small portrait.
+Next Image serves responsive AVIF or WebP variants of public/portrait.webp. The original WebP is also the fallback if optimization fails. The older gaurav-anime.webp is a legacy asset. app/Avatar.tsx draws separate eye, eyelid and smile layers. The student card reuses the cover portrait.
 
 app/icons.json contains selected Simple Icons SVG path data (CC0, brand marks belong to their respective owners). app/Simulation.tsx contains original diagrams with illustrative data only.
 

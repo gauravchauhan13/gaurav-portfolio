@@ -41,6 +41,8 @@ nav a:hover {
 }
 .scroll svg {
   color: var(--accent);
+}
+.scroll.playing svg {
   animation: nudge 2s infinite;
 }
 @keyframes nudge {

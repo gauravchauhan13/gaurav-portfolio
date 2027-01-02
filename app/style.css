@@ -104,7 +104,14 @@ header a {
   position: relative;
   aspect-ratio: 100/58;
 }
+.cover h1 {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 35cqw;
+  pointer-events: none;
+}
 .cover h1 span[aria-hidden] {
+  pointer-events: auto;
   position: absolute;
   font:
     900 1em/0.8 var(--font-display),
@@ -275,6 +282,11 @@ h3 {
   margin: 0 calc((100% - 99vw) / 2) 4vw;
   pointer-events: none;
 }
+.ribbon-center {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+}
 .ribbon .poster {
   position: absolute;
   top: 50%;
@@ -282,10 +294,24 @@ h3 {
   aspect-ratio: 1.35;
   width: 16vw;
   box-shadow: 0 9px 20px #18100022;
+  pointer-events: none;
 }
-.ribbon small,
-.ribbon b {
-  display: none;
+@media (hover: hover) and (pointer: fine) and (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .ribbon {
+    pointer-events: auto;
+  }
+  .ribbon[data-active] .poster {
+    transition:
+      transform 420ms cubic-bezier(.22,.65,.25,1),
+      box-shadow 420ms ease,
+      z-index 0s 220ms;
+  }
+  .ribbon [data-lifted] {
+    transition-delay: 0s;
+    z-index: 1;
+    transform: translateY(-10%) scale(1.05);
+    box-shadow: 0 18px 28px #18100033;
+  }
 }
 .ribbon svg {
   height: 90%;
@@ -698,7 +724,7 @@ ol {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.ribbon:not([data-ready]) {
+.ribbon:not([data-ready]) .poster {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -832,7 +858,7 @@ ol {
       scale 0.55s,
       rotate 0.55s;
   }
-  .study .poster {
+  .study .poster.playing {
     animation: open-cover 0.85s cubic-bezier(0.22, 0.7, 0.24, 1);
   }
   @keyframes drive {

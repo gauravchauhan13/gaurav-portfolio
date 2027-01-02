@@ -312,7 +312,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sim .folio-mark {
+  .sim.playing .folio-mark {
     animation: folioTransfer 4s ease-in-out infinite;
   }
   @keyframes folioTransfer {

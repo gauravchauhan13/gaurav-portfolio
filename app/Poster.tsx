@@ -1,11 +1,28 @@
 import { projects } from "./data";
 
-export function Poster({ index }: { index: number }) {
+// Draw the pixel grid with two paths instead of a DOM node per cell.
+const grid = Array.from(
+  { length: 11 },
+  (_, n) => `M40 ${10 + n * 16}h160M${40 + n * 16} 10v160`,
+).join("");
+const pixels = Array.from({ length: 100 }, (_, k) =>
+  (k * k) % 19 < k / 10
+    ? `M${40 + (k % 10) * 16} ${10 + Math.floor(k / 10) * 16}h16v16h-16Z`
+    : "",
+).join("");
+
+export function Poster({
+  index,
+  ribbon = false,
+}: {
+  index: number;
+  ribbon?: boolean;
+}) {
   const p = projects[index];
   const i = p.scene;
   return (
     <div className="poster" aria-hidden style={{ background: p.color }}>
-      <small>GC / {String(index + 1).padStart(2, "0")}</small>
+      {!ribbon && <small>GC / {String(index + 1).padStart(2, "0")}</small>}
       <svg
         viewBox="0 0 240 180"
         fill="none"
@@ -114,18 +131,12 @@ export function Poster({ index }: { index: number }) {
             ).join(" ")}
           />
         )}
-        {i === 4 &&
-          Array.from({ length: 100 }, (_, k) => (
-            <rect
-              strokeWidth="1"
-              key={k}
-              x={40 + (k % 10) * 16}
-              y={10 + Math.floor(k / 10) * 16}
-              width="16"
-              height="16"
-              fill={(k * k) % 19 < k / 10 ? "currentColor" : "none"}
-            />
-          ))}
+        {i === 4 && (
+          <>
+            <path d={pixels} fill="currentColor" stroke="none" />
+            <path d={grid} strokeWidth="1" />
+          </>
+        )}
         {i === 4 && (
           <g className="scanner" visibility="hidden">
             <path d="M31 11h178" strokeWidth="4" />
@@ -193,7 +204,7 @@ export function Poster({ index }: { index: number }) {
           </g>
         )}
       </svg>
-      <b>{String(index + 1).padStart(2, "0")}</b>
+      {!ribbon && <b>{String(index + 1).padStart(2, "0")}</b>}
     </div>
   );
 }

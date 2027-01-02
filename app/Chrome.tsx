@@ -1,4 +1,5 @@
 "use client";
+import { observeMotion } from "./visibility";
 import { Icon } from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import { email, profiles } from "./data";
@@ -90,21 +91,19 @@ export function Controls() {
       },
       { signal },
     );
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(({ target, isIntersecting }) => {
-          if (target.matches(".sim,.cover,.study .poster")) {
-            target.classList.toggle("playing", isIntersecting);
-          } else if (isIntersecting) {
-            target.classList.add("seen");
-            observer.unobserve(target);
-          }
-        }),
-      { threshold: 0.12 },
-    );
+    const observer = observeMotion((target, active) => {
+      if (
+        target.matches(".sim,.cover h1,.study .poster,.scroll,.address,.brand")
+      ) {
+        target.classList.toggle("playing", active);
+      } else {
+        if (active) target.classList.add("seen");
+        target.toggleAttribute("data-paused-reveal", !active);
+      }
+    });
     document
       .querySelectorAll(
-        ".about p,h2,.job,.study .row,.sim,.cover,.study .poster",
+        ".about p,h2,.job,.study .row,.sim,.cover h1,.study .poster,.scroll,.address,.brand",
       )
       .forEach((el) => observer.observe(el));
     document

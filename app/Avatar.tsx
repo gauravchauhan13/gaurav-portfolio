@@ -1,14 +1,7 @@
 "use client";
+import { observeMotion } from "./visibility";
 import { Icon } from "./Icon";
-import {
-  coverName,
-  email,
-  profiles,
-  resume,
-  bio,
-  portraitSet,
-  portraitSizes,
-} from "./data";
+import { coverName, email, profiles, resume, bio, portraitSizes } from "./data";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -16,14 +9,11 @@ function PortraitImage({ onLoad }: { onLoad?: () => void }) {
   const [failed, setFailed] = useState(false);
   return (
     <picture>
-      {!failed && (
-        <source type="image/avif" srcSet={portraitSet} sizes={portraitSizes} />
-      )}
       <Image
-        unoptimized
-        loading="eager"
+        unoptimized={failed}
+        sizes={portraitSizes}
+        preload={Boolean(onLoad)}
         decoding="async"
-        fetchPriority={onLoad ? "high" : "auto"}
         src="/portrait.webp"
         onLoad={onLoad}
         onError={() => setFailed(true)}
@@ -41,8 +31,12 @@ export function Avatar() {
     const face = ref.current!;
     let frame = 0;
     let visible = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const observer = observeMotion((_, active) => {
+      visible = active;
+      if (!active) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
       face.toggleAttribute("data-visible", visible);
     });
     observer.observe(face);

@@ -97,23 +97,56 @@ for (const width of [390, 1440]) {
       "rgb(76, 75, 70)",
     );
     await expect(band).toBeVisible();
+    const firstCard = band.locator(".poster").first();
+    const animationState = () =>
+      firstCard.evaluate((el) => el.getAnimations()[0]?.playState ?? "idle");
     await band.evaluate((el) =>
+      window.scrollBy({
+        top: el.getBoundingClientRect().top - innerHeight + 30,
+        behavior: "instant",
+      }),
+    );
+    await expect(band).toBeInViewport();
+    await expect(firstCard).toBeHidden();
+    expect(await animationState()).toBe("idle");
+    const enterRibbon = () => band.evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
     );
-    await expect
-      .poll(() =>
-        band.evaluate(
-          (el) =>
-            el
-              .getAnimations({ subtree: true })
-              .filter((a) => a.playState === "running").length,
+    const leaveRibbon = () =>
+      page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await enterRibbon();
+    await expect.poll(animationState).toBe("running");
+    await leaveRibbon();
+    await expect.poll(animationState).toBe("paused");
+    await expect(letters.first()).toHaveCSS("animation-play-state", "running");
+    await enterRibbon();
+    await expect.poll(animationState).toBe("running");
+    await expect(letters.first()).toHaveCSS("animation-play-state", "paused");
+    await band.evaluate((el) =>
+      Promise.all(
+        Array.from(el.children).flatMap((tile) =>
+          tile.getAnimations().map((animation) => animation.finished),
         ),
-      )
-      .toBeGreaterThan(0);
-    await page.waitForTimeout(3500);
+      ),
+    );
     await page.screenshot({
       path: "output/playwright/ribbon-" + width + ".png",
     });
+    if (width === 1440) {
+      const lifted = band.locator("[data-lifted]");
+      await page.mouse.move(650, 450);
+      await expect(band.locator(".poster").nth(4)).toHaveAttribute("data-lifted", "");
+      await page.mouse.move(790, 450, { steps: 10 });
+      await expect(lifted).toHaveCount(1);
+      await expect(band.locator(".poster").nth(5)).toHaveAttribute("data-lifted", "");
+      await page.mouse.move(790, 50);
+      await expect(lifted).toHaveCount(0);
+    }
+    await leaveRibbon();
+    await expect(band).not.toHaveAttribute("data-active");
+    await enterRibbon();
+    await expect(band).toHaveAttribute("data-active");
+    expect(await animationState()).toBe("idle");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(band).toBeHidden();
     await expect(letters.first()).toHaveCSS("animation-name", "none");
@@ -427,7 +460,12 @@ for (const width of [390, 1440]) {
           .toContain(motions[i]);
       };
       await expect(page.locator(".sim")).toHaveCount(projects.length);
+      await expect(page.locator(".sim.playing")).toHaveCount(0);
       for (let i = 0; i < projects.length; i++) await checkScene(i);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await expect(page.locator(".sim.playing")).toHaveCount(0);
+      await expect(page.locator(".gallery [data-playing]")).toHaveCount(0);
+      await checkScene(0);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect
         .poll(() =>
